@@ -1,0 +1,55 @@
+# Lumi Launcher
+
+<img src="docs/howl.gif" width="144" alt="Lumi the silver wolf pup lifting her nose for a silent howl">
+
+A small floating shortcut for Android 8 and newer. Tap Lumi to open the official [ChatGPT app](https://play.google.com/store/apps/details?id=com.openai.chatgpt). Drag her to a convenient spot and hold her for 650 ms to hide her.
+
+**Android prototype 0.1.1** · Java · Android SDK 35 · [Source available · No sales](LICENSE)
+
+## Try it
+
+1. Build from source below or use the [prototype release](https://github.com/MagiNazar/lumi-launcher/releases). Install only builds you trust.
+2. Open **Lumi Launcher**. Tap the large wolf on the setup screen to preview her expressions.
+3. Choose **Open overlay settings**. Select Lumi Launcher in Android's list if prompted and allow **Display over other apps**.
+4. Return and choose **Show Lumi**. Switch to your home screen. Tap the floating pup to open ChatGPT. If ChatGPT is missing, Lumi tries to open its Google Play listing.
+5. Hold Lumi or use **Hide Lumi** in the launcher to stop the service. You can revoke overlay access at any time in Android Settings.
+
+The app stores the last position on your phone. It starts only on request. Android may hide overlays on sensitive screens or stop the service. Some devices restrict opening other apps from overlays. Use **Open ChatGPT** in the setup screen as a fallback.
+
+## What stays private
+
+Lumi draws a small, movable window over other apps. Its rectangular touch area includes some transparent space. Move or hide it if it covers a button. A user-started foreground service keeps it visible and supplies a low-importance notification with a Hide action where notifications are enabled. The app checks for the ChatGPT package by name.
+
+No Internet permission, accounts, API keys, notification reading, accessibility service, microphone, screen capture, analytics or boot receiver. Lumi cannot see chat activity or automatically change another app's alerts. The animation preview is local. The floating pup idles, waves and runs during dragging.
+
+## Build and test
+
+Open the folder in Android Studio with JDK 17, SDK 35 and Gradle 8.11.1. Use the app run configuration or run `gradle :app:assembleDebug` with Gradle installed. The standalone build below works without Gradle.
+
+On Windows with PowerShell 7, a JDK (tested with 25), Android SDK Platform 35 and Build Tools 35.0.0, set ANDROID_HOME to the SDK directory. From the repository root run
+
+```powershell
+./build.ps1
+javac -d build/test app/src/main/java/io/github/maginazar/lumi/Motion.java tests/Check.java
+java -ea -cp build/test io.github.maginazar.lumi.Check build/Lumi.apk
+```
+
+The script creates a local test key in the ignored build folder and verifies the signed APK. Never use this test key for production. Different signing keys require uninstalling the previous test build first, which clears saved position. For the Gradle build, pass the path to its debug APK to Check.
+
+## Help test
+
+Please try [the device checklist](docs/TESTING.md) before relying on this prototype. Report your Android version, phone model and the smallest set of steps that reproduces an issue. Keep personal chats and notifications out of screenshots.
+
+## Credits and license
+
+Lumi's portrait and sprite sheet were generated for this project with OpenAI image generation. The preview uses the same artwork. The current branch uses the [Lumi Launcher No-Sale License 1.0](LICENSE) for the code, documentation and included assets to the extent rights are held.
+
+- Use Lumi at home or at work, including in a commercial business.
+- Modify and share Lumi for free. Include the license and copyright notices and identify your changes.
+- You may not charge for Lumi, a modified version or the covered artwork, including through a paid download, bundle, subscription or feature unlock.
+
+The [0.1.1 APK and optional wolf-pup sound](https://github.com/MagiNazar/lumi-launcher/releases/tag/v0.1.1) are distributed under the same no-sale terms. Tap **License** in the app to read them offline. The sound is a separate MP3 generated with Sound and can be used without installing the app.
+
+The earlier 0.1.0 release was withdrawn. Prior MIT permissions for material originally licensed that way remain in effect. New contributions do not automatically inherit those permissions.
+
+This independent project is unaffiliated with OpenAI. ChatGPT is a trademark of OpenAI. Lumi uses Android's normal app launcher intent and has no connection to private ChatGPT services.

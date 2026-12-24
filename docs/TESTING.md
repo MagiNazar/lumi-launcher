@@ -1,7 +1,8 @@
-# Device checks for 0.1.1
+# Device checks for 0.1.2
 
 Status at publication — APK assembled and signature checked. The desktop test covers gesture thresholds, bounds, direction selection and the 57 standard animation cells. Physical Android testing is pending.
 
+- Check that the setup screen credits MagiNazar and OpenAI Codex, including at large font sizes.
 - Tap License and verify the full no-sale terms display offline.
 - Deny overlay access. Confirm the setup screen remains usable and Open ChatGPT still works.
 - Grant access and choose Show Lumi. Go Home and check for a single floating pup.

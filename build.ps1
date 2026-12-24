@@ -19,7 +19,7 @@ $pkg = 'io.github.maginazar.lumi'
 $manifest.manifest.SetAttribute('package',$pkg)
 $manifest.Save("$PWD/$out/AndroidManifest.xml")
 RunTool "$Tools/aapt2.exe" compile --dir "$src/res" -o "$out/res.zip"
-RunTool "$Tools/aapt2.exe" link -I $jar --manifest "$out/AndroidManifest.xml" -A "$src/assets" --min-sdk-version 26 --target-sdk-version 35 --version-code 2 --version-name 0.1.1 -o "$out/base.apk" "$out/res.zip"
+RunTool "$Tools/aapt2.exe" link -I $jar --manifest "$out/AndroidManifest.xml" -A "$src/assets" --min-sdk-version 26 --target-sdk-version 35 --version-code 3 --version-name 0.1.2 -o "$out/base.apk" "$out/res.zip"
 $files = (Get-ChildItem -Recurse "$src/java" -Filter '*.java').FullName
 RunTool javac -encoding UTF-8 -source 8 -target 8 -bootclasspath "$jar;$Tools/core-lambda-stubs.jar" -d "$out/classes" @files
 RunTool jar cf "$out/program.jar" -C "$out/classes" .

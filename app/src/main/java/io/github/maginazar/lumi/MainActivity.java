@@ -83,7 +83,9 @@ public final class MainActivity extends Activity {
         TextView terms=label("License",15,8,0xff2855ab);
         terms.setMinHeight(dp(48));
         terms.setOnClickListener(v -> showLicense());
-        label("Independent project  ·  v0.1.1",12,18,0xff52698a);
+        label("Created by MagiNazar",15,8,0xff132b53);
+        label("Built with assistance from OpenAI Codex",14,4,0xff455e80);
+        label("Independent project  ·  v0.1.2",12,18,0xff52698a);
     }
     private void showLicense() {
         StringBuilder text=new StringBuilder();

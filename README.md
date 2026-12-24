@@ -4,7 +4,7 @@
 
 A small floating shortcut for Android 8 and newer. Tap Lumi to open the official [ChatGPT app](https://play.google.com/store/apps/details?id=com.openai.chatgpt). Drag her to a convenient spot and hold her for 650 ms to hide her.
 
-**Android prototype 0.1.1** · Java · Android SDK 35 · [Source available · No sales](LICENSE)
+**Android prototype 0.1.2** · Java · Android SDK 35 · [Source available · No sales](LICENSE)
 
 ## Try it
 
@@ -40,14 +40,22 @@ The script creates a local test key in the ignored build folder and verifies the
 
 Please try [the device checklist](docs/TESTING.md) before relying on this prototype. Report your Android version, phone model and the smallest set of steps that reproduces an issue. Keep personal chats and notifications out of screenshots.
 
-## Credits and license
+## Development and AI assistance
 
-Lumi's portrait and sprite sheet were generated for this project with OpenAI image generation. The preview uses the same artwork. The current branch uses the [Lumi Launcher No-Sale License 1.0](LICENSE) for the code, documentation and included assets to the extent rights are held.
+**MagiNazar** created Lumi Launcher, chose Lumi’s appearance and guided how the floating companion should work.
+
+**OpenAI Codex (ChatGPT)** helped design and implement the Android app, integrate Lumi’s animations, write and run build and package tests, document the project and prepare GitHub releases.
+
+Lumi’s portrait and animation frames were made with OpenAI image generation. The optional wolf-pup howl was generated with OpenAI Sound.
+
+## License
+
+This project uses the [Lumi Launcher No-Sale License 1.0](LICENSE) for the code, documentation and included assets to the extent rights are held.
 
 - Use Lumi at home or at work, including in a commercial business.
 - Modify and share Lumi for free. Include the license and copyright notices and identify your changes.
 - You may not charge for Lumi, a modified version or the covered artwork, including through a paid download, bundle, subscription or feature unlock.
 
-The [0.1.1 APK and optional wolf-pup sound](https://github.com/MagiNazar/lumi-launcher/releases/tag/v0.1.1) are distributed under the same no-sale terms. Tap **License** in the app to read them offline. The sound is a separate MP3 generated with Sound and can be used without installing the app.
+The [0.1.2 APK and optional wolf-pup sound](https://github.com/MagiNazar/lumi-launcher/releases/tag/v0.1.2) are distributed under the same no-sale terms. Tap **License** in the app to read them offline. You can use the MP3 without installing the app.
 
 This independent project is unaffiliated with OpenAI. ChatGPT is a trademark of OpenAI. Lumi uses Android's normal app launcher intent and has no connection to private ChatGPT services.

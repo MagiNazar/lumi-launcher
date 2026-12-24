@@ -50,6 +50,4 @@ Lumi's portrait and sprite sheet were generated for this project with OpenAI ima
 
 The [0.1.1 APK and optional wolf-pup sound](https://github.com/MagiNazar/lumi-launcher/releases/tag/v0.1.1) are distributed under the same no-sale terms. Tap **License** in the app to read them offline. The sound is a separate MP3 generated with Sound and can be used without installing the app.
 
-The earlier 0.1.0 release was withdrawn. Prior MIT permissions for material originally licensed that way remain in effect. New contributions do not automatically inherit those permissions.
-
 This independent project is unaffiliated with OpenAI. ChatGPT is a trademark of OpenAI. Lumi uses Android's normal app launcher intent and has no connection to private ChatGPT services.

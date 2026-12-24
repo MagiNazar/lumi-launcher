@@ -38,13 +38,11 @@ Conditions
    modified versions you share. You may not grant others permission to
    sell them.
 
-Rights and earlier releases
+Rights
 
 Only rights held by the licensors are granted. No trademark rights are
-granted. This license does not limit rights you have under applicable law
-or under a separate license. The v0.1.0 release has been withdrawn from
-publication. This does not revoke prior MIT permissions for material
-previously licensed under those terms.
+granted. This license does not limit any rights granted under applicable
+law or a separate license.
 
 THE MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,

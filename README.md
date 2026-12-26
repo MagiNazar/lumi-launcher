@@ -62,4 +62,4 @@ This independent project is unaffiliated with OpenAI. ChatGPT is a trademark of 
 
 ## Related projects
 
-[Ephemera](https://github.com/MagiNazar/ephemera) is a Windows client for temporary Codex conversations. Work through an idea without adding the exchange to your saved chat history.
+[Ephemera](https://github.com/MagiNazar/ephemera) is a Windows client for temporary Codex conversations. Work through an idea without adding the exchange to your saved chat history. (It even comes with a [burning quill cursor](https://github.com/MagiNazar/ephemera#optional-windows-cursors) for Windows!)

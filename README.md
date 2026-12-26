@@ -59,3 +59,7 @@ This project uses the [Lumi Launcher No-Sale License 1.0](LICENSE) for the code,
 The [0.1.2 APK and optional wolf-pup sound](https://github.com/MagiNazar/lumi-launcher/releases/tag/v0.1.2) are distributed under the same no-sale terms. Tap **License** in the app to read them offline. You can use the MP3 without installing the app.
 
 This independent project is unaffiliated with OpenAI. ChatGPT is a trademark of OpenAI. Lumi uses Android's normal app launcher intent and has no connection to private ChatGPT services.
+
+## Related projects
+
+[Ephemera](https://github.com/MagiNazar/ephemera) is a Windows client for temporary Codex conversations. Work through an idea without adding the exchange to your saved chat history.

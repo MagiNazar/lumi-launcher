@@ -1,6 +1,6 @@
 # Lumi Launcher <img src="docs/zoomies-hd.gif" width="155" align="middle" alt="Lumi gets the zoomies">
 
-<img src="https://maginazar.github.io/MagiNazar/lumi/howl.png" width="144" alt="Lumi the silver wolf pup lifting her nose for a silent howl">
+<img src="docs/howl.png" width="144" alt="Lumi the silver wolf pup lifting her nose for a silent howl">
 
 A small floating shortcut for Android 8 and newer. Tap Lumi to open the official [ChatGPT app](https://play.google.com/store/apps/details?id=com.openai.chatgpt). Drag her to a convenient spot and hold her for 650 ms to hide her.
 

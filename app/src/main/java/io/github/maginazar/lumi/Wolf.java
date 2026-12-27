@@ -29,6 +29,16 @@ final class Wolf extends View {
             schedule();
         }
     };
+    void smile(){
+        play(Motion.IDLE);
+        removeCallbacks(tick);
+        frame=3;invalidate();
+        postDelayed(tick,850);
+    }
+    void spin(int direction){
+        play(Motion.JUMP);
+        animate().rotationBy(360*direction).setDuration(540).start();
+    }
     void play(int pose) {
         row = pose;
         frame = 0;
@@ -60,3 +70,4 @@ final class Wolf extends View {
         canvas.drawBitmap(sheet,src,dst,paint);
     }
 }
+

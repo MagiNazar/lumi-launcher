@@ -7,3 +7,7 @@
 *.keystore
 local.properties
 .DS_Store
+
+*.p12
+*.pfx
+*.idsig

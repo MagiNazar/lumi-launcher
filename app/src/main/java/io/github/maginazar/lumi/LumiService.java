@@ -46,7 +46,8 @@ public final class LumiService extends Service {
         }
         if(visible) return START_NOT_STICKY;
         wm=getSystemService(WindowManager.class);
-        float density=getResources().getDisplayMetrics().density;
+        prefs=getSharedPreferences("play",MODE_PRIVATE);
+        density=getResources().getDisplayMetrics().density;
         pos=new WindowManager.LayoutParams(Math.round(84*density),Math.round(91*density),
             WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
             WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE | WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL,
@@ -59,13 +60,22 @@ public final class LumiService extends Service {
         slop=ViewConfiguration.get(this).getScaledTouchSlop();
         pet=new Wolf(this);
         pet.setContentDescription("Open ChatGPT. Hold to hide Lumi.");
-        pet.setOnClickListener(v->{pet.play(Motion.WAVE); MainActivity.launch(this);});
+        pet.setOnClickListener(v->{tap(false);});
         pet.setOnLongClickListener(v->{stopSelf();return true;});
         pet.setOnTouchListener(this::touch);
+        pet.setOnHoverListener((v,e)->{
+            if(e.getActionMasked()==MotionEvent.ACTION_HOVER_ENTER &&
+               e.getToolType(0)==MotionEvent.TOOL_TYPE_STYLUS && prefs.getBoolean("hover",true)){
+                wake();scheduleFade();if(!quiet()) pet.play(Motion.THINK);
+            }
+            return false;
+        });
         try {
             wm.addView(pet,pos);
             visible=true;
-            pet.play(Motion.WAVE);
+            prefs.registerOnSharedPreferenceChangeListener(change);
+            applyOptions();wake();scheduleFade();
+            if(!quiet())pet.play(Motion.WAVE);
         } catch(WindowManager.BadTokenException | SecurityException ex) {
             Toast.makeText(this,"Please allow Lumi to display over other apps.",Toast.LENGTH_LONG).show();
             stopSelf();
@@ -90,32 +100,121 @@ public final class LumiService extends Service {
         try { wm.updateViewLayout(pet,pos); }
         catch(SecurityException | IllegalArgumentException e){ stopSelf(); }
     }
+    private SharedPreferences prefs;
+    private float density,goalX,goalY;
+    private int mode,reaction;
+    private long lastFrame,steps;
+    private boolean down,second,waiting,following;
+    private float tapX,tapY;
+    private Motion.Trail trail;
+    private final Motion.Axis ax=new Motion.Axis(),ay=new Motion.Axis();
+    private boolean quiet(){return prefs.getBoolean("reduce",false)||!android.animation.ValueAnimator.areAnimatorsEnabled();}
+    private final SharedPreferences.OnSharedPreferenceChangeListener change=(p,k)->{
+        if(visible){applyOptions();wake();if(!down) scheduleFade();}
+    };
+    private void applyOptions(){
+        float scale=prefs.getInt("size",100)*density/100f;
+        pos.width=Math.round(84*scale);pos.height=Math.round(91*scale);
+        pet.setContentDescription(prefs.getBoolean("reverse",false)?"Tap for ChatGPT. Hold to hide.":"Double tap for ChatGPT. Hold to hide.");
+        updatePosition();
+    }
+    private void wake(){
+        pet.removeCallbacks(fader);
+        pet.animate().cancel();pet.setRotation(0);
+        pet.setAlpha(prefs.getInt("active",100)/100f);
+        steps=0;
+    }
+    private void scheduleFade(){
+        pet.removeCallbacks(fader);
+        if(prefs.getBoolean("fade",true))
+            pet.postDelayed(fader,1000L*prefs.getInt("interval",36));
+    }
+    private final Runnable fader=new Runnable(){
+        public void run(){
+            int floor=prefs.getInt("floor",28);
+            int alpha=Motion.opacity(prefs.getInt("active",100),floor,prefs.getInt("step",18),++steps);
+            pet.animate().alpha(alpha/100f).setDuration(quiet()?0:650).start();
+            if(alpha>floor) scheduleFade();
+        }
+    };
+    private void buzz(){
+        if(prefs.getBoolean("haptic",true))pet.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
+    }
+    private final Runnable single=()->{waiting=false;pet.performClick();};
+    private void tap(boolean twice){
+        if(twice!=prefs.getBoolean("reverse",false)) MainActivity.launch(this);
+        else {pet.play(quiet()?Motion.IDLE:Motion.JUMP);buzz();}
+    }
+    private final Runnable follow=new Runnable(){
+        public void run(){
+            if(!visible)return;
+            long now=SystemClock.uptimeMillis();
+            float dt=Math.max(1,now-lastFrame)/1000f;lastFrame=now;
+            pos.x=Math.round(ax.advance(goalX,mode,dt,density));
+            pos.y=Math.round(ay.advance(goalY,mode,dt,density));
+            updatePosition();
+            following=ax.x!=goalX||ay.x!=goalY;
+            if(following)pet.postOnAnimation(this);
+            else if(!down)savePosition();
+        }
+    };
+    private void savePosition(){
+        getSharedPreferences("position",MODE_PRIVATE).edit().putInt("x",pos.x).putInt("y",pos.y).apply();
+    }
+    private void chase(float x,float y){
+        goalX=x;goalY=y;
+        if(following)return; following=true;
+        if(mode==0)follow.run();else pet.postOnAnimation(follow);
+    }
     private boolean touch(View view, MotionEvent e) {
-        float x=e.getRawX(), y=e.getRawY();
-        switch(e.getActionMasked()) {
-            case MotionEvent.ACTION_DOWN:
-                startX=lastX=x; startY=y; originX=pos.x; originY=pos.y;
-                moved=held=false; dragPose=-1;
-                view.postDelayed(hide,650); break;
-            case MotionEvent.ACTION_MOVE:
-                if(held) break;
-                if(!moved && !Motion.moved(x-startX,y-startY,slop)) break;
-                moved=true; view.removeCallbacks(hide);
-                int next=Motion.direction(x-lastX);
-                if(next!=dragPose && (dragPose<0 || Math.abs(x-lastX)>1)) {
-                    dragPose=next; pet.play(next);
-                }
-                lastX=x;
-                pos.x=originX+Math.round(x-startX); pos.y=originY+Math.round(y-startY);
-                updatePosition(); break;
-            case MotionEvent.ACTION_UP:
-            case MotionEvent.ACTION_CANCEL:
-                view.removeCallbacks(hide);
-                if(moved){
-                    getSharedPreferences("position",MODE_PRIVATE).edit().putInt("x",pos.x).putInt("y",pos.y).apply();
-                    pet.play(Motion.IDLE);
-                } else if(!held && e.getActionMasked()==MotionEvent.ACTION_UP) view.performClick();
+        float x=e.getRawX(),y=e.getRawY();
+        switch(e.getActionMasked()){
+        case MotionEvent.ACTION_DOWN:
+            wake();down=true;
+            view.removeCallbacks(follow);following=false;
+            view.removeCallbacks(single);
+            second=waiting&&!Motion.moved(x-tapX,y-tapY,ViewConfiguration.get(this).getScaledDoubleTapSlop());
+            waiting=false;
+            originX=pos.x;originY=pos.y;
+            ax.reset(originX);ay.reset(originY);
+            lastFrame=SystemClock.uptimeMillis();
+            mode=quiet()?0:prefs.getInt("mode",1);
+            trail=new Motion.Trail();
+            startX=lastX=x; startY=y;
+            moved=held=false;dragPose=-1;reaction=0;
+            view.postDelayed(hide,650);break;
+        case MotionEvent.ACTION_MOVE:
+            if(held||reaction!=0||!down)break;
+            if(!moved&&!Motion.moved(x-startX,y-startY,slop))break;
+            moved=true;view.removeCallbacks(hide);
+            reaction=trail.sample((x-startX)/density,(y-startY)/density);
+            if(reaction!=0){
+                chase(originX,originY);buzz();
+                if(reaction==1)pet.smile();
+                else if(quiet())pet.smile();
+                else pet.spin(trail.turn>0?1:-1);
                 break;
+            }
+            int next=Motion.direction(x-lastX);
+            if(!quiet()&&next!=dragPose&&(dragPose<0||Math.abs(x-lastX)>1)){
+                dragPose=next;pet.play(next);
+            }
+            lastX=x;
+            chase(originX+x-startX,originY+y-startY);break;
+        case MotionEvent.ACTION_UP:
+        case MotionEvent.ACTION_CANCEL:
+            down=false;view.removeCallbacks(hide);
+            if(moved){
+                if(reaction==0)pet.play(Motion.IDLE);
+                savePosition();
+            } else if(!held&&e.getActionMasked()==MotionEvent.ACTION_UP){
+                if(second)tap(true);
+                else {
+                    waiting=true;tapX=x;tapY=y;
+                    view.postDelayed(single,ViewConfiguration.getDoubleTapTimeout());
+                }
+            }
+            scheduleFade();break;
         }
         return true;
     }
@@ -125,6 +224,9 @@ public final class LumiService extends Service {
     @Override public void onDestroy(){
         unregisterReceiver(screen);
         if(visible){
+            prefs.unregisterOnSharedPreferenceChangeListener(change);
+            pet.removeCallbacks(single);pet.removeCallbacks(follow);pet.removeCallbacks(fader);
+            pet.animate().cancel();pet.setRotation(0);
             pet.removeCallbacks(hide);
             if(pet.isAttachedToWindow()) wm.removeViewImmediate(pet);
         }
@@ -133,3 +235,4 @@ public final class LumiService extends Service {
         super.onDestroy();
     }
 }
+

@@ -11,6 +11,64 @@ import android.view.*;
 import android.widget.*;
 
 public final class MainActivity extends Activity {
+    private SharedPreferences prefs;
+    private void toggle(String key, String text, boolean def) {
+        CheckBox box=new CheckBox(this);
+        box.setText(text);
+        box.setTextSize(16);
+        box.setChecked(prefs.getBoolean(key,def));
+        box.setOnCheckedChangeListener((v,b)->prefs.edit().putBoolean(key,b).apply());
+        column.addView(box,params(2,dp(48)));
+    }
+    private void slider(String key,String text,int min,int max,int def,String suffix) {
+        int n=prefs.getInt(key,def);
+        TextView caption=label(text+"  ·  "+n+suffix,15,10,0xff264678);
+        SeekBar bar=new SeekBar(this);
+        bar.setContentDescription(text);
+        bar.setMax(max-min);
+        bar.setProgress(n-min);
+        bar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener(){
+            public void onProgressChanged(SeekBar b,int value,boolean user){
+                caption.setText(text+"  ·  "+(value+min)+suffix);
+                prefs.edit().putInt(key,value+min).apply();
+                if(key.equals("size")) resizePreview();
+            }
+            public void onStartTrackingTouch(SeekBar b){}
+            public void onStopTrackingTouch(SeekBar b){}
+        });
+        column.addView(bar,params(0,dp(42)));
+    }
+    private void resizePreview(){
+        float s=prefs.getInt("size",100)/100f;
+        preview.setLayoutParams(new LinearLayout.LayoutParams(dp(Math.round(84*s)),dp(Math.round(91*s))));
+    }
+    private void controls(){
+        label("Movement",20,24,0xff132b53);
+        RadioGroup modes=new RadioGroup(this);
+        String[] names={"Precise","Playful","Zoomies"};
+        for(int i=0;i<names.length;i++){
+            RadioButton b=new RadioButton(this);
+            b.setId(100+i);
+            b.setText(names[i]);
+            modes.addView(b,-1,dp(44));
+        }
+        modes.check(100+prefs.getInt("mode",1));
+        modes.setOnCheckedChangeListener((v,id)->prefs.edit().putInt("mode",id-100).apply());
+        column.addView(modes,params(0,-2));
+        label("Touch and play",20,20,0xff132b53);
+        toggle("reverse","Single tap opens ChatGPT instead",false);
+        toggle("haptic","Haptic feedback",true);
+        toggle("hover","React to stylus hover",true);
+        toggle("reduce","Reduce motion",false);
+        label("Stroke back and forth twice to pet. Draw a small loop for a spin. Hold to hide.",15,6,0xff334c70);
+        label("Visibility",20,20,0xff132b53);
+        slider("active","Active opacity",40,100,100,"%");
+        toggle("fade","Fade when idle",true);
+        slider("floor","Minimum opacity",10,100,28,"%");
+        slider("step","Fade amount",1,30,18," points");
+        slider("interval","Time between fades",5,120,36," s");
+        label("Touch Lumi to wake her. Even when faded she catches taps. Minimum opacity is capped at active opacity.",14,4,0xff455e80);
+    }
     private LinearLayout column;
     private TextView status;
     private Button action;
@@ -41,6 +99,7 @@ public final class MainActivity extends Activity {
     }
     @Override public void onCreate(Bundle saved) {
         super.onCreate(saved);
+        prefs=getSharedPreferences("play",MODE_PRIVATE);
         ScrollView root=new ScrollView(this);
         root.setFillViewport(true);
         column=new LinearLayout(this);
@@ -62,10 +121,11 @@ public final class MainActivity extends Activity {
             int[] sequence={Motion.WAVE,Motion.HOWL,Motion.JUMP,Motion.THINK,Motion.REVIEW};
             preview.play(sequence[pose++ % sequence.length]);
         });
-        column.addView(preview,new LinearLayout.LayoutParams(dp(192),dp(208)));
-        TextView title=label("Meet Lumi",32,8,0xff132b53);
+        column.addView(preview); resizePreview();
+        TextView title=label("Lumi Preview",32,8,0xff132b53);
         title.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
-        label("Tap the floating wolf to open ChatGPT. Drag to move, or hold to hide.",16,10,0xff334c70);
+        label("Tap for a reaction, double tap for ChatGPT. Swap below. Drag to move or hold to hide.",16,10,0xff334c70);
+        slider("size","Lumi size",50,200,100,"%");
         status=label("",15,20,0xff315481);
         action=button("",true,v -> {
             if (LumiService.visible) stopService(new Intent(this,LumiService.class));
@@ -79,13 +139,14 @@ public final class MainActivity extends Activity {
             action.postDelayed(this::refresh,350);
         });
         button("Open ChatGPT",false,v -> launch(this));
+        controls();
         label("Lumi needs permission to appear over other apps. She can’t read your screen, messages or notifications.",14,20,0xff455e80);
         TextView terms=label("License",15,8,0xff2855ab);
         terms.setMinHeight(dp(48));
         terms.setOnClickListener(v -> showLicense());
         label("Created by MagiNazar",15,8,0xff132b53);
         label("Built with assistance from OpenAI Codex",14,4,0xff455e80);
-        label("Independent project  ·  v0.1.2",12,18,0xff52698a);
+        label("Independent project  ·  v0.2.0 preview 1",12,18,0xff52698a);
     }
     private void showLicense() {
         StringBuilder text=new StringBuilder();
@@ -122,3 +183,4 @@ public final class MainActivity extends Activity {
     @Override protected void onPause(){ preview.awake(false); super.onPause(); }
     @Override public void onWindowFocusChanged(boolean focus){ super.onWindowFocusChanged(focus); if(focus && status!=null)refresh(); }
 }
+

@@ -10,6 +10,29 @@ public class Check {
         assert Motion.clamp(5,10)==5 && Motion.clamp(8,-10)==0;
         assert !Motion.moved(3,4,5) && Motion.moved(-4,4,5);
         assert Motion.direction(-1)==Motion.LEFT && Motion.direction(1)==Motion.RIGHT;
+        int[] expected={100,82,64,46,28,28};
+        for(int i=0;i<expected.length;i++)assert Motion.opacity(100,28,18,i)==expected[i];
+        assert Motion.opacity(40,75,18,1)==40;
+        Motion.Trail pet=new Motion.Trail();
+        for(float x:new float[]{16,-10,16})assert pet.sample(x,0)==0;
+        assert pet.sample(-10,0)==1;
+        for(int sign:new int[]{-1,1}){
+            Motion.Trail loop=new Motion.Trail();
+            int r=0;
+            for(int i=1;i<=24&&r==0;i++){
+                double t=i*Math.PI/12;
+                r=loop.sample((float)(25*Math.cos(t)-25),(float)(sign*25*Math.sin(t)));
+            }
+            assert r==2;
+        }
+        for(int mode=0;mode<=2;mode++){
+            Motion.Axis a=new Motion.Axis();
+            a.reset(0);
+            float first=a.advance(200,mode,.016f,1);
+            assert mode==0?first==200:first<200&&first>=125;
+            for(int i=0;i<120;i++)a.advance(200,mode,.016f,1);
+            assert a.x==200;
+        }
         try(ZipFile apk=new ZipFile(args[0])) {
             assert apk.getEntry("classes.dex")!=null;
             byte[] license=java.nio.file.Files.readAllBytes(java.nio.file.Paths.get("LICENSE"));
@@ -36,3 +59,4 @@ public class Check {
         }
     }
 }
+

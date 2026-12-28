@@ -2,7 +2,7 @@
 
 ## 28 December 2026 · Project rename
 
-- Renamed the GitHub project to **Tishari Launcher**. Tish is the original silver pup. Ari is planned for a future build.
+- Renamed the GitHub project to **Tishari Launcher**. Tisha is the original silver pup. Ari is planned for a future build.
 - The next builds will use **Tishari Launcher** and **My Tishari**. RC1, Launcher Preview 16 and My Lumi Preview 3 retain their original names and files. Device testing of both previews is pending.
 
 ## Launcher 1.1.0 · Unreleased

@@ -1,16 +1,16 @@
 > Launcher 1.1.0 and My Lumi Preview 3 are in development. See [optional updates](UPDATES.md) for the new permissions and manual first upgrade. Both builds need Android testing.
 
-# Tishari Launcher <img src="docs/zoomies-hd.gif" width="155" align="middle" alt="Lumi gets the zoomies">
+# Tishari Launcher <img src="docs/zoomies-hd.gif" width="155" align="middle" alt="Tisha gets the zoomies">
 
 **[Tishari by MagiNazar](editions/README.md)** · [Android](editions/android.md) · [ChatGPT](editions/chatgpt.md) · [Windows](editions/windows.md) · [Linux](editions/linux.md) · [Apple](editions/apple.md)
 
-<img src="docs/howl.png" width="144" alt="Lumi the silver wolf pup lifting her nose for a silent howl">
+<img src="docs/howl.png" width="144" alt="Tisha the silver wolf pup lifting her nose for a silent howl">
 
-**Meet Tish**, the silver wolf pup originally known as Lumi. Her name and Ari’s come together in **TishAri**. Ari is planned for a future build.
+**Meet Tisha**, the silver wolf pup originally known as Lumi. Tisha and Ari share the “a” in **Tishari**. Ari is planned for a future build.
 
 The next builds will use **Tishari Launcher** and **My Tishari**. Current downloads and previews still say Lumi, so the steps below use the labels you’ll see on your phone.
 
-A small floating shortcut for Android 8 and newer. Double tap Tish to open the official [ChatGPT app](https://play.google.com/store/apps/details?id=com.openai.chatgpt). Drag her to a convenient spot and hold her for 650 ms to open her menu.
+A small floating shortcut for Android 8 and newer. Double tap Tisha to open the official [ChatGPT app](https://play.google.com/store/apps/details?id=com.openai.chatgpt). Drag her to a convenient spot and hold her for 650 ms to open her menu.
 
 **[1.0.0 RC1 · Prerelease](https://github.com/MagiNazar/tishari-launcher/releases/tag/v1.0.0-rc.1)** · Java · Android SDK 35 · [Source available · No sales](LICENSE)
 
@@ -37,7 +37,7 @@ On 28 December 2026, [VirusTotal](https://www.virustotal.com/gui/file/01ba36e913
 
 The app stores the last position on your phone. It starts only on request. Android may hide overlays on sensitive screens or stop the service. Some devices restrict opening other apps from overlays. Use **Open ChatGPT** in the setup screen as a fallback.
 
-## Playing with Tish
+## Playing with Tisha
 
 Hold Lumi for **Open ChatGPT**, **Interact**, **Sleep**, **Lock position**, **Settings** and **Hide Lumi**. Tap outside to dismiss the menu. Outside touches can also reach the app underneath. Turn off **Hold to open menu** to hide her directly on a long press.
 

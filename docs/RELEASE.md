@@ -31,6 +31,13 @@ $file = Read-Host 'Full path to Lumi-1.0.0.apk'
 ./Verify-Lumi.ps1 -Apk $file -ExpectedSignerSha256 $expected
 ~~~
 
+## Record scan results
+
+- Keep the historical AVG case separate from the release candidate. Record the original detection ID, build and hash where known. [Request AVG review](../SECURITY.md#report-a-scanner-alert) and record its response. Leave missing details marked unknown.
+- Calculate SHA-256 on the final signed APK. Search [VirusTotal](https://www.virustotal.com/gui/home/search) by that hash first. If there is no report, submit only an APK cleared for public distribution. [Submissions may be shared](https://docs.virustotal.com/docs/how-it-works).
+- In the GitHub release notes, include the version, filename, SHA-256, public signer fingerprint, UTC analysis date, detection count with total engines, any outstanding findings and the full report link. Note failed or unsupported scans separately. Never treat the count as a safety guarantee.
+- If the APK changes, including re-signing, repeat verification and scanning for the new hash. Keep signing keys and private material local.
+
 ## Before publishing
 
 1. Confirm `io.github.maginazar.lumi`, version `1.0.0`, code 18, label **Lumi Launcher**, the intended signer and the expected permissions. Inspect any unexpected changes. The verifier checks the standalone package layout and assets. The behavior tests run against the checked-out Java code.

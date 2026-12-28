@@ -18,7 +18,7 @@ A small floating shortcut for Android 8 and newer. Double tap Lumi to open the o
 
 Preview 14 is the current Android source build. The [roadmap](ROADMAP.md#android-launcher) tracks the remaining steps for 1.0. The APK under [v0.1.2](https://github.com/MagiNazar/lumi-launcher/releases/tag/v0.1.2) is the older prototype. Local test builds use the separate Lumi Preview app identity.
 
-**Security notice** — AVG flagged a Lumi Preview installation as suspicious. The detection remains unresolved. Keep device protection enabled and stop testing if you see an alert. Production signing and release testing are still pending.
+**Testing Lumi?** AVG flagged a preview installation. A false positive is possible, and the alert remains unresolved. If you see a warning, pause testing that build, keep protection on and [help us request a review](SECURITY.md#report-a-scanner-alert). Production signing and release testing are pending.
 
 1. Build the preview from source below. Install only builds you trust.
 2. Open **Lumi Preview**. Tap the large wolf on the setup screen to preview her expressions.
@@ -36,7 +36,9 @@ Choose **Interact** for Pet, Wave, Howl, Jump or Spin. Only **Howl** plays the o
 
 See the [roadmap](ROADMAP.md) for the Windows, Linux, macOS and mobile plans.
 
-Tap for a reaction. Stroke sideways or vertically and back, then lift to pet her. For a spin, trace a steady circle in either direction, ending near your starting point. Spin sensitivity defaults to Precise. Choose Balanced or Easy for smaller loops. Lumi runs away from you when dragged up and toward you when dragged down. You can swap single and double taps, change movement and fading, or switch on dark mode.
+Tap for a reaction. To pet Lumi, stroke side to side or up and down, then lift your finger. For a spin, trace a steady circle in either direction, ending near your starting point. Spin sensitivity defaults to Precise. Choose Balanced or Easy for smaller loops.
+
+Drag Lumi in any direction, including diagonally. She follows your finger using four running animations. You can swap single and double taps, change movement and fading, or switch on dark mode.
 
 Lumi requests the ChatGPT home screen by default. If the installed app cannot handle the link, Lumi tries a normal launch. Turn off the home screen option to use normal launch every time.
 

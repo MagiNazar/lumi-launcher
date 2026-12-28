@@ -13,7 +13,9 @@
 
 - Add gentle ear twitches, more varied blinks, a longer petting response, automatic naps and optional unlock greetings.
 
-## 0.5.0 · The Companion Update (source release)
+## 0.5.0 · Preview 11 and source release
+
+Preview 11 added the eye movements below. The rest of this section summarizes the features carried forward into the Companion Update.
 
 - Add subtle glances and brief blinks between larger idle reactions, timed independently of head movements.
 - Slow idle expressions and follow the menu with four gaze directions. Add the original optional howl sound to Interact and refresh the icons.
@@ -26,3 +28,52 @@
 - Adjust size, idle fading, haptics, stylus hover and reduced motion. Use dark mode for the settings screen.
 - Request the ChatGPT home screen by default, with an option to use the normal app launch.
 - Test the separate preview package alongside the stable launcher. Keep signing keys and preview binaries outside the repository.
+
+## 0.2.0 development previews
+
+These entries describe intermediate test builds. Some changes were committed together. The preview numbers refer to the builds testers used.
+
+### Preview 10
+
+- Slowed idle movements, aligned Lumi’s gaze with the hold menu and refreshed the interaction icons. Added the original optional howl sound.
+
+### Preview 9
+
+- Added the hold menu, position lock and interaction controls. Introduced ear and tail motion, scratching, sleepy nuzzles and the wake-up stretch.
+
+### Preview 8
+
+- Added front and rear running views for vertical drags. Made Precise the default spin setting and kept the settings scrollbar visible.
+
+### Preview 7
+
+- Made light petting strokes easier to recognize. Checked the timing and shape of circles to reduce accidental spins from fast flicks and partial loops.
+
+### Preview 6
+
+- Added up-and-down petting alongside horizontal strokes. Refined how Lumi distinguishes strokes from spins.
+
+### Preview 5
+
+- Recognized a single return stroke on finger lift. Added dark mode and a preference to request ChatGPT’s home screen.
+
+### Preview 4
+
+- Adjusted short horizontal strokes and allowed some vertical drift while petting. Updated gesture instructions.
+
+### Preview 3
+
+- Added three spin sensitivity settings and allowed a circle to start partway through a longer drag.
+
+### Preview 2
+
+- Checked how a stroke travels around the center of a loop to distinguish spins from ordinary drags. Kept Lumi in place after reactions.
+
+### Preview 1
+
+- Introduced the separate preview app, swappable tap and double-tap actions, petting, spinning and stylus hover reactions.
+- Added Precise, Playful and Zoomies movement options alongside adjustable fading and reduced motion.
+
+## [0.1.2 · Android prototype](https://github.com/MagiNazar/lumi-launcher/releases/tag/v0.1.2)
+
+- Tap the floating wolf to open ChatGPT, drag to reposition her and hold to hide her. Preview expressions from the setup screen.

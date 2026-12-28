@@ -8,8 +8,8 @@ Lumi runs alongside other apps on Android 8 and newer. Tap for a reaction, doubl
 
 | Try this | What happens |
 | --- | --- |
-| Drag up, down or sideways | Lumi runs in the direction of your finger. |
-| Stroke out and back, then lift | She smiles. If she is asleep, she nuzzles back into her paws. |
+| Drag in any direction | Lumi follows your finger, including on diagonal drags. |
+| Stroke side to side or up and down, then lift | She smiles. If she is asleep, she nuzzles back into her paws. |
 | Draw a steady circle | She spins in the same direction. |
 | Hold, then choose Interact → Howl | She lifts her muzzle and plays her little howl if sound is enabled. |
 | Choose Sleep | She curls up for 15 minutes. Tap to wake her with a stretch. |
@@ -18,6 +18,6 @@ Lumi runs alongside other apps on Android 8 and newer. Tap for a reaction, doubl
 
 ## Get the Companion Update
 
-**0.5.0-preview14 is available as [source](../README.md#get-lumi).** Production signing and review are pending. The v0.1.2 download is an earlier prototype. AVG flagged a preview installation. Keep protection enabled and stop testing if you see an alert. [Read the security review](../docs/SECURITY-REVIEW.md).
+**0.5.0-preview14 is available as [source](../README.md#get-lumi).** Production signing and review are pending. The v0.1.2 download is an earlier prototype. AVG flagged a preview installation. If you see a warning, keep protection on, pause testing and [report the alert](../SECURITY.md#report-a-scanner-alert). [Read the security review](../docs/SECURITY-REVIEW.md).
 
 If you only want Lumi inside ChatGPT, [visit the ChatGPT edition](chatgpt.md). It does not require an Android app or overlay permission.

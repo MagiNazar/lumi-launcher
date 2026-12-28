@@ -6,6 +6,8 @@ A small floating shortcut for Android 8 and newer. Double tap Lumi to open the o
 
 **v0.5.0 · The Companion Update** · Java · Android SDK 35 · [Source available · No sales](LICENSE)
 
+[Privacy and permissions](PRIVACY.md) · [Security and reporting](SECURITY.md) · [Pre-release review](docs/SECURITY-REVIEW.md)
+
 ## Get Lumi
 
 [Download the current source](https://github.com/MagiNazar/lumi-launcher/archive/refs/heads/main.zip) · [What changed](CHANGELOG.md) · [Build instructions](#build-and-test)
@@ -53,6 +55,8 @@ java -ea -cp build/test io.github.maginazar.lumi.Check build/Lumi.apk
 ```
 
 The script creates a local test key in the ignored build folder and verifies the signed APK. Never use this test key for production. Different signing keys require uninstalling the previous test build first, which clears saved position. For the Gradle build, pass the path to its debug APK to Check.
+
+For production packaging and signer verification, follow the [release checklist](docs/RELEASE.md).
 
 ## Help test
 

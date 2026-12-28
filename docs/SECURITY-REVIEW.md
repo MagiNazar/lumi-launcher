@@ -1,31 +1,42 @@
-# Lumi v0.5.0 pre-release review
+# Lumi Launcher 1.0.0 RC1 security review
 
-**Status on December 27, 2026** — Preview 11 passed the checks below. The AVG alert is unresolved. The production APK still needs signing and verification.
+**28 December 2026** · [Signed prerelease](https://github.com/MagiNazar/lumi-launcher/releases/tag/v1.0.0-rc.1) · [Reviewed source](https://github.com/MagiNazar/lumi-launcher/tree/v1.0.0-rc.1)
 
-## Evidence
+The signed RC1 APK passed the project’s packaging and signature checks. We also checked the download against the release record and reran the gesture, menu, sprite and animation tests.
 
-The [reviewed source](https://github.com/MagiNazar/lumi-launcher/tree/0e32db31aa195dafd9ad036ecb759ea48748f6d2) corresponds to the local Preview 11 build examined here. The screenshots alone cannot identify which build AVG flagged.
+## What RC1 can access
 
-| Item | Observed value |
+Lumi uses three Android permissions to display the floating wolf and keep her foreground service running. RC1 requests no internet permission. Double tapping Lumi opens the official ChatGPT app. If it’s missing, Lumi can open OpenAI’s ChatGPT listing on Google Play.
+
+The [manifest](https://github.com/MagiNazar/lumi-launcher/blob/v1.0.0-rc.1/app/src/main/AndroidManifest.xml) exposes the launcher activity and keeps the overlay service private. Android app backup and cleartext traffic are disabled. See [permissions and local storage](https://github.com/MagiNazar/lumi-launcher/blob/v1.0.0-rc.1/PRIVACY.md) for details.
+
+The wolf can still respond to touches while faded. A tap outside the menu can also reach the app underneath. Choose **Hide Lumi** from the menu or notification when you want the screen clear.
+
+## Scan results
+
+On 28 December, [VirusTotal](https://www.virustotal.com/gui/file/01ba36e913d144aeb88782e3f4f9aa9c2c1269d1797a69c2e97bf86da193c1bb) reported **0 detections across 66 engines** for this APK. AVG for Android flagged the same build as suspicious on a Galaxy S25 Ultra. We requested a review from AVG. [Review status and scanner details](../SECURITY.md#current-status)
+
+## Verify your download
+
+| Item | RC1 |
 | --- | --- |
-| Package | `io.github.maginazar.lumi.preview` |
-| Version | `0.5.0-preview11` (14) |
-| Preview APK SHA-256 | `2516fd5edae811fb277d3b40f14b77195c7ca7c63abbf84b27d4cd129d110f1c` |
-| Preview signer certificate SHA-256 | `62a15472ae569a8aafaebead4294dda05c243733f3f602f3ee3a206cfc762e30` |
-| Android | Minimum API 26, target API 35 |
+| File | `Lumi-1.0.0.apk` |
+| Package | `io.github.maginazar.lumi` |
+| Version | `1.0.0` · code 19 |
+| Android | Minimum API 26 · target API 35 |
+| APK SHA-256 | `01ba36e913d144aeb88782e3f4f9aa9c2c1269d1797a69c2e97bf86da193c1bb` |
+| Signing certificate SHA-256 | `02:6E:EF:C7:47:66:7D:5E:52:26:75:9D:E2:93:9C:90:AD:15:A4:74:8B:00:DE:5F:C9:F0:CD:CB:8D:2C:C5:70` |
 
-The fingerprint above identifies a **test** certificate. Never use it as the expected production identity.
+To check the file in PowerShell, open the download folder and run `Get-FileHash .\Lumi-1.0.0.apk -Algorithm SHA256`. Compare the result with the **APK SHA-256** row. The certificate fingerprint identifies the signing key and stays the same across releases signed with that key.
 
-## Findings
+## What we checked
 
-- Android Build Tools verified v2 and v3 signatures with one signer and passed the four-byte alignment check. A clean ECJ, AAPT2 and D8 rebuild matched all nine non-signature ZIP entries byte for byte, including the executable DEX, compiled manifest, resources and five assets. This comparison excludes signing data and archive metadata.
-- DEX inspection showed classes from the five Lumi source families and their generated helpers. The APK contained one DEX and no native libraries. The source review found no dynamic code downloads, shell invocation, analytics SDK or direct network client.
-- The packaged manifest exposed the launcher activity and kept the overlay service private. Notification actions use immutable pending intents. The launcher builds fixed destinations without forwarding incoming intent data. The app declares three [overlay and service permissions](../PRIVACY.md), disables backup and disallows cleartext traffic.
-- The overlay remains interactive while faded. Dismissing the menu by tapping outside can also activate the underlying app. Hide Lumi on sensitive screens. The review found no storage of outside touches or screen contents.
-- Preview 11 and the v0.1.2 prototype have different test certificates. The release script previously retained preview version text. Release preparation now sets the production package, version and label, reads the displayed label and version from the installed app, and checks the signed file against a separately supplied public fingerprint.
+- **Signing and packaging.** The [release verifier](https://github.com/MagiNazar/lumi-launcher/blob/v1.0.0-rc.1/Verify-Lumi.ps1) checked alignment, the Android signature, a single signer matching the recorded production fingerprint, package identity, permissions and component visibility.
+- **Contents.** The archive passed its integrity check. It contains one DEX file and no native libraries. All six bundled assets matched the local release source, including the license, howl and four sprite sheets.
+- **Behavior.** The automated tests covered gesture recognition, menu bounds, sprite coverage and animation timing, including 3,600 simulated breathing cycles. [Device testing](TESTING.md) is ongoing.
 
-## Test boundaries
+## Scope and history
 
-The PowerShell 7 rehearsal used Linux, JDK 21 and Android SDK 35. The unsigned production build passed package, permission, component, asset, alignment and behavior checks. The verifier also passed the signed preview and rejected an incorrect fingerprint, a known test signer in production mode and an unsigned file in signed mode. The [release checklist](RELEASE.md) covers the pending Windows signing run and device checks.
+This project review covers the signed RC1 APK. The [Preview 11 review](https://github.com/MagiNazar/lumi-launcher/blob/33639d297d481ffbf6e3f8625d12ae8d918eed48/docs/SECURITY-REVIEW.md) records a separate byte-for-byte payload comparison for that test build. We haven’t repeated that comparison for RC1.
 
-This was a source and artifact review, not an independent malware assessment. No production signing key, final signed production APK, scanner verdict or Android runtime trace was available. Repeat the checks after signing. A matching rebuild does not rule out issues in the reviewed code itself.
+[Launcher 1.1 development](https://github.com/MagiNazar/lumi-launcher/blob/feature/shared-updates/UPDATES.md) adds optional network checks and update downloads. Those features and their additional permissions need a separate review before release.

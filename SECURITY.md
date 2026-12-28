@@ -12,7 +12,7 @@ The v0.1.2 APK is a deprecated historical prototype signed with a test key.
 
 AVG flagged a Lumi Preview installation as suspicious. App Insights separately reported no issues. The screenshots do not identify the APK by hash, so we cannot attribute that alert to a specific preview. A false positive is possible and remains unconfirmed.
 
-You can help by reviewing the [permissions](PRIVACY.md), [earlier security assessment](docs/SECURITY-REVIEW.md) or source without installing an APK.
+You can help by reviewing the [permissions](PRIVACY.md), [RC1 security review](docs/SECURITY-REVIEW.md) or source without installing an APK.
 
 ## Report a scanner alert
 

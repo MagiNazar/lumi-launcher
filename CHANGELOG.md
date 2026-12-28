@@ -10,10 +10,16 @@
 - Shared Launcher's gesture detection and wolf animations. Stroke to pet, circle to play, tap for a mood reaction, double tap for ChatGPT or hold for activities.
 - Added bounded dragging, occasional zoomies, naps, a sound toggle for howling and gesture preferences. The care buttons remain available. My Lumi uses the same optional updater.
 
+## Preview builds · Unreleased
+
+- Aligned Android Studio and PowerShell on Launcher 1.1.0 Preview 16 (code 19).
+- Added [Test-Previews.ps1](Test-Previews.ps1) to run the Java checks, build Launcher Preview 16 and My Lumi Preview 3 with separate local test keys, and collect both APKs in one folder.
+- Java tests passed for update selection, gestures, care, save files and animation timing. Windows packaging and on-device testing are pending.
+
 ## [1.0.0 RC1](https://github.com/MagiNazar/lumi-launcher/releases/tag/v1.0.0-rc.1) · 28 December 2026 · Prerelease
 
 - Published the signed Lumi Launcher 1.0.0 APK (code 19), SHA-256 checksum and license. This candidate includes Preview 15’s eight-direction running and continuous petting.
-- AVG for Android flagged the candidate during device testing. Review requested. See the [scan record](SECURITY.md#current-status) and the release notes before testing.
+- Updated the [RC1 security review](docs/SECURITY-REVIEW.md) with the signing fingerprint and verification results. VirusTotal reported 0 detections across 66 engines on 28 December. AVG flagged RC1 on one Android phone and [review is pending](SECURITY.md#current-status).
 - Marked v0.1.2 as a deprecated historical prototype and retained its downloads.
 - The original 0.1.2 prototype used a test certificate. Back up any settings you need before uninstalling it if Android refuses an in-place update.
 

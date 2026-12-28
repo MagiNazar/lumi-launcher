@@ -1,9 +1,13 @@
 # Changelog
 
+## In development
+
+[Launcher 1.1.0 and My Lumi Preview 3](https://github.com/MagiNazar/lumi-launcher/blob/feature/shared-updates/CHANGELOG.md) are in testing on the development branch. RC1 remains the latest published prerelease.
+
 ## [1.0.0 RC1](https://github.com/MagiNazar/lumi-launcher/releases/tag/v1.0.0-rc.1) · 28 December 2026 · Prerelease
 
 - Published the signed Lumi Launcher 1.0.0 APK (code 19), SHA-256 checksum and license. This candidate includes Preview 15’s eight-direction running and continuous petting.
-- AVG for Android flagged the candidate during device testing. Review requested. See the [scan record](SECURITY.md#current-status) and the release notes before testing.
+- Updated the [RC1 security review](docs/SECURITY-REVIEW.md) with the signing fingerprint and verification results. VirusTotal reported 0 detections across 66 engines on 28 December. AVG flagged RC1 on one Android phone and [review is pending](SECURITY.md#current-status).
 - Marked v0.1.2 as a deprecated historical prototype and retained its downloads.
 - The original 0.1.2 prototype used a test certificate. Back up any settings you need before uninstalling it if Android refuses an in-place update.
 

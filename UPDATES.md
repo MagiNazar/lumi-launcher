@@ -8,7 +8,7 @@ APK downloads default to manual and Wi-Fi only. Automatic downloads run during s
 
 ## Release format
 
-The newest 50 public GitHub releases are checked. Use a unique, increasing Android version code per app and the GitHub prerelease flag for test releases. Attach the signed APK with the exact version name and code from the manifest. Example future asset names are Lumi-1.0.2-vc21.apk and MyLumi-0.1.0-vc3.apk. Launcher preview has a separate LumiPreview prefix. Older assets without codes or GitHub SHA-256 digests are ignored. The maximum size is 64 MiB.
+The newest 50 public GitHub releases are checked. Use a unique, increasing Android version code per app and the GitHub prerelease flag for test releases. Attach the signed APK with the exact version name and code from the manifest. Example future asset names are Lumi-1.1.1-vc21.apk and MyLumi-0.1.0-vc4.apk. Launcher preview has a separate LumiPreview prefix. Older assets without codes or GitHub SHA-256 digests are ignored. The maximum size is 64 MiB.
 
 The app checks the length, SHA-256, package, version name, higher version code and exact installed signer before caching and again before installer handoff. Launcher production also pins the RC1 certificate. Key rotation requires a separate migration. The local My Lumi test key is unique to the build directory. Public updates cannot replace those local builds unless signed by the same key. Plan a dedicated My Lumi release identity before distribution.
 

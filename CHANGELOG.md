@@ -1,5 +1,15 @@
 # Changelog
 
+## Launcher 1.1.0 · Unreleased
+
+- Added optional daily GitHub checks, notifications, release notes, reminders and version skipping. Downloads can be automatic and Wi-Fi only. Installation still requires approval. See [update permissions and verification](UPDATES.md).
+- Target production code 20. The first upgrade from RC1 requires a manual download. Preview 16 uses the separate preview package.
+
+## My Lumi 0.1.0 Preview 3 · Unreleased
+
+- Shared Launcher's gesture detection and wolf animations. Stroke to pet, circle to play, tap for a mood reaction, double tap for ChatGPT or hold for activities.
+- Added bounded dragging, occasional zoomies, naps, a sound toggle for howling and gesture preferences. The care buttons remain available. My Lumi uses the same optional updater.
+
 ## [1.0.0 RC1](https://github.com/MagiNazar/lumi-launcher/releases/tag/v1.0.0-rc.1) · 28 December 2026 · Prerelease
 
 - Published the signed Lumi Launcher 1.0.0 APK (code 19), SHA-256 checksum and license. This candidate includes Preview 15’s eight-direction running and continuous petting.

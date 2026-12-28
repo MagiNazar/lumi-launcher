@@ -1,4 +1,4 @@
-# First Bonds development notes
+# My Lumi Preview 3 · First Bonds
 
 My Lumi is a standalone Android experiment in this branch. Its package is `io.github.maginazar.companion`. The root project still builds Launcher. Care stays local. The [optional updater](../UPDATES.md) adds network, scheduling, notification and installer permissions.
 
@@ -19,7 +19,10 @@ The script creates a local test key under companion/build, verifies the APK sign
 3. Enable vacation mode, rotate the phone and reopen the app. Check that care stays disabled. Resume care and check the text feedback.
 4. Check large fonts, screen insets and scrolling. Progress and journal data live in private app storage. Uninstalling clears them.
 
-The portrait responds once per action. Pet shows a smile, paw or nuzzle as the bond grows. Play uses a jump or stretch. Feed looks down and smiles. Home shows a brief doze and counts toward the tutorial. The den is still planned. Disabling system animations selects a still response. A simple mood label reflects vacation, hunger and introduction status. The screen refreshes on resume and interaction. It does not run an overlay, listen for unlocks or animate the den yet.
+5. Start a stroke on the pup and reverse direction. Draw a circle in each direction. The first should count as Pet and the circles as Play. A continuous stroke counts once. Drag in eight directions inside the portrait. Scroll outside the wolf.
+6. Tap for a mood reaction, double tap to open the official ChatGPT app, or hold for 650 ms for activities. Check the menu button with TalkBack. Test a nap, sleepy pet, wake, interrupted howl and rotation. Check Reduce motion, position lock, idle expressions, sound and each spin sensitivity.
+
+The activity shares Launcher’s Wolf and Motion classes. A tap can trigger a jump, ear twitch, glance at the bowl, wave, nuzzle or short run. Taps and passive animations grant no care credit. Deliberate petting and play follow the existing pacing rules. The portrait responds once per action. Pet shows a smile, paw or nuzzle as the bond grows. Play uses a jump or stretch. Feed looks down and smiles. Home shows a brief doze and counts toward the tutorial. The den is still planned. Disabling system animations selects a still response. A simple mood label reflects vacation, hunger and introduction status. The screen refreshes on resume and interaction. It does not run an overlay, listen for unlocks or animate the den yet.
 
 ## Run the checks
 
@@ -27,11 +30,12 @@ From the repository root with a JDK installed, run
 
 ```sh
 mkdir -p build/bond
-javac -d build/bond companion/src/io/github/maginazar/companion/*.java companion/tests/*.java
+javac -d build/bond app/src/main/java/io/github/maginazar/lumi/Motion.java companion/src/io/github/maginazar/lumi/TouchPath.java companion/src/io/github/maginazar/companion/*.java companion/tests/*.java
 java -cp build/bond BondTest
 java -cp build/bond WelcomeTest
 java -cp build/bond StoreTest
 java -cp build/bond PortraitTest
+java -cp build/bond io.github.maginazar.lumi.TouchPathTest
 ```
 
 ## Welcome and care events

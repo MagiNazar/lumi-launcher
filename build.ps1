@@ -18,7 +18,7 @@ if ($Release -and (($ExpectedSignerSha256 -replace '[:\s]','') -notmatch '^[a-fA
 }
 $production = $Release -or $UnsignedReleaseCheck
 $versionCode = if ($production) { 20 } else { 19 }
-$versionName = if ($production) { '1.0.1' } else { '0.5.0-preview16' }
+$versionName = if ($production) { '1.1.0' } else { '1.1.0-preview16' }
 $ext = if ($IsWindows) { '.exe' } else { '' }
 $jar = "$Platform/android.jar"
 if (!(Test-Path $jar)) { throw 'Install SDK platform 35 and set ANDROID_HOME' }

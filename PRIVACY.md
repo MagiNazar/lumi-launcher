@@ -2,6 +2,8 @@
 
 This covers the Launcher update development branch. Both apps share the [optional updater](UPDATES.md). Lumi is a floating shortcut. It works without a Lumi account or server.
 
+My Lumi uses the same touch recognizer inside the portrait. Its journal, care progress and preferences stay in private app storage. Double tapping can open the official ChatGPT app at its home page. No journal data or message is sent. My Lumi has no overlay or foreground service.
+
 ## What stays on your device
 
 | Information | Purpose and lifetime |

@@ -1,6 +1,9 @@
 package io.github.maginazar.companion;
 
 import android.app.*;
+import android.content.*;
+import android.net.Uri;
+import io.github.maginazar.lumi.LumiPortrait;
 import android.os.Bundle;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
@@ -11,7 +14,7 @@ import java.text.DateFormat;
 import java.util.Date;
 import java.util.List;
 
-public final class MyLumi extends Activity {
+public final class MyLumi extends Activity implements LumiPortrait.Host {
     private static final int SNOW=0xfff4f8ff, MIST=0xffbed0e6, ICE=0xff90e7de, INK=0xff0d1930;
     private static final String[] STAGES={"First meeting","Acquainted","Comfortable","Friendly","Affectionate","Bonded"};
     private static final String[] ACTIONS={"Pet","Play","Feed","Home"};
@@ -48,6 +51,7 @@ public final class MyLumi extends Activity {
         return v;
     }
     private void failure() {
+        if(portrait!=null)portrait.enable(false);
         bond=null;
         new AlertDialog.Builder(this).setTitle("Lumi’s journal is unavailable")
             .setMessage("Your latest change may not have saved. Check available storage and reopen My Lumi. Keep your existing app data.")
@@ -77,15 +81,17 @@ public final class MyLumi extends Activity {
         hero.setPadding(dp(16),dp(14),dp(16),dp(14));
         stage=label(hero,"",18,ICE);
         try {
-            portrait=new LumiPortrait(this);
-            hero.addView(portrait,new LinearLayout.LayoutParams(-1,dp(138)));
-        } catch(IOException unavailable) {
+            portrait=new LumiPortrait(this,this);
+            if(state!=null)portrait.restoreNap(state.getLong("napUntil",0));
+            hero.addView(portrait,new LinearLayout.LayoutParams(-1,dp(182)));
+        } catch(IllegalStateException unavailable) {
             ImageView still=new ImageView(this);
             still.setImageResource(R.drawable.lumi);
             still.setScaleType(ImageView.ScaleType.FIT_CENTER);
             still.setContentDescription("Lumi, a silver wolf pup");
-            hero.addView(still,new LinearLayout.LayoutParams(-1,dp(138)));
+            hero.addView(still,new LinearLayout.LayoutParams(-1,dp(182)));
         }
+        if(portrait!=null)label(hero,"Stroke to pet · Circle to spin · Hold for more\nDouble tap to open ChatGPT",14,MIST);
         message=label(hero,"",16,SNOW);
         message.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
         heartRow=box(hero,true);
@@ -108,11 +114,17 @@ public final class MyLumi extends Activity {
             if(i%2==1) lp.leftMargin=dp(10);
             row.addView(btn,lp);
         }
+        if(portrait!=null){
+            Button more=new Button(this);
+            more.setText("Activities and gestures");
+            more.setOnClickListener(v->menu());
+            root.addView(more);
+        }
         vacation=new Switch(this);
         vacation.setText("Vacation mode"); vacation.setTextSize(17); vacation.setTextColor(SNOW);
         vacation.setMinHeight(dp(56)); vacation.setSaveEnabled(false);
         vacation.setOnClickListener(v->{
-            if(portrait!=null) portrait.show(PortraitClip.REST);
+            if(portrait!=null) portrait.enable(!vacation.isChecked());
             bond.vacation(vacation.isChecked(),System.currentTimeMillis());
             commit("Welcome back. Lumi’s ears perk up.");
         });
@@ -124,19 +136,79 @@ public final class MyLumi extends Activity {
         io.github.maginazar.updates.Updates.attach(this,root);
         setContentView(scroll);
     }
+    @Override protected void onSaveInstanceState(Bundle state){
+        super.onSaveInstanceState(state);
+        if(portrait!=null)state.putLong("napUntil",portrait.napDeadline());
+    }
     @Override public void onPause() {
-        if(portrait!=null) portrait.show(PortraitClip.REST);
+        if(portrait!=null) portrait.enable(false);
         super.onPause();
     }
     @Override public void onResume() {
         super.onResume();
         if(bond==null) return;
+        if(portrait!=null)portrait.enable(!bond.onVacation());
         bond.advance(System.currentTimeMillis());
         render(bond.introduced()?"Lumi tilts her head when she sees you.":"Try each activity once to earn your first heart.");
     }
-    private void care(Bond.Action action) {
+    private boolean available(){return bond!=null&&!bond.onVacation();}
+    public void feedback(String text){if(available())render(text);}
+    public void tap(){
+        if(!available())return;
+        bond.advance(System.currentTimeMillis());
+        render("");
+        portrait.react(bond.fullness()==0,bond.unlocked());
+    }
+    public void chat(){
+        if(!available())return;
+        Intent app=new Intent(Intent.ACTION_VIEW,Uri.parse("https://chatgpt.com/")).setPackage("com.openai.chatgpt");
+        try{startActivity(app);}
+        catch(ActivityNotFoundException|SecurityException e){
+            Intent fallback=getPackageManager().getLaunchIntentForPackage("com.openai.chatgpt");
+            if(fallback!=null){
+                try{startActivity(fallback);return;}catch(ActivityNotFoundException|SecurityException ignored){}
+            }
+            feedback("ChatGPT is unavailable on this device.");
+        }
+    }
+    public void stroke(boolean sleepy){care(Bond.Action.PET,0,sleepy);}
+    public void spin(int sign){care(Bond.Action.PLAY,sign,false);}
+    public void menu(){
+        if(!available()){if(bond!=null)settings();return;}
+        String[] items={"Pet","Play","Feed","Home","Wave","Howl","Spin","Jump",
+            portrait.isSleeping()?"Wake up":"Nap for 15 minutes","Open ChatGPT","Gesture settings"};
+        new AlertDialog.Builder(this).setTitle("Activities").setItems(items,(d,i)->{
+            if(!available())return;
+            if(i<4)care(Bond.Action.values()[i]);
+            else if(i<6)portrait.trick(i==5);
+            else if(i==6)spin(1);
+            else if(i==7)care(Bond.Action.PLAY,2,false);
+            else if(i==8)portrait.nap();
+            else if(i==9)chat();
+            else settings();
+        }).show();
+    }
+    private void settings(){
+        SharedPreferences prefs=getSharedPreferences("portrait",0);
+        String[] keys={"reduce","idle","sound","locked"};
+        String[] names={"Reduce motion","Idle expressions","Howl sound","Lock position"};
+        boolean[] selected={false,true,true,false};
+        for(int i=0;i<keys.length;i++)selected[i]=prefs.getBoolean(keys[i],selected[i]);
+        new AlertDialog.Builder(this).setTitle("Gesture settings")
+            .setMultiChoiceItems(names,selected,(d,i,on)->{
+                prefs.edit().putBoolean(keys[i],on).apply();
+                portrait.enable(available());
+            }).setPositiveButton("Done",null).setNeutralButton("Spin sensitivity",(d,w)->
+                new AlertDialog.Builder(this).setTitle("Spin sensitivity")
+                    .setSingleChoiceItems(new String[]{"Precise","Balanced","Easy"},prefs.getInt("sensitivity",0),
+                        (dialog,i)->{prefs.edit().putInt("sensitivity",i).apply();dialog.dismiss();}).show()).show();
+    }
+    private void care(Bond.Action action){care(action,0,false);}
+    private void care(Bond.Action action,int spin,boolean sleepy) {
+        if(!available())return;
+        if(portrait!=null&&!sleepy)portrait.startCare();
         int before=bond.unlocked();
-        boolean reduced=!android.animation.ValueAnimator.areAnimatorsEnabled();
+        boolean reduced=portrait==null||portrait.quiet();
         Reactions.Cue cue=reactions.care(action,System.currentTimeMillis(),true,reduced);
         String text;
         switch(cue) {
@@ -149,9 +221,16 @@ public final class MyLumi extends Activity {
             case DEN: text="Lumi curls up at home."; break;
             default: text=action==Bond.Action.PLAY?"Lumi pounces into the snow.":"Lumi leans into your hand.";
         }
+        boolean welcome=cue==Reactions.Cue.STATIONARY_WELCOME||cue==Reactions.Cue.QUIET_WELCOME;
+        if(!welcome){
+            if(sleepy)text="Lumi nuzzles your hand in her sleep.";
+            if(spin!=0)text=spin==2?"Lumi hops!":"Lumi spins around!";
+        }
         if(bond.unlocked()>before) text+=" Heart "+bond.unlocked()+" earned!";
         commit(text);
-        if(bond!=null && portrait!=null) portrait.show(PortraitClip.choose(action,cue,reduced));
+        if(bond!=null && portrait!=null) portrait.show(
+            !welcome&&spin==2?PortraitClip.JUMP:PortraitClip.choose(action,cue,reduced),
+            welcome||spin==2?0:spin);
     }
     private void commit(String text) {
         try { store.save(bond); render(text); }
@@ -161,6 +240,7 @@ public final class MyLumi extends Activity {
         boolean paused=bond.onVacation();
         vacation.setChecked(paused);
         String mood=paused?"Resting":bond.fullness()==0?"Hungry":bond.introduced()?"Content":"Curious";
+        if(!paused&&portrait!=null&&portrait.isSleeping())mood="Sleepy";
         stage.setText(mood+"  ·  "+STAGES[bond.unlocked()]);
         message.setText(paused?"Care and affection are paused. Take your time.":text);
         heartRow.setVisibility(bond.introduced()?View.VISIBLE:View.GONE);

@@ -14,11 +14,12 @@ try {
     $out = "$PSScriptRoot/build/$([guid]::NewGuid())"
     New-Item -ItemType Directory -Path "$out/classes","$out/generated","$out/dex","$out/assets","$out/res/drawable-nodpi" | Out-Null
     Copy-Item ../app/src/main/res/drawable-nodpi/lumi.png "$out/res/drawable-nodpi/lumi.png"
-    Copy-Item ../app/src/main/assets/lumi.png,../app/src/main/assets/chill.png -Destination "$out/assets"
+    Copy-Item ../app/src/main/assets/lumi.png,../app/src/main/assets/chill.png,../app/src/main/assets/vertical.png,../app/src/main/assets/diagonal.png,../app/src/main/assets/Lumi-Awooo.mp3 -Destination "$out/assets"
     Copy-Item ../LICENSE "$out/assets/LICENSE.txt"
     Invoke-CompanionTool "$tools/aapt2.exe" compile --dir "$out/res" -o "$out/res.zip"
-    Invoke-CompanionTool "$tools/aapt2.exe" link --manifest android/AndroidManifest.xml -I $platform -A "$out/assets" --java "$out/generated" --min-sdk-version 26 --target-sdk-version 35 --version-code 2 --version-name 0.1.0-preview2 -o "$out/base.apk" "$out/res.zip"
+    Invoke-CompanionTool "$tools/aapt2.exe" link --manifest android/AndroidManifest.xml -I $platform -A "$out/assets" --java "$out/generated" --min-sdk-version 26 --target-sdk-version 35 --version-code 3 --version-name 0.1.0-preview3 -o "$out/base.apk" "$out/res.zip"
     $files = (Get-ChildItem -Path src,android,../app/src/main/java/io/github/maginazar/updates,"$out/generated" -Recurse -Filter '*.java').FullName
+    $files += @("../app/src/main/java/io/github/maginazar/lumi/Motion.java","../app/src/main/java/io/github/maginazar/lumi/Wolf.java")
     Invoke-CompanionTool javac -encoding UTF-8 -source 8 -target 8 -bootclasspath "$platform;$tools/core-lambda-stubs.jar" -d "$out/classes" @files
     Invoke-CompanionTool jar cf "$out/program.jar" -C "$out/classes" .
     Invoke-CompanionTool java -cp "$tools/lib/d8.jar" com.android.tools.r8.D8 --min-api 26 --lib $platform --output "$out/dex" "$out/program.jar"
@@ -28,7 +29,7 @@ try {
     if (!(Test-Path -LiteralPath $key)) {
         Invoke-CompanionTool keytool -genkeypair -keystore $key -alias companion-debug -keyalg RSA -keysize 3072 -validity 10000 -storepass android -keypass android -dname 'CN=Companion Local Preview'
     }
-    $apk = "$out/My-Lumi-0.1-preview2.apk"
+    $apk = "$out/My-Lumi-0.1-preview3.apk"
     Invoke-CompanionTool java -jar "$tools/lib/apksigner.jar" sign --ks $key --ks-pass pass:android --out $apk "$out/aligned.apk"
     Invoke-CompanionTool java -jar "$tools/lib/apksigner.jar" verify --verbose $apk
     Invoke-CompanionTool "$tools/zipalign.exe" -c 4 $apk

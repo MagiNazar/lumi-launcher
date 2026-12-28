@@ -1,4 +1,4 @@
-> Development branch for [optional updates](UPDATES.md) in Launcher and My Lumi. Existing release notes below refer to RC1. These changes require Android testing.
+> Launcher 1.1.0 and My Lumi Preview 3 are in development. See [optional updates](UPDATES.md) for the new permissions and manual first upgrade. Both builds need Android testing.
 
 # Lumi Launcher <img src="docs/zoomies-hd.gif" width="155" align="middle" alt="Lumi gets the zoomies">
 
@@ -16,15 +16,15 @@ A small floating shortcut for Android 8 and newer. Double tap Lumi to open the o
 
 ## Get Lumi
 
-[Download the current source](https://github.com/MagiNazar/lumi-launcher/archive/refs/heads/main.zip) · [What changed](CHANGELOG.md) · [Build instructions](#build-and-test)
+[Download the current source](https://github.com/MagiNazar/lumi-launcher/archive/refs/heads/feature/shared-updates.zip) · [What changed](CHANGELOG.md) · [Build instructions](#build-and-test)
 
-[Lumi Launcher 1.0.0 RC1](https://github.com/MagiNazar/lumi-launcher/releases/tag/v1.0.0-rc.1) is available for testing. It uses the production signing key. The default source build still produces Preview 15. The [roadmap](ROADMAP.md#android-launcher) tracks the remaining steps for 1.0. The APK under [v0.1.2](https://github.com/MagiNazar/lumi-launcher/releases/tag/v0.1.2) is a deprecated historical prototype. Local test builds use the separate Lumi Preview app identity.
+[Lumi Launcher 1.0.0 RC1](https://github.com/MagiNazar/lumi-launcher/releases/tag/v1.0.0-rc.1) is available for testing. It uses the production signing key. The default source build still produces Preview 16. The [roadmap](ROADMAP.md#android-launcher) tracks the remaining steps for 1.0. The APK under [v0.1.2](https://github.com/MagiNazar/lumi-launcher/releases/tag/v0.1.2) is a deprecated historical prototype. Local test builds use the separate Lumi Preview app identity.
 
 **Testing Lumi?** AVG for Android flagged the signed 1.0.0 candidate on a phone. A review request has been submitted. If you see an alert, stop testing, keep protection enabled and [record the warning](SECURITY.md#report-a-scanner-alert). See the [scan results](SECURITY.md#current-status).
 
 **Samsung Galaxy devices.** [Auto Blocker](https://www.samsung.com/us/support/answer/ANS10003636/) can block APK installation and updates from outside authorized stores. This source restriction is separate from an antivirus alert. Keep device protections enabled.
 
-### Building Preview 15 locally
+### Building Preview 16 locally
 
 1. Build the preview from source below. Install only builds you trust.
 2. Open **Lumi Preview**. Tap the large wolf on the setup screen to preview her expressions.

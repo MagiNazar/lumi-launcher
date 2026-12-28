@@ -1,17 +1,20 @@
-# Device checks for 0.1.2
+# Lumi 0.5.0 device checks
 
-Status at publication — APK assembled and signature checked. The desktop test covers gesture thresholds, bounds, direction selection and the 57 standard animation cells. Physical Android testing is pending.
+Keep device protections enabled. If a scanner flags a build, stop testing that build and report the alert with its version and detection ID. Keep personal chats, notifications and signing material out of screenshots.
 
-- Check that the setup screen credits MagiNazar and OpenAI Codex, including at large font sizes.
-- Tap License and verify the full no-sale terms display offline.
-- Deny overlay access. Confirm the setup screen remains usable and Open ChatGPT still works.
-- Grant access and choose Show Lumi. Go Home and check for a single floating pup.
-- Tap once. Confirm the official ChatGPT app opens without sending text. Test the missing-app store fallback on a separate device.
-- Drag left and right. Release without launching anything. Rotate the phone and verify Lumi stays reachable.
-- Tap next to Lumi and verify the underlying app gets the touch.
-- Hold to hide. Check the service stops. Show again and check the last saved position.
-- Check the notification Hide action if Android displays the notification.
-- Lock and unlock, then revoke overlay permission and return to setup. Verify the launcher can recover.
-- Disable animations in Android and check that the wolf rests. Check battery use during a long idle session.
+## Launch and controls
 
-No USB debugging is required for manual testing.
+- Check settings in both themes, including large fonts and the persistent scrollbar. Check that the license opens offline.
+- Deny overlay access. Verify that settings and Open ChatGPT still work. Grant access, choose Show Lumi and check that only one wolf appears.
+- Tap once for a reaction and twice for ChatGPT. Swap the actions and repeat. Check the home preference with an existing conversation open.
+- Drag in all four directions and across diagonals. Test each movement mode and rotate the device. Check that small corrections do not register as spins.
+- Try one short return stroke on each axis. Trace complete circles both ways, then try flicks and partial arcs at all three sensitivity settings.
+- Hold near the edges and check that Lumi looks toward the menu. Try locking her position, petting her, unlocking and dismissing the menu.
+- Test Interact → Howl at low media volume, then mute the sound and repeat. Check the other interactions remain silent.
+
+## Rest and cleanup
+
+- Watch for subtle glances and blinks during breathing. Disable idle expressions and check Reduce motion separately.
+- Start a nap, pet Lumi and check that she stays asleep. Tap once for a wake-up stretch.
+- Check active opacity, idle fading and wake on touch. Check the notification Hide action, menu Hide and optional direct hold-to-hide.
+- Lock and unlock the phone. Revoke overlay permission and verify the launcher can recover. Check battery use during a long idle session.

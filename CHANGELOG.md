@@ -1,9 +1,8 @@
 # Changelog
 
-## 0.5.0 · The Companion Update (unreleased)
+## 0.5.0 · The Companion Update (source release)
 
 - Add subtle glances and brief blinks between larger idle reactions, timed independently of head movements.
-
 - Slow idle expressions and follow the menu with four gaze directions. Add the original optional howl sound to Interact and refresh the icons.
 - Hold to open a themed menu with interactions, position lock, sleep, settings, ChatGPT and Hide. Keep direct hold-to-hide as an option.
 - Add idle glances, ear and tail movements, scratches and blinking. Pet a sleeping Lumi for a nuzzle and wake her for a stretch.

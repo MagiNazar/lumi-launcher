@@ -1,6 +1,6 @@
 # Lumi 0.5.0 preview 11
 
-Development preview. The APK remains private. This project uses io.github.maginazar.lumi.preview for local development. The current 0.1.2 release remains separate. Signing does not settle the open AVG detection. Keep device safeguards enabled and stop if any scanner flags the preview.
+Development preview. Production signing and AVG review are pending. This project uses io.github.maginazar.lumi.preview for local development. The original 0.1.2 release remains separate. Signing does not settle the open AVG detection. Keep device safeguards enabled and stop if any scanner flags the preview.
 
 ## Try on a test device
 

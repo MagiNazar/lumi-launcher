@@ -4,11 +4,15 @@
 
 A small floating shortcut for Android 8 and newer. Double tap Lumi to open the official [ChatGPT app](https://play.google.com/store/apps/details?id=com.openai.chatgpt). Drag her to a convenient spot and hold her for 650 ms to open her menu.
 
-**Development preview 0.5.0 · The Companion Update** · Java · Android SDK 35 · [Source available · No sales](LICENSE)
+**v0.5.0 · The Companion Update** · Java · Android SDK 35 · [Source available · No sales](LICENSE)
 
-## Try it
+## Get Lumi
 
-The [published prototype](https://github.com/MagiNazar/lumi-launcher/releases) uses a single tap. The instructions below describe the separate [development preview](PREVIEW.md). See the [changelog](CHANGELOG.md) for changes since 0.1.2.
+[Download the current source](https://github.com/MagiNazar/lumi-launcher/archive/refs/heads/main.zip) · [What changed](CHANGELOG.md) · [Build instructions](#build-and-test)
+
+The Companion Update is available as source. The APK under [v0.1.2](https://github.com/MagiNazar/lumi-launcher/releases/tag/v0.1.2) is the older prototype. Local test builds use the separate Lumi Preview app identity.
+
+**Security notice** — AVG flagged a Lumi Preview installation as suspicious. The detection remains unresolved. Keep device protection enabled and stop testing if you see an alert. A production-signed v0.5.0 APK is pending review.
 
 1. Build the preview from source below. Install only builds you trust.
 2. Open **Lumi Preview**. Tap the large wolf on the setup screen to preview her expressions.
@@ -52,7 +56,7 @@ The script creates a local test key in the ignored build folder and verifies the
 
 ## Help test
 
-Please try [the device checklist](docs/TESTING.md) before relying on this prototype. Report your Android version, phone model and the smallest set of steps that reproduces an issue. Keep personal chats and notifications out of screenshots.
+Please try [the device checklist](docs/TESTING.md) when testing a local build. Report your Android version, phone model and the smallest set of steps that reproduces an issue. Keep personal chats and notifications out of screenshots.
 
 ## Development and AI assistance
 
@@ -72,7 +76,7 @@ This project uses the [Lumi Launcher No-Sale License 1.0](LICENSE) for the code,
 
 The [0.1.2 APK and optional wolf-pup sound](https://github.com/MagiNazar/lumi-launcher/releases/tag/v0.1.2) are distributed under the same no-sale terms. Tap **License** in the app to read them offline. You can use the MP3 without installing the app.
 
-This independent project is unaffiliated with OpenAI. ChatGPT is a trademark of OpenAI. Lumi uses Android's normal app launcher intent and has no connection to private ChatGPT services.
+This independent project is unaffiliated with OpenAI. ChatGPT is a trademark of OpenAI. Lumi uses Android intents and has no connection to private ChatGPT services.
 
 ## Related projects
 

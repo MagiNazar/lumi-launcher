@@ -18,3 +18,9 @@ Keep device protections enabled. If a scanner flags a build, stop testing that b
 - Start a nap, pet Lumi and check that she stays asleep. Tap once for a wake-up stretch.
 - Check active opacity, idle fading and wake on touch. Check the notification Hide action, menu Hide and optional direct hold-to-hide.
 - Lock and unlock the phone. Revoke overlay permission and verify the launcher can recover. Check battery use during a long idle session.
+
+## Preview 14 power and interaction checks
+
+- Compare previews 13 and 14 on the same device at fixed brightness, refresh rate, size and opacity. Repeat equal-length trials with naps disabled at full opacity, faded below 50%, and with the screen off. Compare CPU time and battery use separately. The seeded timing test counts scheduled callbacks during breathing only. It cannot measure power consumption.
+- Check each Hide path in PREVIEW.md. Turn off the screen during goodbye and confirm Lumi stays hidden on unlock. Verify reduced motion hides immediately.
+- Lock during a nap and unlock before and after its deadline. Confirm sleeping resumes or Lumi wakes as appropriate. Test greetings with idle expressions on, then off. After a successful greeting, repeat within 30 minutes in the same session and expect no second wave.

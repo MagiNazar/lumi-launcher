@@ -6,7 +6,7 @@
 
 A small floating shortcut for Android 8 and newer. Double tap Lumi to open the official [ChatGPT app](https://play.google.com/store/apps/details?id=com.openai.chatgpt). Drag her to a convenient spot and hold her for 650 ms to open her menu.
 
-**v0.5.0 · The Companion Update** · Java · Android SDK 35 · [Source available · No sales](LICENSE)
+**0.5.0-preview14 · The Companion Update** · Java · Android SDK 35 · [Source available · No sales](LICENSE)
 
 [Privacy and permissions](PRIVACY.md) · [Security and reporting](SECURITY.md) · [Pre-release review](docs/SECURITY-REVIEW.md)
 
@@ -16,9 +16,9 @@ A small floating shortcut for Android 8 and newer. Double tap Lumi to open the o
 
 [Download the current source](https://github.com/MagiNazar/lumi-launcher/archive/refs/heads/main.zip) · [What changed](CHANGELOG.md) · [Build instructions](#build-and-test)
 
-The Companion Update is available as source. The APK under [v0.1.2](https://github.com/MagiNazar/lumi-launcher/releases/tag/v0.1.2) is the older prototype. Local test builds use the separate Lumi Preview app identity.
+Preview 14 is the current Android source build. The [roadmap](ROADMAP.md#android-launcher) tracks the remaining steps for 1.0. The APK under [v0.1.2](https://github.com/MagiNazar/lumi-launcher/releases/tag/v0.1.2) is the older prototype. Local test builds use the separate Lumi Preview app identity.
 
-**Security notice** — AVG flagged a Lumi Preview installation as suspicious. The detection remains unresolved. Keep device protection enabled and stop testing if you see an alert. A production-signed v0.5.0 APK is pending review.
+**Security notice** — AVG flagged a Lumi Preview installation as suspicious. The detection remains unresolved. Keep device protection enabled and stop testing if you see an alert. Production signing and release testing are still pending.
 
 1. Build the preview from source below. Install only builds you trust.
 2. Open **Lumi Preview**. Tap the large wolf on the setup screen to preview her expressions.

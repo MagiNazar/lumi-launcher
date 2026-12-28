@@ -35,8 +35,8 @@ if (!$UnsignedCheck) {
     Write-Warning 'Packaging rehearsal only. Signature and signer identity are unchecked.'
 }
 $info = Invoke-LumiTool "$Tools/aapt2$ext" dump badging $Apk
-$identity = if ($Preview) { "package: name='io.github.maginazar.lumi.preview' versionCode='14' versionName='0.5.0-preview11'" }
-            else { "package: name='io.github.maginazar.lumi' versionCode='15' versionName='0.5.0'" }
+$identity = if ($Preview) { "package: name='io.github.maginazar.lumi.preview' versionCode='17' versionName='0.5.0-preview14'" }
+            else { "package: name='io.github.maginazar.lumi' versionCode='18' versionName='0.5.0'" }
 $label = if ($Preview) { 'Lumi Preview' } else { 'Lumi Launcher' }
 if (!$info[0].StartsWith("$identity ") -or $info -cnotcontains "application-label:'$label'" -or
     $info -notcontains "minSdkVersion:'26'" -or $info -notcontains "targetSdkVersion:'35'" -or

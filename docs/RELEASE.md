@@ -1,4 +1,6 @@
-# v0.5.0 release checklist
+# Launcher 1.0 release checklist
+
+Preview 14 is the tested baseline. The production scripts still target 0.5.0. Before rehearsing 1.0, update the production version and APK filename in `build.ps1`, the production identity in `Verify-Lumi.ps1` and the release notes together. Keep the preview identity separate.
 
 ## Before signing
 
@@ -25,13 +27,13 @@ $expected = Read-Host 'Public SHA-256 certificate fingerprint from your signing 
 Enter the signing password only at the local signing tool prompt. The build calls the verifier automatically. Record the exact resulting path, SHA-256 and certificate fingerprint. To repeat the check on that same signed file, run
 
 ~~~powershell
-$file = Read-Host 'Full path to Lumi-0.5.0.apk'
+$file = Read-Host 'Full path to Lumi-1.0.0.apk'
 ./Verify-Lumi.ps1 -Apk $file -ExpectedSignerSha256 $expected
 ~~~
 
 ## Before publishing
 
-1. Confirm `io.github.maginazar.lumi`, version `0.5.0`, code 15, label **Lumi Launcher**, the intended signer and the expected permissions. Inspect any unexpected changes. The verifier checks the standalone package layout and assets. The behavior tests run against the checked-out Java code.
+1. Confirm `io.github.maginazar.lumi`, version `1.0.0`, code 18, label **Lumi Launcher**, the intended signer and the expected permissions. Inspect any unexpected changes. The verifier checks the standalone package layout and assets. The behavior tests run against the checked-out Java code.
 2. Scan and test the exact signed file on Android. Stop if a security product flags it. Check installation, overlay permission revocation, notification controls, gestures, idle behavior and ChatGPT launching.
 3. Prepare the release from the reviewed commit. Attach only the verified signed APK, its checksum and the intended public license or assets. Include the public signer fingerprint, upgrade notes, [changelog](../CHANGELOG.md), [privacy](../PRIVACY.md) and [security](../SECURITY.md) links.
 4. Verify a fresh download against the recorded hash and signing certificate. Never upload keystores, local debug material, passwords or unsigned packages.

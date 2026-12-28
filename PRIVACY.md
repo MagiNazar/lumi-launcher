@@ -8,7 +8,7 @@ This describes the Android v0.5.0 source, including the Preview 11 behavior. Lum
 | --- | --- |
 | Settings and last overlay position | Stored in private Android preferences named `play` and `position`. They survive restarts. Clear app storage or uninstall to remove them. |
 | Gesture samples | Touch positions and timing help distinguish a tap, a stroke, a drag and a spin. The service holds a bounded trail in memory, replaces it on a new gesture and writes only the overlay position to storage. |
-| Screen state and stylus hover | Screen on/off events pause and resume activity. Hover over Lumi can trigger an expression. Neither is logged. |
+| Screen state and stylus hover | Screen on/off events pause and resume activity. An Android user-present broadcast after unlock can trigger a silent wave. The service keeps only elapsed timing in memory, with no unlock history. Hover over Lumi can trigger an expression. Neither is logged. |
 | Sleep and animation state | Held in memory while the companion service runs. Audio plays from the bundled howl file. |
 
 The app declares no Internet, microphone, camera, location, contacts or shared-storage permission. It contains no analytics or advertising SDK. It has no accessibility service, notification listener, keyboard or screen capture feature. The manifest disables Android app backup. The app does not read conversations, credentials or notification contents.

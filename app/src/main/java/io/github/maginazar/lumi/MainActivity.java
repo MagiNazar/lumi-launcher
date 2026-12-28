@@ -92,6 +92,8 @@ public final class MainActivity extends Activity {
         toggle("locked","Lock position",false);
         toggle("idles","Idle expressions and movements",true);
         toggle("howlSound","Play sound for Interact → Howl",true);
+        toggle("autoNap","Nap after 6 minutes without touching Lumi",true);
+        toggle("greeting","Wave on 50% of eligible unlocks",true);
         toggle("haptic","Haptic feedback",true);
         toggle("hover","React to stylus hover",true);
         toggle("reduce","Reduce motion",false);
@@ -182,7 +184,8 @@ public final class MainActivity extends Activity {
         slider("size","Lumi size",50,200,100,"%");
         status=label("",15,20,0xff315481);
         action=button("",true,v -> {
-            if (LumiService.visible) stopService(new Intent(this,LumiService.class));
+            boolean hiding=LumiService.visible;
+            if (hiding) startService(new Intent(this,LumiService.class).setAction("hide"));
             else if (!Settings.canDrawOverlays(this)) {
                 try { startActivity(new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
                     Uri.parse("package:"+getPackageName()))); }
@@ -190,7 +193,7 @@ public final class MainActivity extends Activity {
                     Toast.makeText(this,"Find Display over other apps in Settings",Toast.LENGTH_LONG).show();
                 }
             } else startForegroundService(new Intent(this,LumiService.class));
-            action.postDelayed(this::refresh,350);
+            action.postDelayed(this::refresh,hiding?Motion.waveDuration()+250:350);
         });
         button("Open ChatGPT",false,v -> launch(this));
         toggle("home","Open ChatGPT on its home screen",true);

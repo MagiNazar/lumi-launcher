@@ -17,8 +17,8 @@ if ($Release -and (($ExpectedSignerSha256 -replace '[:\s]','') -notmatch '^[a-fA
     throw 'Pass -ExpectedSignerSha256 with the public certificate fingerprint recorded during key setup.'
 }
 $production = $Release -or $UnsignedReleaseCheck
-$versionCode = if ($production) { 15 } else { 14 }
-$versionName = if ($production) { '0.5.0' } else { '0.5.0-preview11' }
+$versionCode = if ($production) { 18 } else { 17 }
+$versionName = if ($production) { '0.5.0' } else { '0.5.0-preview14' }
 $ext = if ($IsWindows) { '.exe' } else { '' }
 $jar = "$Platform/android.jar"
 if (!(Test-Path $jar)) { throw 'Install SDK platform 35 and set ANDROID_HOME' }

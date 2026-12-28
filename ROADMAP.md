@@ -28,9 +28,13 @@ Start a [Linux test lab on Windows](editions/linux.md#linux-test-lab-on-windows)
 
 Once the shared code builds locally, add GitHub Actions jobs for Windows, Linux and macOS. Replay the same gestures with a fixed random seed on each platform. Keep interactive desktop checks and physical hardware results separate from automated build results.
 
-## Android preview
+## Android Launcher
 
-Test the hold menu, idle expressions and sleeping gestures on a phone before publishing. Check small screens, display scaling, position lock, reduced motion and screen-off behavior.
+Preview 14 completes the planned launcher features. Keep this version focused on fixes and release testing. Before 1.0, resolve the AVG report, verify the production signing identity and test the exact signed APK on a phone. Follow the [release checklist](docs/RELEASE.md).
+
+## Companion features
+
+Develop companion features separately so they can evolve without delaying Launcher 1.0. Start by exploring how Lumi responds to familiar interactions over time. Keep the launcher usable on its own and check the battery impact of new behaviors against Preview 14.
 
 ## iPhone and iPad
 

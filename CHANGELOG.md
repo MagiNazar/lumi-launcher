@@ -1,5 +1,18 @@
 # Changelog
 
+## Preview 14
+
+- Wave goodbye on Hide and greet on 50% of eligible unlocks. Keep the 30-minute greeting cooldown.
+- Space out breathing updates between eye movements, pause pending animations and nap callbacks with the screen off, and reuse screen bounds during drags. Skip unchanged window positions and redundant position saves.
+
+## Preview 13
+
+- Tune the main blink distribution to 80% normal, 11% double, 8% slow and 1% wink.
+
+## Preview 12
+
+- Add gentle ear twitches, more varied blinks, a longer petting response, automatic naps and optional unlock greetings.
+
 ## 0.5.0 · The Companion Update (source release)
 
 - Add subtle glances and brief blinks between larger idle reactions, timed independently of head movements.

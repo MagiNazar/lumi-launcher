@@ -19,8 +19,25 @@ public class Check {
         assert !Motion.moved(3,4,5) && Motion.moved(-4,4,5);
         Motion.Eyes eyes=new Motion.Eyes();
         java.util.Random rng=new java.util.Random(725);
+        long previousTicks=0,normalTicks=0,fadedTicks=0;
         for(int duration=5400;duration<9000;duration++){
             eyes.plan(rng,duration);
+            previousTicks+=(duration+65)/66;
+            for(int mode=0;mode<2;mode++){
+                int now=0,frames=0,closures=0;
+                boolean shut=false,sawGlance=false;
+                while(now<duration){
+                    int step=eyes.nextDelay(now,duration,mode==1);
+                    assert step>=1 && step<=(mode==1?180:120);
+                    if(!shut && eyes.closed(now))closures++;
+                    shut=eyes.closed(now);
+                    if(Math.abs(eyes.offset(now))>3.4f)sawGlance=true;
+                    frames++;now+=step;
+                }
+                assert now==duration && sawGlance;
+                assert closures==1+(eyes.kind==Motion.Eyes.DOUBLE?1:0)+(eyes.second>=0?1:0);
+                if(mode==0)normalTicks+=frames;else fadedTicks+=frames;
+            }
             int blinkFrames=0,glanceFrames=0;
             for(int ms=0;ms<duration;ms+=66){
                 float x=eyes.offset(ms);
@@ -28,9 +45,28 @@ public class Check {
                 if(eyes.closed(ms)){blinkFrames++;assert x==0;}
                 if(x!=0)glanceFrames++;
             }
-            assert blinkFrames==(duration>=7200?4:2);
+            int first=eyes.kind==Motion.Eyes.WINK?5:eyes.kind==Motion.Eyes.DOUBLE?4:
+                eyes.kind==Motion.Eyes.SLOW?8:2;
+            assert blinkFrames==first+(duration>=7200?2:0);
+            assert eyes.wink(eyes.blink)==(eyes.kind==Motion.Eyes.WINK);
+            assert !eyes.wink(eyes.blink+330);
+            if(eyes.kind==Motion.Eyes.DOUBLE)assert !eyes.closed(eyes.blink+200);
+            if(eyes.kind==Motion.Eyes.SLOW)assert eyes.lidAlpha(eyes.blink+264)==255;
             assert glanceFrames>=10 && eyes.offset(duration)==0;
         }
+        int[] distribution=new int[4],weights=new int[27];
+        for(int i=0;i<1000;i++)distribution[Motion.Eyes.gesture(i)]++;
+        assert java.util.Arrays.equals(distribution,new int[]{800,110,80,10});
+        for(int i=0;i<10;i++)weights[Motion.idleChoice(i)]++;
+        assert weights[Motion.BLINK]==4 && weights[Motion.EAR_L]==2 && weights[Motion.EAR_R]==2;
+        assert weights[Motion.GLANCE_L]==1 && weights[Motion.GLANCE_R]==1;
+        int waves=0;
+        for(int i=0;i<100;i++)if(Motion.greet(30000,1800000,i))waves++;
+        assert waves==50 && Motion.greet(30000,1800000,49) && !Motion.greet(30000,1800000,50);
+        assert Motion.waveDuration()==700;
+        assert fadedTicks<normalTicks && normalTicks<previousTicks;
+        System.out.println("3600 breathing cycles, baseline / active / faded ticks: "+previousTicks+" / "+normalTicks+" / "+fadedTicks);
+        assert !Motion.greet(29999,1800000,0) && !Motion.greet(31000,1799999,0);
         assert Motion.DEFAULT_SPIN==0;
         assert Motion.direction(-12,1,-1)==Motion.LEFT;
         assert Motion.direction(12,1,-1)==Motion.RIGHT;

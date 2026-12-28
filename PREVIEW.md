@@ -1,4 +1,4 @@
-# Lumi 0.5.0 preview 11
+# Lumi 0.5.0 preview 14
 
 Development preview. Production signing and AVG review are pending. This project uses io.github.maginazar.lumi.preview for local development. The original 0.1.2 release remains separate. Signing does not settle the open AVG detection. Keep device safeguards enabled and stop if any scanner flags the preview.
 
@@ -19,3 +19,16 @@ Compare Precise, Playful and Zoomies. Test corners, switching orientation, retur
 ## Production builds
 
 See the [release checklist](docs/RELEASE.md) for unsigned rehearsal, local signing and independent fingerprint verification. The preview package remains separate.
+
+## Preview 14 · quiet interactions
+
+- During ordinary idle choices, blinks account for 40%, each ear for 20% and each head glance for 10%. Scratches use a separate counter. Most ear events move only the tip. Occasional full ear flops remain.
+- The primary breathing blink has an 80% normal, 11% double, 8% slow and 1% wink distribution. These are per opportunity. A longer cycle can contain another normal blink.
+- Stroke Lumi for a longer closed-eye smile and gentle wag. Sleeping strokes still use the nuzzle.
+- With idle motion and automatic naps enabled, leave Lumi untouched on screen for three minutes to see drowsiness. After six minutes she starts a 15-minute nap. Tap to wake. Screen-off pauses the idle routine and screen-on restarts the countdown.
+- After 30 seconds or more of screen-off time, an eligible unlock has a 50% chance of a wave. The cooldown is 30 minutes per service session. No sound plays. Sleeping, busy and reduced-motion states suppress greetings.
+- Turn off automatic naps or greetings separately in settings. Check Android's Reduce motion setting and Lumi's idle toggle too.
+
+This build has separate tests from the earlier Preview 11 review. The AVG detection remains unresolved.
+- Hide from the menu, hold shortcut, notification or settings. Expect one silent 700 ms wave before the overlay closes. The notification shade may cover the wave. Screen-off and reduced motion skip it.
+- Quiet breathing updates less often, especially below 50% opacity. Check that brief eye movements remain clear and that dragging still settles smoothly at the screen edges.

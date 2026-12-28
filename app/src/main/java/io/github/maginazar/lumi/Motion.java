@@ -138,8 +138,13 @@ final class Motion {
     }
     // These small gestures share the breathing clock and never restart the pose.
     static final class Eyes {
-        int glance,hold,blink,second,sign;
+        static final int NORMAL=0, DOUBLE=1, SLOW=2, WINK=3;
+        int glance,hold,blink,second,sign,kind;
+        static int gesture(int draw){
+            return draw<10?WINK:draw<90?SLOW:draw<200?DOUBLE:NORMAL;
+        }
         void plan(java.util.Random random,int duration){
+            kind=gesture(random.nextInt(1000));
             boolean first=random.nextBoolean();
             int early=800+random.nextInt(850);
             int late=duration/2+random.nextInt(640);
@@ -150,7 +155,34 @@ final class Motion {
             second=duration>=7200?duration-1050:-1;
         }
         boolean closed(long ms){
-            return (ms>=blink && ms<blink+132) || (second>=0 && ms>=second && ms<second+132);
+            long t=ms-blink;
+            int length=kind==SLOW?528:kind==WINK?330:132;
+            return (t>=0 && t<length) || (kind==DOUBLE && t>=264 && t<396)
+                || (second>=0 && ms>=second && ms<second+132);
+        }
+        boolean wink(long ms){return kind==WINK && ms>=blink && ms<blink+330;}
+        int lidAlpha(long ms){
+            if(kind!=SLOW || ms<blink || ms>=blink+528)return 255;
+            return Math.min(255,(int)(Math.min(ms-blink,blink+528-ms)*255/132));
+        }
+        // Keep the start and end of each gesture exact. Spend fewer frames
+        // on the slow part of a breath and keep the quick eye movements smooth.
+        int nextDelay(int ms,int period,boolean faded){
+            int next=Math.min(period,ms+(faded?180:120));
+            if(ms<glance)next=Math.min(next,glance);
+            else if(ms<glance+150)next=Math.min(next,Math.min(ms+50,glance+150));
+            else if(ms<glance+150+hold)next=Math.min(next,glance+150+hold);
+            else if(ms<glance+360+hold)next=Math.min(next,Math.min(ms+52,glance+360+hold));
+            int t=ms-blink;
+            if(t<0)next=Math.min(next,blink);
+            else if(kind==SLOW && t<528){
+                if(t<132 || t>=396)next=Math.min(next,ms+44);
+                else next=Math.min(next,blink+396);
+            }else if(kind==WINK && t<330)next=Math.min(next,blink+330);
+            else if(t<132)next=Math.min(next,blink+132);
+            else if(kind==DOUBLE && t<396)next=Math.min(next,blink+(t<264?264:396));
+            if(second>=0 && ms<second+132)next=Math.min(next,ms<second?second:second+132);
+            return Math.max(1,next-ms);
         }
         float offset(long ms){
             long t=ms-glance;
@@ -160,6 +192,15 @@ final class Motion {
         }
     }
     static final int IDLE=0, RIGHT=1, LEFT=2, WAVE=3, JUMP=4, SAD=5, HOWL=6, THINK=7, REVIEW=8, UP=9, DOWN=10;
+    static int idleChoice(int roll){
+        if(roll<4)return BLINK;
+        if(roll<6)return EAR_L;
+        if(roll<8)return EAR_R;
+        return roll==8?GLANCE_L:GLANCE_R;
+    }
+    static boolean greet(long away,long sinceWave,int roll){
+        return away>=30000 && sinceWave>=1800000 && roll<50;
+    }
     static final int DEFAULT_SPIN=0;
     static final int[][] TIMES = {
         {280,110,110,140,140,320}, {120,120,120,120,120,120,120,220},
@@ -170,18 +211,18 @@ final class Motion {
     };
     // Sprite IDs 0–87 refer to the original 8-column sheet, 100–115 to chill.png.
     static final int STRETCH=11, SCRATCH=12, GLANCE_L=13, GLANCE_R=14, BLINK=15,
-        EAR_L=16, EAR_R=17, SLEEP=18, NUZZLE=19, LOOK_L=20, LOOK_R=21, SMILE=22, DOZE=23, LOOK_UP=24, LOOK_DOWN=25;
+        EAR_L=16, EAR_R=17, SLEEP=18, NUZZLE=19, LOOK_L=20, LOOK_R=21, SMILE=22, DOZE=23, LOOK_UP=24, LOOK_DOWN=25, DROWSY=26, FLOP_L=27, FLOP_R=28;
     static final int[][] CLIPS={
         {112,113,114,113,112,115}, {100,101,102,103,102,101,100},
         {86,85,84,85,86}, {73,74,75,74,73},
-        {3,0}, {104}, {105},
-        {108,111}, {108,109,110,109,111}, {84}, {75}, {3}, {106,107}, {72}, {80}
+        {3,0}, {0}, {0},
+        {108,111}, {108,109,110,109,111}, {84}, {75}, {3}, {106,107}, {72}, {80}, {106,3,106}, {104}, {105}
     };
     static final int[][] DELAYS={
         {360,320,520,220,160,340}, {190,125,115,125,115,130,170},
         {190,210,880,220,190}, {190,210,880,220,190},
-        {160,350}, {1250}, {1250},
-        {1950,1850}, {90,200,520,190,330}, {0}, {0}, {850}, {480,330}, {0}, {0}
+        {160,350}, {640}, {640},
+        {1950,1850}, {90,200,520,190,330}, {0}, {0}, {1750}, {480,330}, {0}, {0}, {940,520,780}, {1250}, {1250}
     };
     static int[] menu(int w,int h,int x,int y,int pw,int ph,int mw,int mh){
         int right=w-x-pw,below=h-y-ph;
@@ -203,6 +244,11 @@ final class Motion {
         return new int[]{clamp(left,w-mw),clamp(top,h-mh),gaze};
     }
     static int clamp(int n, int max) { return Math.max(0, Math.min(n, max)); }
+    static int waveDuration(){
+        int total=0;
+        for(int delay:TIMES[WAVE])total+=delay;
+        return total;
+    }
     static boolean running(int pose){
         return pose==UP || pose==DOWN || pose==LEFT || pose==RIGHT;
     }

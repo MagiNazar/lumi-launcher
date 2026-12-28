@@ -1,6 +1,6 @@
 > **Companion 0.1 development branch** · [First Bonds](editions/companion.md) · [Prototype tests](companion/README.md) · [Launcher main branch](https://github.com/MagiNazar/lumi-launcher/tree/main)
 >
-> The Android build below still produces Launcher. Companion has no installable build yet.
+> The Android build below still produces Launcher. For the standalone My Lumi Android prototype, see [Companion build instructions](companion/README.md).
 
 # Lumi Launcher <img src="docs/zoomies-hd.gif" width="155" align="middle" alt="Lumi gets the zoomies">
 

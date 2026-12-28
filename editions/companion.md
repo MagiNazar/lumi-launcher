@@ -4,13 +4,13 @@
 
 <img src="../docs/zoomies-hd.gif" width="220" alt="Lumi running and stopping to howl">
 
-**In development.** The first prototype models how Lumi remembers time together. The Android interface and downloadable Companion app are still to come. [Lumi Launcher](android.md) remains available separately.
+**In development.** The first prototype models how Lumi remembers time together. The standalone My Lumi Android screen is available [as source](../companion/README.md). Device testing is pending. [Lumi Launcher](android.md) remains available separately.
 
 ## My Lumi
 
-The introductory tutorial will invite you to pet Lumi, play with her, feed her and send her home. Complete all four in any order to reveal your first heart in settings. The hearts stay off the floating overlay.
+The introductory tutorial invites you to pet Lumi, play with her, feed her and send her home. Complete all four in any order to reveal your first heart in My Lumi. The hearts stay off the floating overlay.
 
-**❤️❤️💙🩶🩶** means two full hearts today, a third you’ve earned before and two still to discover. Red hearts show current affection. Blue hearts recover faster and keep their unlocked reactions. Grey hearts mark new milestones. A text label will show quarter-heart progress and explain each color.
+**❤️❤️💙🩶🩶** means two full hearts today, a third you’ve earned before and two still to discover. Red hearts show current affection. Blue hearts recover faster and keep their unlocked reactions. Grey hearts mark new milestones. A text label shows quarter-heart progress.
 
 | Hearts first reached | Stage | Planned reactions |
 | --- | --- | --- |
@@ -24,7 +24,7 @@ Each full week away costs a quarter heart, down to a minimum of one. Vacation mo
 
 ## A little care
 
-Five bones show how full Lumi is. A meal refills them and they empty over about a day. An empty bowl never costs hearts. Later, a rare cold might bring a sneeze and a little blanket. Medicine will help, and she’ll recover on her own too. No illness rolls while you’re away.
+A fullness score out of five shows how full Lumi is. A meal refills them and they empty over about a day. An empty bowl never costs hearts. Later, a rare cold might bring a sneeze and a little blanket. Medicine will help, and she’ll recover on her own too. No illness rolls while you’re away.
 
 ## Lumi’s journal
 

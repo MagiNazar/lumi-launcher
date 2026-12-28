@@ -1,6 +1,25 @@
 # First Bonds development notes
 
-This directory is separate from the Launcher build. Building the Android project on this branch still produces Launcher. The prototype runs as plain Java and has no timers, network calls or Android dependencies.
+My Lumi is a standalone Android experiment in this branch. Its package is `io.github.maginazar.companion`. The root project still builds Launcher. This screen requests no permissions and runs entirely inside its own activity.
+
+## Build the Android preview
+
+From the repository root in PowerShell 7 with a JDK, Android SDK Platform 35, Build Tools 35.0.0 and ANDROID_HOME configured, run
+
+```powershell
+./companion/build-preview.ps1
+```
+
+The script creates a local test key under companion/build, verifies the APK signature, alignment, package name and permission list, and prints its path. Preserve that debug key for local upgrades. Never distribute a debug build as a production release. Windows packaging and UI checks are pending.
+
+## First phone checks
+
+1. Verify the package and scan the file before testing. Keep protections enabled. Stop if a scanner flags it.
+2. Try Pet and Play, close the app, then reopen it. Check that two steps are complete. Feed Lumi and tap Home. The first heart should appear with a dated journal entry.
+3. Enable vacation mode, rotate the phone and reopen the app. Check that care stays disabled. Resume care and check the text feedback.
+4. Check large fonts, screen insets and scrolling. Progress and journal data live in private app storage. Uninstalling clears them.
+
+Home is a text response and tutorial step. The portrait is static. A simple mood label reflects vacation, hunger and introduction status. The screen refreshes on resume and interaction. It does not run an overlay, listen for unlocks or animate the den yet.
 
 ## Run the checks
 
@@ -11,6 +30,7 @@ mkdir -p build/bond
 javac -d build/bond companion/src/io/github/maginazar/companion/*.java companion/tests/*.java
 java -cp build/bond BondTest
 java -cp build/bond WelcomeTest
+java -cp build/bond StoreTest
 ```
 
 ## Welcome and care events
@@ -25,9 +45,9 @@ Snapshots now use LumiBond/2 to remember the welcome across restarts. The reader
 
 ## Integration plan
 
-1. Give Companion its own app identity before device testing. Show the tutorial, heart row, fullness, vacation switch and journal in My Lumi. Keep everyday Launcher controls available.
-2. Load one Bond instance and serialize changes on a single owner thread. Supply UTC epoch milliseconds. Connect the events above and save after changes, including an unlock welcome.
-3. Save the versioned snapshot atomically in private app storage after changes. Handle damaged or unknown saves without overwriting them. The prototype supports byte round trips only. It has no disk adapter or sync transport yet.
+1. Test the Android activity, journal, vacation switch and private file replacement on a device.
+2. Keep mutations on one owner thread. If save latency warrants it, serialize disk operations on a worker.
+3. Use eligibleUnlock only when a visible companion can greet the user. The activity uses deliberate actions for now.
 4. Reuse Preview 14’s wave for paw requests, stretch for play bows, smile and nuzzle for affection and directional running for zoomies. Interrupt movement immediately on touch. Honor reduced motion, position lock and screen boundaries.
 5. Test a basic den and compare idle battery use against Launcher on the same phone. Evaluate moods, energy and time of day on existing events. Avoid periodic polling.
 6. Before cross-device tests, define a portable identity, event IDs and conflict rules so replaying a meal or milestone cannot duplicate it. Keep device settings local.

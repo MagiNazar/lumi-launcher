@@ -2,19 +2,27 @@
 
 <img src="docs/howl.png" width="144" alt="Lumi the silver wolf pup lifting her nose for a silent howl">
 
-A small floating shortcut for Android 8 and newer. Tap Lumi to open the official [ChatGPT app](https://play.google.com/store/apps/details?id=com.openai.chatgpt). Drag her to a convenient spot and hold her for 650 ms to hide her.
+A small floating shortcut for Android 8 and newer. Double tap Lumi to open the official [ChatGPT app](https://play.google.com/store/apps/details?id=com.openai.chatgpt). Drag her to a convenient spot and hold her for 650 ms to hide her.
 
-**Android prototype 0.1.2** · Java · Android SDK 35 · [Source available · No sales](LICENSE)
+**Development preview 0.2.0** · Java · Android SDK 35 · [Source available · No sales](LICENSE)
 
 ## Try it
 
-1. Build from source below or use the [prototype release](https://github.com/MagiNazar/lumi-launcher/releases). Install only builds you trust.
-2. Open **Lumi Launcher**. Tap the large wolf on the setup screen to preview her expressions.
-3. Choose **Open overlay settings**. Select Lumi Launcher in Android's list if prompted and allow **Display over other apps**.
-4. Return and choose **Show Lumi**. Switch to your home screen. Tap the floating pup to open ChatGPT. If ChatGPT is missing, Lumi tries to open its Google Play listing.
+The [published prototype](https://github.com/MagiNazar/lumi-launcher/releases) uses a single tap. The instructions below describe the separate [development preview](PREVIEW.md). See the [changelog](CHANGELOG.md) for changes since 0.1.2.
+
+1. Build the preview from source below. Install only builds you trust.
+2. Open **Lumi Preview**. Tap the large wolf on the setup screen to preview her expressions.
+3. Choose **Open overlay settings**. Select Lumi Preview in Android's list if prompted and allow **Display over other apps**.
+4. Return and choose **Show Lumi**. Switch to your home screen. Double tap the floating pup to open ChatGPT. If ChatGPT is missing, Lumi tries to open its Google Play listing.
 5. Hold Lumi or use **Hide Lumi** in the launcher to stop the service. You can revoke overlay access at any time in Android Settings.
 
 The app stores the last position on your phone. It starts only on request. Android may hide overlays on sensitive screens or stop the service. Some devices restrict opening other apps from overlays. Use **Open ChatGPT** in the setup screen as a fallback.
+
+## Playing with Lumi
+
+Tap for a reaction. Stroke sideways or vertically and back, then lift to pet her. For a spin, trace a steady circle in either direction, ending near your starting point. Choose Precise for stricter loops or Easy for smaller ones. You can swap single and double taps, change movement and fading, or switch on dark mode.
+
+Lumi requests the ChatGPT home screen by default. If the installed app cannot handle the link, Lumi tries a normal launch. Turn off the home screen option to use normal launch every time.
 
 ## What stays private
 

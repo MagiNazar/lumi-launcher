@@ -1,10 +1,10 @@
-# Lumi 0.2.0 preview 10
+# Lumi 0.5.0 preview 11
 
 Development preview. The APK remains private. This project uses io.github.maginazar.lumi.preview for local development. The current 0.1.2 release remains separate. Signing does not settle the open AVG detection. Keep device safeguards enabled and stop if any scanner flags the preview.
 
 ## Try on a test device
 
-Move Lumi near the bottom of a portrait screen and hold. Check that the menu opens above when space allows and her gaze follows it. Repeat near the top and sides. Test Interact → Howl at low media volume, then turn off its sound and repeat. Observe the pauses between glances over a minute.
+Move Lumi near the bottom of a portrait screen and hold. Check that the menu opens above when space allows and her gaze follows it. Repeat near the top and sides. Test Interact → Howl at low media volume, then turn off its sound and repeat. Watch for small eye shifts and brief blinks during breathing. Check that the eyes settle before a larger reaction. Toggle idle expressions off and back on.
 
 Hold at each corner and test the menu in both themes. Try Interact, Back, locking, unlocking and tapping outside. Turn on Sleep, stroke once and lift. Lumi should nuzzle and stay asleep. Tap once to wake her with a stretch. Check that idle expressions pause during movement. Test the hold-to-hide option and the notification Hide action.
 

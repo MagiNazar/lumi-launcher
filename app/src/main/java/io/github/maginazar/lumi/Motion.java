@@ -136,6 +136,29 @@ final class Motion {
             return side || upDown ? 1 : 0;
         }
     }
+    // These small gestures share the breathing clock and never restart the pose.
+    static final class Eyes {
+        int glance,hold,blink,second,sign;
+        void plan(java.util.Random random,int duration){
+            boolean first=random.nextBoolean();
+            int early=800+random.nextInt(850);
+            int late=duration/2+random.nextInt(640);
+            glance=first?early:late;
+            blink=first?late:early;
+            sign=random.nextBoolean()?1:-1;
+            hold=440+random.nextInt(520);
+            second=duration>=7200?duration-1050:-1;
+        }
+        boolean closed(long ms){
+            return (ms>=blink && ms<blink+132) || (second>=0 && ms>=second && ms<second+132);
+        }
+        float offset(long ms){
+            long t=ms-glance;
+            if(t<=0 || t>=hold+360)return 0;
+            float amount=Math.min(1f,Math.min(t/150f,(hold+360-t)/210f));
+            return sign*3.5f*amount*amount*(3-2*amount);
+        }
+    }
     static final int IDLE=0, RIGHT=1, LEFT=2, WAVE=3, JUMP=4, SAD=5, HOWL=6, THINK=7, REVIEW=8, UP=9, DOWN=10;
     static final int DEFAULT_SPIN=0;
     static final int[][] TIMES = {

@@ -7,7 +7,12 @@ import android.view.View;
 import java.io.*;
 
 final class Wolf extends View {
-    private static Bitmap sheet,vertical,chill;
+    private static Bitmap sheet,vertical,chill,eyeStrip;
+    private final Motion.Eyes eyes=new Motion.Eyes();
+    private final Rect lids=new Rect(613,63,719,123);
+    private final RectF lidTarget=new RectF(37,66,143,126);
+    private static final int NX=28,NY=12;
+    private final float[] vertices=new float[2*(NX+1)*(NY+1)];
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
     private final Rect src = new Rect(), dst = new Rect();
     private int row, frame;
@@ -17,6 +22,7 @@ final class Wolf extends View {
         if (sheet == null) {
             try (InputStream stream = c.getAssets().open("lumi.png")) {
                 sheet = BitmapFactory.decodeStream(stream);
+                eyeStrip=Bitmap.createBitmap(sheet,34,78,112,42);
                 try(InputStream runs=c.getAssets().open("vertical.png")){
                     vertical=BitmapFactory.decodeStream(runs);
                 }
@@ -70,6 +76,7 @@ final class Wolf extends View {
         if(pose==Motion.IDLE){
             breathStart=android.os.SystemClock.uptimeMillis();
             breathPeriod=5400+random.nextInt(3600);
+            eyes.plan(random,breathPeriod);
         }
         row=pose;frame=0;schedule();
     }
@@ -94,7 +101,35 @@ final class Wolf extends View {
         schedule();
     }
     @Override protected void onDetachedFromWindow(){ removeCallbacks(tick); super.onDetachedFromWindow(); }
+    private void drawEyes(Canvas canvas,long elapsed){
+        float shift=eyes.offset(elapsed);
+        boolean closed=eyes.closed(elapsed);
+        if(!closed && shift==0)return;
+        canvas.save();
+        canvas.scale(getWidth()/192f,getHeight()/208f);
+        if(closed){
+            // Keep the closed eyes aligned without moving the ears or paws.
+            canvas.drawBitmap(sheet,lids,lidTarget,paint);
+        }else{
+            // Taper eye travel to zero at each outline and at the bridge of the nose.
+            int k=0;
+            for(int j=0;j<=NY;j++){
+                float y=78+j*3.5f;
+                float vertical=Math.max(0f,1f-Math.abs(y-99)/14f);
+                for(int i=0;i<=NX;i++){
+                    float x=34+i*4;
+                    float distance=Math.min(Math.abs(x-67),Math.abs(x-113));
+                    float horizontal=Math.max(0f,1f-distance/15f);
+                    vertices[k++]=x+shift*vertical*horizontal;
+                    vertices[k++]=y;
+                }
+            }
+            canvas.drawBitmapMesh(eyeStrip,NX,NY,vertices,0,null,0,paint);
+        }
+        canvas.restore();
+    }
     @Override protected void onDraw(Canvas canvas) {
+        long elapsed=-1;
         boolean upright=row==Motion.UP || row==Motion.DOWN;
         int strip=upright?row-Motion.UP:row,col=frame;
         Bitmap texture=upright?vertical:sheet;
@@ -104,13 +139,15 @@ final class Wolf extends View {
             else {strip=code/8;col=code%8;}
         }else if(row==Motion.IDLE && idles && !reduced && ValueAnimator.areAnimatorsEnabled()){
             // A continuous shallow breath, anchored at the paws. No pose jumps.
-            double phase=(android.os.SystemClock.uptimeMillis()-breathStart)*4*Math.PI/Math.max(1,breathPeriod);
+            elapsed=android.os.SystemClock.uptimeMillis()-breathStart;
+            double phase=elapsed*4*Math.PI/Math.max(1,breathPeriod);
             float rise=(float)(1-Math.cos(phase))*.5f;
             canvas.scale(1f+.004f*rise,1f+.016f*rise,getWidth()*.5f,getHeight()*.94f);
         }
         src.set(192*col,208*strip,192*(col+1),208*(strip+1));
         dst.set(0,0,getWidth(),getHeight());
         canvas.drawBitmap(texture,src,dst,paint);
+        if(elapsed>=0)drawEyes(canvas,elapsed);
     }
 }
 

@@ -4,7 +4,7 @@
 
 A small floating shortcut for Android 8 and newer. Double tap Lumi to open the official [ChatGPT app](https://play.google.com/store/apps/details?id=com.openai.chatgpt). Drag her to a convenient spot and hold her for 650 ms to open her menu.
 
-**Development preview 0.2.0** · Java · Android SDK 35 · [Source available · No sales](LICENSE)
+**Development preview 0.5.0 · The Companion Update** · Java · Android SDK 35 · [Source available · No sales](LICENSE)
 
 ## Try it
 

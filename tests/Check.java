@@ -17,6 +17,20 @@ public class Check {
         assert Motion.clamp(-5,10)==0 && Motion.clamp(11,10)==10;
         assert Motion.clamp(5,10)==5 && Motion.clamp(8,-10)==0;
         assert !Motion.moved(3,4,5) && Motion.moved(-4,4,5);
+        Motion.Eyes eyes=new Motion.Eyes();
+        java.util.Random rng=new java.util.Random(725);
+        for(int duration=5400;duration<9000;duration++){
+            eyes.plan(rng,duration);
+            int blinkFrames=0,glanceFrames=0;
+            for(int ms=0;ms<duration;ms+=66){
+                float x=eyes.offset(ms);
+                assert Math.abs(x)<=3.501f;
+                if(eyes.closed(ms)){blinkFrames++;assert x==0;}
+                if(x!=0)glanceFrames++;
+            }
+            assert blinkFrames==(duration>=7200?4:2);
+            assert glanceFrames>=10 && eyes.offset(duration)==0;
+        }
         assert Motion.DEFAULT_SPIN==0;
         assert Motion.direction(-12,1,-1)==Motion.LEFT;
         assert Motion.direction(12,1,-1)==Motion.RIGHT;

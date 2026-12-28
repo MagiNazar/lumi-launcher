@@ -179,7 +179,7 @@ public final class LumiService extends Service {
             ax.reset(originX);ay.reset(originY);
             lastFrame=SystemClock.uptimeMillis();
             mode=quiet()?0:prefs.getInt("mode",1);
-            trail=new Motion.Trail();
+            trail=new Motion.Trail(prefs.getInt("spinSensitivity",1));
             startX=lastX=x; startY=y;
             moved=held=false;dragPose=-1;reaction=0;
             view.postDelayed(hide,650);break;

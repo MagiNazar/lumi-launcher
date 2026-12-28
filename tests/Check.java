@@ -16,8 +16,38 @@ public class Check {
         Motion.Trail pet=new Motion.Trail();
         for(float x:new float[]{16,-10,16})assert pet.sample(x,0)==0;
         assert pet.sample(-10,0)==1;
+        for(int level=0;level<3;level++){
+            for(int dir:new int[]{1,-1}){
+                Motion.Trail arc=new Motion.Trail(level), line=new Motion.Trail(level);
+                for(int i=1;i<=300;i++){
+                    assert line.sample(i*16,dir*(i%3)*10)==0;
+                    if(i<=24){
+                        double t=i*Math.PI/18;
+                        assert arc.sample((float)(40*Math.cos(t)-40),(float)(dir*40*Math.sin(t)))!=2;
+                    }
+                }
+                Motion.Trail small=new Motion.Trail(level);
+                int result=0;
+                for(int i=1;i<=16 && result==0;i++){
+                    double t=i*Math.PI/8;
+                    result=small.sample((float)(12*Math.cos(t)-12),(float)(dir*12*Math.sin(t)));
+                }
+                assert (result==2)==(level==2);
+                Motion.Trail oval=new Motion.Trail(level);
+                oval.sample(40,0);
+                int r=0;
+                for(int i=1;i<=10 && r==0;i++){
+                    double t=i*Math.PI/5;
+                    r=oval.sample((float)(40+30*Math.sin(t)),(float)(dir*17*(1-Math.cos(t))));
+                }
+                assert (r==2)==(level!=0);
+                Motion.Trail strokes=new Motion.Trail(level);
+                for(float x:new float[]{16,-10,16})assert strokes.sample(x,0)==0;
+                assert strokes.sample(-10,0)==1;
+            }
+        }
         for(int sign:new int[]{-1,1}){
-            Motion.Trail swipe=new Motion.Trail(),hook=new Motion.Trail(),tiny=new Motion.Trail();
+            Motion.Trail swipe=new Motion.Trail(),hook=new Motion.Trail(0),tiny=new Motion.Trail();
             for(int i=1;i<=36;i++){
                 double t=i*Math.PI/18;
                 assert swipe.sample(i*sign*16,i*7)!=2;

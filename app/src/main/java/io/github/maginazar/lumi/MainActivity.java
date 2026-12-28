@@ -55,6 +55,18 @@ public final class MainActivity extends Activity {
         modes.check(100+prefs.getInt("mode",1));
         modes.setOnCheckedChangeListener((v,id)->prefs.edit().putInt("mode",id-100).apply());
         column.addView(modes,params(0,-2));
+        label("Spin sensitivity",20,20,0xff132b53);
+        RadioGroup spins=new RadioGroup(this);
+        String[] levels={"Precise","Balanced","Easy"};
+        for(int i=0;i<levels.length;i++){
+            RadioButton b=new RadioButton(this);
+            b.setId(200+i);
+            b.setText(levels[i]);
+            spins.addView(b,-1,dp(44));
+        }
+        spins.check(200+prefs.getInt("spinSensitivity",1));
+        spins.setOnCheckedChangeListener((v,id)->prefs.edit().putInt("spinSensitivity",id-200).apply());
+        column.addView(spins,params(0,-2));
         label("Touch and play",20,20,0xff132b53);
         toggle("reverse","Single tap opens ChatGPT instead",false);
         toggle("haptic","Haptic feedback",true);
@@ -146,7 +158,7 @@ public final class MainActivity extends Activity {
         terms.setOnClickListener(v -> showLicense());
         label("Created by MagiNazar",15,8,0xff132b53);
         label("Built with assistance from OpenAI Codex",14,4,0xff455e80);
-        label("Independent project  ·  v0.2.0 preview 1",12,18,0xff52698a);
+        label("Independent project  ·  v0.2.0 preview 3",12,18,0xff52698a);
     }
     private void showLicense() {
         StringBuilder text=new StringBuilder();

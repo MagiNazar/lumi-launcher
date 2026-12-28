@@ -29,37 +29,58 @@ final class Motion {
         int direction,reversals;
         final float[] xs=new float[256],ys=new float[256];
         int count=1;
+        final int sensitivity;
+        Trail(){this(1);}
+        Trail(int setting){sensitivity=setting;}
         boolean circle(){
-            float w=maxX-minX,h=maxY-minY,diameter=Math.max(w,h);
-            if(count<11 || Math.min(w,h)<36 || Math.min(w,h)<diameter*.62f ||
-               Math.hypot(x,y)>diameter*.42f) return false;
-            // Measure sweep around the loop centre, not the changing direction of the swipe.
-            float cx=(maxX+minX)/2,cy=(maxY+minY)/2;
+            int minimum=sensitivity==0?11:sensitivity==1?8:7;
+            if(count<minimum)return false;
+            float left=x,right=x,top=y,bottom=y;
+            // Look for a loop after a short lead-in, even during a longer drag.
+            for(int i=count-2;i>=0;i--){
+                left=Math.min(left,xs[i]);right=Math.max(right,xs[i]);
+                top=Math.min(top,ys[i]);bottom=Math.max(bottom,ys[i]);
+                if(count-i<minimum)continue;
+                float w=right-left,h=bottom-top,d=Math.max(w,h);
+                if(Math.min(w,h)<(sensitivity==0?36:sensitivity==1?30:22)
+                    ||Math.min(w,h)<d*(sensitivity==0?.62f:sensitivity==1?.48f:.4f))continue;
+                if(Math.hypot(x-xs[i],y-ys[i])>d*(sensitivity==0?.42:sensitivity==1?.62:.73))continue;
+                if(sweep(i,(left+right)/2,(top+bottom)/2,w,h))return true;
+            }
+            return false;
+        }
+        boolean sweep(int first,float cx,float cy,float w,float h){
             double sweep=0,total=0,previous=0;
-            for(int i=0;i<count;i++){
+            for(int i=first;i<count;i++){
                 double a=(xs[i]-cx)*2/w,b=(ys[i]-cy)*2/h;
-                if(a*a+b*b<.25)return false;
+                if(a*a+b*b<(sensitivity==0?.25:.13))return false;
                 double theta=Math.atan2(b,a);
-                if(i>0){
+                if(i>first){
                     double delta=Math.atan2(Math.sin(theta-previous),Math.cos(theta-previous));
-                    if(Math.abs(delta)>Math.PI/3)return false;
+                    if(Math.abs(delta)>Math.toRadians(sensitivity==0?60:85))return false;
                     sweep+=delta;
                     total+=Math.abs(delta);
                 }
                 previous=theta;
             }
             turn=(float)sweep;
-            return Math.abs(sweep)>=Math.toRadians(315) && Math.abs(sweep)>=.88*total;
+            return Math.abs(sweep)>=Math.toRadians(sensitivity==0?315:sensitivity==1?285:265)
+                && Math.abs(sweep)>=(sensitivity==0?.88:.80)*total;
         }
         int sample(float a,float b) {
             float dx=a-x,dy=b-y;
             if(dx*dx+dy*dy<16) return 0;
             x=a;y=b;
-            if(count<xs.length){xs[count]=x;ys[count]=y;}
+            if(count==xs.length){
+                count/=2;
+                System.arraycopy(xs,count,xs,0,count);
+                System.arraycopy(ys,count,ys,0,count);
+            }
+            xs[count]=x;ys[count]=y;
             count++;
             minX=Math.min(minX,x); maxX=Math.max(maxX,x);
             minY=Math.min(minY,y); maxY=Math.max(maxY,y);
-            if(count<=xs.length && circle()) return 2;
+            if(circle()) return 2;
             if(direction==0 && Math.abs(x)>6) direction=x>0?1:-1;
             if(direction!=0){
                 if((x-pivot)*direction>0) pivot=x;

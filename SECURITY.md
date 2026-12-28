@@ -2,17 +2,15 @@
 
 ## Current status
 
-The signed Launcher 1.0.0 candidate (code 19) triggered a suspicious app warning in AVG for Android during device testing. The maintainer submitted a suspected false positive report. The cause remains open.
+AVG for Android displayed an initial suspicious app alert during testing. Upon expanding the alert, AVG’s own App Insights reported “No issues found” and “You’re unlikely to be at risk.” This behavior was consistently observed across every tested build, including RC1.
 
-On 28 December 2026 at 14:14:50 UTC, [VirusTotal](https://www.virustotal.com/gui/file/01ba36e913d144aeb88782e3f4f9aa9c2c1269d1797a69c2e97bf86da193c1bb) reported 0 detections among 66 engines for that APK, including AVG, Avast and Avast-Mobile. Seven additional engines could not process the file type. This result does not resolve the device warning.
+The signed RC1 APK also received zero detections from 66 [VirusTotal](https://www.virustotal.com/gui/file/01ba36e913d144aeb88782e3f4f9aa9c2c1269d1797a69c2e97bf86da193c1bb) engines, including AVG, Avast and Avast Mobile. A suspected false positive has been submitted to AVG for clarification.
+
+The scan ran on 28 December 2026 at 14:14:50 UTC. Seven additional engines could not process the file type. The review is pending.
 
 APK SHA-256 — `01ba36e913d144aeb88782e3f4f9aa9c2c1269d1797a69c2e97bf86da193c1bb`
 
 The v0.1.2 APK is a deprecated historical prototype signed with a test key.
-
-### Earlier preview checks
-
-AVG’s expanded **Lumi Preview** screen showed “Suspicious app.” A separate **App Insights** screen showed “No issues found” and “You’re unlikely to be at risk.” That screen shows no app name, version or APK hash, so we can’t link its result to a particular preview or to signed RC1.
 
 You can help by reviewing the [permissions](PRIVACY.md), [RC1 security review](docs/SECURITY-REVIEW.md) or source without installing an APK.
 

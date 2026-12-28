@@ -1,6 +1,6 @@
 # Lumi for ChatGPT
 
-[All editions](README.md) · [Android](android.md) · [Desktop plans](../ROADMAP.md#lumi-desktop)
+[All editions](README.md) · [Android](android.md) · [Desktop plans](../ROADMAP.md#tishari-desktop)
 
 <img src="../docs/howl.gif" width="144" alt="Lumi the silver wolf pup raising her nose">
 

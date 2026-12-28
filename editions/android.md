@@ -1,4 +1,6 @@
-# Lumi Launcher for Android
+# Tishari Launcher for Android
+
+The current Android release candidate still appears as **Lumi Launcher**. The instructions below follow that build.
 
 [All editions](README.md) · [Source and build instructions](../README.md#build-and-test) · [Privacy](../PRIVACY.md)
 
@@ -18,6 +20,6 @@ Lumi runs alongside other apps on Android 8 and newer. Tap for a reaction, doubl
 
 ## Get the Companion Update
 
-**[1.0.0 RC1](https://github.com/MagiNazar/lumi-launcher/releases/tag/v1.0.0-rc.1)** is available as a prerelease. The [default source build](../README.md#get-lumi) produces Preview 15. The signed 1.0.0 candidate triggered an AVG warning during device testing. [Read the current security status](../SECURITY.md#current-status). The v0.1.2 download is a deprecated historical prototype.
+**[1.0.0 RC1](https://github.com/MagiNazar/tishari-launcher/releases/tag/v1.0.0-rc.1)** is available as a prerelease. The [default source build](../README.md#get-lumi) produces Preview 15. The signed 1.0.0 candidate triggered an AVG warning during device testing. [Read the current security status](../SECURITY.md#current-status). The v0.1.2 download is a deprecated historical prototype.
 
 If you only want Lumi inside ChatGPT, [visit the ChatGPT edition](chatgpt.md). It does not require an Android app or overlay permission.

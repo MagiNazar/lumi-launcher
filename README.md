@@ -1,26 +1,30 @@
-# Lumi Launcher <img src="docs/zoomies-hd.gif" width="155" align="middle" alt="Lumi gets the zoomies">
+# Tishari Launcher <img src="docs/zoomies-hd.gif" width="155" align="middle" alt="Lumi gets the zoomies">
 
-**[Lumi by MagiNazar](editions/README.md)** · [Android](editions/android.md) · [ChatGPT](editions/chatgpt.md) · [Windows](editions/windows.md) · [Linux](editions/linux.md) · [Apple](editions/apple.md)
+**[Tishari by MagiNazar](editions/README.md)** · [Android](editions/android.md) · [ChatGPT](editions/chatgpt.md) · [Windows](editions/windows.md) · [Linux](editions/linux.md) · [Apple](editions/apple.md)
 
 <img src="docs/howl.png" width="144" alt="Lumi the silver wolf pup lifting her nose for a silent howl">
 
-A small floating shortcut for Android 8 and newer. Double tap Lumi to open the official [ChatGPT app](https://play.google.com/store/apps/details?id=com.openai.chatgpt). Drag her to a convenient spot and hold her for 650 ms to open her menu.
+**Meet Tish**, the silver wolf pup originally known as Lumi. Her name and Ari’s come together in **TishAri**. Ari is planned for a future build.
 
-**[1.0.0 RC1 · Prerelease](https://github.com/MagiNazar/lumi-launcher/releases/tag/v1.0.0-rc.1)** · Java · Android SDK 35 · [Source available · No sales](LICENSE)
+The next builds will use **Tishari Launcher** and **My Tishari**. Current downloads and previews still say Lumi, so the steps below use the labels you’ll see on your phone.
+
+A small floating shortcut for Android 8 and newer. Double tap Tish to open the official [ChatGPT app](https://play.google.com/store/apps/details?id=com.openai.chatgpt). Drag her to a convenient spot and hold her for 650 ms to open her menu.
+
+**[1.0.0 RC1 · Prerelease](https://github.com/MagiNazar/tishari-launcher/releases/tag/v1.0.0-rc.1)** · Java · Android SDK 35 · [Source available · No sales](LICENSE)
 
 [Privacy and permissions](PRIVACY.md) · [Security and reporting](SECURITY.md) · [RC1 security review](docs/SECURITY-REVIEW.md)
 
 **[Adopt Lumi in ChatGPT ↗](https://chatgpt.com/s/sharepet_6b32017926788191b72457cbf9eb1ea7)** · [How the custom pet works](editions/chatgpt.md)
 
-## Get Lumi
+## Get the current release
 
-**[Try Lumi Launcher 1.0.0 RC1](https://github.com/MagiNazar/lumi-launcher/releases/tag/v1.0.0-rc.1)** · Android 8 and newer. Choose `Lumi-1.0.0.apk` under **Assets**. We’d love to hear how Lumi moves and responds on your phone.
+**[Try Lumi Launcher 1.0.0 RC1](https://github.com/MagiNazar/tishari-launcher/releases/tag/v1.0.0-rc.1)** · Android 8 and newer. Choose `Lumi-1.0.0.apk` under **Assets**. We’d love to hear how Lumi moves and responds on your phone.
 
 On 28 December 2026, [VirusTotal](https://www.virustotal.com/gui/file/01ba36e913d144aeb88782e3f4f9aa9c2c1269d1797a69c2e97bf86da193c1bb) reported **0 detections across 66 engines**, including AVG. During device testing, AVG for Android displayed a suspicious app notification. However, expanding the notification revealed **“No issues found”** and **“You’re unlikely to be at risk.”** This behavior was consistent across all tested builds. A suspected false positive has been [submitted for review](SECURITY.md#current-status).
 
-**Building from source?** The default build on `main` is **Lumi Preview 15**, the local test build for the 1.0 release. [Launcher 1.1 development](https://github.com/MagiNazar/lumi-launcher/tree/feature/shared-updates) is on Preview 16 and includes optional update checks. Lumi Preview installs alongside the signed release.
+**Building from source?** The default build on `main` is **Lumi Preview 15**, the local test build for the 1.0 release. [Launcher 1.1 development](https://github.com/MagiNazar/tishari-launcher/tree/feature/shared-updates) is on Preview 16 and includes optional update checks. Lumi Preview installs alongside the signed release.
 
-[Download main source](https://github.com/MagiNazar/lumi-launcher/archive/refs/heads/main.zip) · [Build instructions](#build-and-test) · [Changelog](CHANGELOG.md) · [Roadmap](ROADMAP.md#android-launcher)
+[Download main source](https://github.com/MagiNazar/tishari-launcher/archive/refs/heads/main.zip) · [Build instructions](#build-and-test) · [Changelog](CHANGELOG.md) · [Roadmap](ROADMAP.md#android-launcher)
 
 ### Getting started
 
@@ -31,7 +35,7 @@ On 28 December 2026, [VirusTotal](https://www.virustotal.com/gui/file/01ba36e913
 
 The app stores the last position on your phone. It starts only on request. Android may hide overlays on sensitive screens or stop the service. Some devices restrict opening other apps from overlays. Use **Open ChatGPT** in the setup screen as a fallback.
 
-## Playing with Lumi
+## Playing with Tish
 
 Hold Lumi for **Open ChatGPT**, **Interact**, **Sleep**, **Lock position**, **Settings** and **Hide Lumi**. Tap outside to dismiss the menu. Outside touches can also reach the app underneath. Turn off **Hold to open menu** to hide her directly on a long press.
 
@@ -95,7 +99,7 @@ This project uses the [Lumi Launcher No-Sale License 1.0](LICENSE) for the code,
 - Modify and share Lumi for free. Include the license and copyright notices and identify your changes.
 - You may not charge for Lumi, a modified version or the covered artwork, including through a paid download, bundle, subscription or feature unlock.
 
-The [0.1.2 APK and optional wolf-pup sound](https://github.com/MagiNazar/lumi-launcher/releases/tag/v0.1.2) are distributed under the same no-sale terms. Tap **License** in the app to read them offline. You can use the MP3 without installing the app.
+The [0.1.2 APK and optional wolf-pup sound](https://github.com/MagiNazar/tishari-launcher/releases/tag/v0.1.2) are distributed under the same no-sale terms. Tap **License** in the app to read them offline. You can use the MP3 without installing the app.
 
 This independent project is unaffiliated with OpenAI. ChatGPT is a trademark of OpenAI. Lumi uses Android intents and has no connection to private ChatGPT services.
 

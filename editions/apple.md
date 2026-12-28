@@ -1,4 +1,4 @@
-# Lumi for Apple
+# Tishari for Apple
 
 [All editions](README.md) · [Roadmap](../ROADMAP.md)
 
@@ -6,12 +6,12 @@
 
 ## macOS
 
-Mac is the third [Lumi Desktop](../ROADMAP.md#lumi-desktop) target, after [Windows](windows.md) and [Linux](linux.md). The plan is to reuse the desktop animation and interaction code and test a movable window, menu bar controls and keyboard access.
+Mac is the third [Tishari Desktop](../ROADMAP.md#tishari-desktop) target, after [Windows](windows.md) and [Linux](linux.md). The plan is to reuse the desktop animation and interaction code and test a movable window, menu bar controls and keyboard access.
 
 ## iPhone and iPad
 
-On iPhone and iPad, the first experiment would pair a Home Screen widget or shortcut with an in-app place to pet Lumi, hear her howl and watch her nap.
+On iPhone and iPad, the first experiment would pair a Home Screen widget or shortcut with an in-app place to pet Tish, hear her howl and watch her nap.
 
-The exact behavior depends on what each platform supports. The first question to test is where Lumi can stay visible while leaving other apps easy to use.
+The exact behavior depends on what each platform supports. The first question to test is where Tish can stay visible while leaving other apps easy to use.
 
 Looking for the ChatGPT companion on Mac? See [Lumi for ChatGPT](chatgpt.md).

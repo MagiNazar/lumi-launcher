@@ -27,15 +27,15 @@ For each release, look for the APK SHA-256, signing certificate fingerprint, sca
 
 ## Report a security issue
 
-1. Open [Security advisories](https://github.com/MagiNazar/lumi-launcher/security/advisories). If **Report a vulnerability** is available, use that private form.
-2. If the private form is unavailable, open a [public issue](https://github.com/MagiNazar/lumi-launcher/issues/new) asking the maintainer for a private channel. Omit sensitive details until that channel is available.
+1. Open [Security advisories](https://github.com/MagiNazar/tishari-launcher/security/advisories). If **Report a vulnerability** is available, use that private form.
+2. If the private form is unavailable, open a [public issue](https://github.com/MagiNazar/tishari-launcher/issues/new) asking the maintainer for a private channel. Omit sensitive details until that channel is available.
 3. Privately include the version, source of the APK, Android version, observed behavior, expected behavior and minimal reproduction steps. For scanner alerts include the scanner version, detection name, alert ID and APK SHA-256 if known.
 
 Never send private keys, passwords, account tokens, conversations or unredacted notifications. Do not post working exploits publicly.
 
 ## Before installing a release
 
-Use the [official releases page](https://github.com/MagiNazar/lumi-launcher/releases). Confirm the exact version and package. On a trusted PC with Android SDK Build Tools, use PowerShell and the Android verifier, substituting your downloaded filename.
+Use the [official releases page](https://github.com/MagiNazar/tishari-launcher/releases). Confirm the exact version and package. On a trusted PC with Android SDK Build Tools, use PowerShell and the Android verifier, substituting your downloaded filename.
 
 ~~~powershell
 Get-FileHash -Algorithm SHA256 ./Lumi.apk

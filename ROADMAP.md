@@ -1,14 +1,14 @@
-# Lumi roadmap
+# Tishari roadmap
 
 [Explore the editions](editions/README.md)
 
-## Lumi Desktop
+## Tishari Desktop
 
-Lumi Desktop will be an independent, offline companion. [Lumi for ChatGPT](editions/chatgpt.md) remains the lightweight edition you can adopt inside ChatGPT.
+Tishari Desktop will be an independent, offline companion. [Lumi for ChatGPT](editions/chatgpt.md) remains the lightweight edition you can adopt inside ChatGPT.
 
 | Order | Platform | First milestone |
 | --- | --- | --- |
-| 1 | [Windows](editions/windows.md) | Drag Lumi between displays, pet her, lock her position and hide or restore her from the tray. |
+| 1 | [Windows](editions/windows.md) | Drag Tish between displays, pet her, lock her position and hide or restore her from the tray. |
 | 2 | [Linux](editions/linux.md) | Test X11 and native Wayland separately, including focus, transparent input regions and a fallback when tray controls are unavailable. |
 | 3 | [macOS](editions/apple.md#macos) | Test menu bar controls, keyboard access and window behavior across displays and Spaces. |
 
@@ -32,12 +32,16 @@ Once the shared code builds locally, add GitHub Actions jobs for Windows, Linux 
 
 Preview 15 adds diagonal running. The signed 1.0.0 candidate is undergoing review. Continue source checks and release preparation while investigating the device warning. Track the evidence and remaining phone tests in the [release checklist](docs/RELEASE.md).
 
-## Companion features
+## My Tishari
 
-Develop companion features separately so they can evolve without delaying Launcher 1.0. Start by exploring how Lumi responds to familiar interactions over time. Keep the launcher usable on its own and check the battery impact of new behaviors against Preview 14.
+Test Launcher 1.1 Preview 16 and My Lumi Preview 3 before changing the app labels. Keep the existing Android package IDs and signing identities. Check update links against the renamed repository.
+
+Tish is the original silver pup. Ari, her sun-themed counterpart, is planned for a later build.
+
+Develop companion features separately so they can evolve without delaying Launcher 1.0. Start by exploring how Tish responds to familiar interactions over time. Keep the launcher usable on its own and check the battery impact of new behaviors against Preview 14.
 
 ## iPhone and iPad
 
 Start with a feasibility prototype for iPhone and iPad. Explore a Home Screen widget and a shortcut for opening ChatGPT. Use an in-app companion view to test petting, naps, stretching and eye movements with the existing artwork. Verify current platform rules for overlays and background activity before deciding which Android behaviors to carry over.
 
-See [Lumi for Apple](editions/apple.md) for the separate mobile and Mac plans.
+See [Tishari for Apple](editions/apple.md) for the separate mobile and Mac plans.

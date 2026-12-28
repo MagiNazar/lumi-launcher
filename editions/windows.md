@@ -1,14 +1,14 @@
-# Lumi Desktop for Windows
+# Tishari Desktop for Windows
 
 [All editions](README.md) · [Lumi for ChatGPT](chatgpt.md)
 
-<img src="../docs/zoomies.gif" width="174" alt="Lumi running in her familiar silver coat">
+<img src="../docs/zoomies.gif" width="174" alt="Tish running in her familiar silver coat">
 
 **Next project · no Windows installer yet**
 
-The goal is for Lumi to keep you company on the desktop even with ChatGPT closed. She should be easy to move, quiet while you work and one click away from hiding.
+The goal is for Tish to keep you company on the desktop even with ChatGPT closed. She should be easy to move, quiet while you work and one click away from hiding.
 
-Windows is the first target for [Lumi Desktop](../ROADMAP.md#lumi-desktop). We plan to bring the same companion to [Linux](linux.md) and [macOS](apple.md#macos).
+Windows is the first target for [Tishari Desktop](../ROADMAP.md#tishari-desktop). We plan to bring the same companion to [Linux](linux.md) and [macOS](apple.md#macos).
 
 ## First prototype
 

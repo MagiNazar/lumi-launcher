@@ -1,6 +1,6 @@
 # Lumi Launcher 1.0.0 RC1 security review
 
-**28 December 2026** · [Signed prerelease](https://github.com/MagiNazar/lumi-launcher/releases/tag/v1.0.0-rc.1) · [Reviewed source](https://github.com/MagiNazar/lumi-launcher/tree/v1.0.0-rc.1)
+**28 December 2026** · [Signed prerelease](https://github.com/MagiNazar/tishari-launcher/releases/tag/v1.0.0-rc.1) · [Reviewed source](https://github.com/MagiNazar/tishari-launcher/tree/v1.0.0-rc.1)
 
 The signed RC1 APK passed the project’s packaging and signature checks. We also checked the download against the release record and reran the gesture, menu, sprite and animation tests.
 
@@ -8,7 +8,7 @@ The signed RC1 APK passed the project’s packaging and signature checks. We als
 
 Lumi uses three Android permissions to display the floating wolf and keep her foreground service running. RC1 requests no internet permission. Double tapping Lumi opens the official ChatGPT app. If it’s missing, Lumi can open OpenAI’s ChatGPT listing on Google Play.
 
-The [manifest](https://github.com/MagiNazar/lumi-launcher/blob/v1.0.0-rc.1/app/src/main/AndroidManifest.xml) exposes the launcher activity and keeps the overlay service private. Android app backup and cleartext traffic are disabled. See [permissions and local storage](https://github.com/MagiNazar/lumi-launcher/blob/v1.0.0-rc.1/PRIVACY.md) for details.
+The [manifest](https://github.com/MagiNazar/tishari-launcher/blob/v1.0.0-rc.1/app/src/main/AndroidManifest.xml) exposes the launcher activity and keeps the overlay service private. Android app backup and cleartext traffic are disabled. See [permissions and local storage](https://github.com/MagiNazar/tishari-launcher/blob/v1.0.0-rc.1/PRIVACY.md) for details.
 
 The wolf can still respond to touches while faded. A tap outside the menu can also reach the app underneath. Choose **Hide Lumi** from the menu or notification when you want the screen clear.
 
@@ -35,12 +35,12 @@ To check the file in PowerShell, open the download folder and run `Get-FileHash 
 
 ## What we checked
 
-- **Signing and packaging.** The [release verifier](https://github.com/MagiNazar/lumi-launcher/blob/v1.0.0-rc.1/Verify-Lumi.ps1) checked alignment, the Android signature, a single signer matching the recorded production fingerprint, package identity, permissions and component visibility.
+- **Signing and packaging.** The [release verifier](https://github.com/MagiNazar/tishari-launcher/blob/v1.0.0-rc.1/Verify-Lumi.ps1) checked alignment, the Android signature, a single signer matching the recorded production fingerprint, package identity, permissions and component visibility.
 - **Contents.** The archive passed its integrity check. It contains one DEX file and no native libraries. All six bundled assets matched the local release source, including the license, howl and four sprite sheets.
 - **Behavior.** The automated tests covered gesture recognition, menu bounds, sprite coverage and animation timing, including 3,600 simulated breathing cycles. [Device testing](TESTING.md) is ongoing.
 
 ## Scope and history
 
-This project review covers the signed RC1 APK. The [Preview 11 review](https://github.com/MagiNazar/lumi-launcher/blob/33639d297d481ffbf6e3f8625d12ae8d918eed48/docs/SECURITY-REVIEW.md) records a separate byte-for-byte payload comparison for that test build. We haven’t repeated that comparison for RC1.
+This project review covers the signed RC1 APK. The [Preview 11 review](https://github.com/MagiNazar/tishari-launcher/blob/33639d297d481ffbf6e3f8625d12ae8d918eed48/docs/SECURITY-REVIEW.md) records a separate byte-for-byte payload comparison for that test build. We haven’t repeated that comparison for RC1.
 
-[Launcher 1.1 development](https://github.com/MagiNazar/lumi-launcher/blob/feature/shared-updates/UPDATES.md) adds optional network checks and update downloads. Those features and their additional permissions need a separate review before release.
+[Launcher 1.1 development](https://github.com/MagiNazar/tishari-launcher/blob/feature/shared-updates/UPDATES.md) adds optional network checks and update downloads. Those features and their additional permissions need a separate review before release.

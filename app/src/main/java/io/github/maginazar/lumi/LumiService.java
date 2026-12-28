@@ -71,7 +71,7 @@ public final class LumiService extends Service {
             case "hide":stopSelf();return;
             case "settings":
                 try{startActivity(new Intent(this,MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));}
-                catch(SecurityException ex){Toast.makeText(this,"Open Lumi Preview for settings.",Toast.LENGTH_SHORT).show();}
+                catch(SecurityException ex){Toast.makeText(this,"Open Lumi for settings.",Toast.LENGTH_SHORT).show();}
                 return;
             case "chat":MainActivity.launch(this);return;
             case "lock":prefs.edit().putBoolean("locked",!prefs.getBoolean("locked",false)).apply();return;

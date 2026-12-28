@@ -176,7 +176,7 @@ public final class MainActivity extends Activity {
             preview.play(sequence[pose++ % sequence.length]);
         });
         column.addView(preview); resizePreview();
-        TextView title=label("Lumi Preview",32,8,0xff132b53);
+        TextView title=label(getApplicationInfo().loadLabel(getPackageManager()).toString(),32,8,0xff132b53);
         title.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
         label("Tap for a reaction, double tap for ChatGPT. Swap below. Drag to move. Hold for the menu or to hide, as set below.",16,10,0xff334c70);
         slider("size","Lumi size",50,200,100,"%");
@@ -203,7 +203,11 @@ public final class MainActivity extends Activity {
         terms.setOnClickListener(v -> showLicense());
         label("Created by MagiNazar",15,8,0xff132b53);
         label("Built with assistance from OpenAI Codex",14,4,0xff455e80);
-        label("Independent project  ·  v0.5.0 preview 11",12,18,0xff52698a);
+        label("Independent project  ·  v"+appVersion(),12,18,0xff52698a);
+    }
+    private String appVersion(){
+        try{return getPackageManager().getPackageInfo(getPackageName(),0).versionName;}
+        catch(android.content.pm.PackageManager.NameNotFoundException ex){return "unknown";}
     }
     private void showLicense() {
         StringBuilder text=new StringBuilder();
@@ -243,7 +247,7 @@ public final class MainActivity extends Activity {
     private void refresh() {
         boolean allowed=Settings.canDrawOverlays(this);
         status.setText(LumiService.visible ? "Lumi is on screen" : allowed ? "Ready to bring Lumi on screen" :
-            "Choose Lumi Launcher in Settings, allow display over other apps, then return here.");
+            "Choose Lumi in Settings, allow display over other apps, then return here.");
         action.setText(LumiService.visible ? "Hide Lumi" : allowed ? "Show Lumi" : "Open overlay settings");
     }
     @Override protected void onResume(){ super.onResume(); prefs.registerOnSharedPreferenceChangeListener(syncLock);syncLock.onSharedPreferenceChanged(prefs,"locked");refresh(); preview.awake(true); }

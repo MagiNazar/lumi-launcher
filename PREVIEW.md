@@ -1,4 +1,4 @@
-# Lumi 0.2.0 preview 7
+# Lumi 0.2.0 preview 8
 
 Development preview. The APK remains private. This project uses io.github.maginazar.lumi.preview for local development. The current 0.1.2 release remains separate. Signing does not settle the open AVG detection. Keep device safeguards enabled and stop if any scanner flags the preview.
 
@@ -8,7 +8,7 @@ Open Lumi Preview and grant the overlay only if comfortable. Hide any other floa
 
 Switch dark mode on and reopen settings. Open ChatGPT with an existing chat in the background and compare launches with the home preference enabled and disabled. The destination depends on the installed ChatGPT version.
 
-Try hovering the S Pen directly over Lumi. Dragging and hover only start in her window.
+Drag straight up, down and diagonally. Check that Lumi switches direction without flickering. Check the persistent scrollbar in both themes. Try hovering the S Pen directly over Lumi. Dragging and hover only start in her window.
 
 Compare Precise, Playful and Zoomies. Test corners, switching orientation, returning after screen-off and turning off overlay permission. Set fade interval to five seconds for a quick test, then restore 36 seconds. Default opacity steps are 100, 82, 64, 46 and 28 percent. A faded overlay still takes touches. Reduced motion softens gestures. No new permissions. Dedicated spin art, audio, pass-through, an interaction menu, adaptive mood and free-flight flicks are outside this preview.
 

@@ -7,7 +7,7 @@ import android.view.View;
 import java.io.*;
 
 final class Wolf extends View {
-    private static Bitmap sheet;
+    private static Bitmap sheet,vertical;
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
     private final Rect src = new Rect(), dst = new Rect();
     private int row, frame;
@@ -17,6 +17,9 @@ final class Wolf extends View {
         if (sheet == null) {
             try (InputStream stream = c.getAssets().open("lumi.png")) {
                 sheet = BitmapFactory.decodeStream(stream);
+                try(InputStream runs=c.getAssets().open("vertical.png")){
+                    vertical=BitmapFactory.decodeStream(runs);
+                }
             } catch (IOException ex) { throw new IllegalStateException(ex); }
         }
     }
@@ -24,7 +27,7 @@ final class Wolf extends View {
         public void run() {
             if (++frame >= Motion.TIMES[row].length) {
                 frame = 0;
-                if (row > Motion.LEFT) row = Motion.IDLE;
+                if (!Motion.running(row)) row = Motion.IDLE;
             }
             schedule();
         }
@@ -65,9 +68,11 @@ final class Wolf extends View {
     }
     @Override protected void onDetachedFromWindow(){ removeCallbacks(tick); super.onDetachedFromWindow(); }
     @Override protected void onDraw(Canvas canvas) {
-        src.set(192*frame,208*row,192*(frame+1),208*(row+1));
+        boolean upright=row==Motion.UP || row==Motion.DOWN;
+        int strip=upright?row-Motion.UP:row;
+        src.set(192*frame,208*strip,192*(frame+1),208*(strip+1));
         dst.set(0,0,getWidth(),getHeight());
-        canvas.drawBitmap(sheet,src,dst,paint);
+        canvas.drawBitmap(upright?vertical:sheet,src,dst,paint);
     }
 }
 

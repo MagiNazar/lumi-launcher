@@ -17,7 +17,16 @@ public class Check {
         assert Motion.clamp(-5,10)==0 && Motion.clamp(11,10)==10;
         assert Motion.clamp(5,10)==5 && Motion.clamp(8,-10)==0;
         assert !Motion.moved(3,4,5) && Motion.moved(-4,4,5);
-        assert Motion.direction(-1)==Motion.LEFT && Motion.direction(1)==Motion.RIGHT;
+        assert Motion.DEFAULT_SPIN==0;
+        assert Motion.direction(-12,1,-1)==Motion.LEFT;
+        assert Motion.direction(12,1,-1)==Motion.RIGHT;
+        assert Motion.direction(2,-12,-1)==Motion.UP;
+        assert Motion.direction(-2,12,Motion.UP)==Motion.DOWN;
+        assert Motion.direction(11,10,Motion.DOWN)==Motion.DOWN;
+        assert Motion.direction(10,-11,Motion.RIGHT)==Motion.RIGHT;
+        assert Motion.direction(-18,10,Motion.DOWN)==Motion.LEFT;
+        assert Motion.running(Motion.UP) && Motion.running(Motion.DOWN);
+        assert !Motion.running(Motion.JUMP);
         int[] expected={100,82,64,46,28,28};
         for(int i=0;i<expected.length;i++)assert Motion.opacity(100,28,18,i)==expected[i];
         assert Motion.opacity(40,75,18,1)==40;
@@ -178,7 +187,22 @@ public class Check {
                 }
             }
             assert frames==57;
-            System.out.println("Gesture thresholds, bounds, directions and 57 packaged motion frames passed.");
+            BufferedImage runs=ImageIO.read(apk.getInputStream(apk.getEntry("assets/vertical.png")));
+            assert runs.getWidth()==768 && runs.getHeight()==416;
+            for(int row=0;row<2;row++){
+                java.util.Set<Integer> hashes=new java.util.HashSet<>();
+                for(int col=0;col<4;col++){
+                    assert Motion.TIMES[Motion.UP+row][col]>0;
+                    int[] pixels=runs.getRGB(col*192,row*208,192,208,null,0,192);
+                    int used=0;
+                    for(int color:pixels)if((color>>>24)>32)used++;
+                    assert used>7000 && used<34500;
+                    assert hashes.add(java.util.Arrays.hashCode(pixels));
+                    frames++;
+                }
+            }
+            assert frames==65;
+            System.out.println("Gesture thresholds, bounds, directions and 65 packaged motion frames passed.");
         }
     }
 }

@@ -14,7 +14,7 @@ public final class LumiService extends Service {
     private WindowManager wm;
     private WindowManager.LayoutParams pos;
     private Wolf pet;
-    private float startX,startY,lastX;
+    private float startX,startY,lastX,lastY;
     private int originX,originY,slop,dragPose;
     private boolean moved,held;
     private final Runnable hide=()->{ held=true; stopSelf(); };
@@ -196,8 +196,8 @@ public final class LumiService extends Service {
             ax.reset(originX);ay.reset(originY);
             lastFrame=SystemClock.uptimeMillis();
             mode=quiet()?0:prefs.getInt("mode",1);
-            trail=new Motion.Trail(prefs.getInt("spinSensitivity",1),e.getEventTime());
-            startX=lastX=x; startY=y;
+            trail=new Motion.Trail(prefs.getInt("spinSensitivity",Motion.DEFAULT_SPIN),e.getEventTime());
+            startX=lastX=x; startY=lastY=y;
             moved=held=false;dragPose=-1;reaction=0;
             view.postDelayed(hide,650);break;
         case MotionEvent.ACTION_MOVE:
@@ -206,11 +206,12 @@ public final class LumiService extends Service {
             moved=true;view.removeCallbacks(hide);
             reaction=trail.sample((x-startX)/density,(y-startY)/density,e.getEventTime());
             if(react(view,e))break;
-            int next=Motion.direction(x-lastX);
-            if(!quiet()&&next!=dragPose&&(dragPose<0||Math.abs(x-lastX)>1)){
-                dragPose=next;pet.play(next);
+            // Accumulate small moves on high refresh rate screens.
+            if(!quiet() && (dragPose<0 || Motion.moved(x-lastX,y-lastY,Math.round(4*density)))){
+                int next=Motion.direction(x-lastX,y-lastY,dragPose);
+                if(next!=dragPose){dragPose=next;pet.play(next);}
+                lastX=x;lastY=y;
             }
-            lastX=x;
             chase(originX+x-startX,originY+y-startY);break;
         case MotionEvent.ACTION_UP:
         case MotionEvent.ACTION_CANCEL:

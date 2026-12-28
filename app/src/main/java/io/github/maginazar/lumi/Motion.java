@@ -136,16 +136,29 @@ final class Motion {
             return side || upDown ? 1 : 0;
         }
     }
-    static final int IDLE=0, RIGHT=1, LEFT=2, WAVE=3, JUMP=4, SAD=5, HOWL=6, THINK=7, REVIEW=8;
+    static final int IDLE=0, RIGHT=1, LEFT=2, WAVE=3, JUMP=4, SAD=5, HOWL=6, THINK=7, REVIEW=8, UP=9, DOWN=10;
+    static final int DEFAULT_SPIN=0;
     static final int[][] TIMES = {
         {280,110,110,140,140,320}, {120,120,120,120,120,120,120,220},
         {120,120,120,120,120,120,120,220}, {140,140,140,280},
         {140,140,140,140,280}, {140,140,140,140,140,140,140,240},
         {150,150,150,150,150,260}, {120,120,120,120,120,220},
-        {150,150,150,150,150,260}
+        {150,150,150,150,150,260}, {125,105,125,105}, {125,105,125,105}
     };
     static int clamp(int n, int max) { return Math.max(0, Math.min(n, max)); }
-    static int direction(float dx) { return dx < 0 ? LEFT : RIGHT; }
+    static boolean running(int pose){
+        return pose==UP || pose==DOWN || pose==LEFT || pose==RIGHT;
+    }
+    static int direction(float dx,float dy,int previous) {
+        // Favor the current axis near diagonals to avoid rapidly switching poses.
+        float ax=Math.abs(dx),ay=Math.abs(dy);
+        if(ax==0 && ay==0)return previous;
+        boolean vertical=ay>ax;
+        if(running(previous) && Math.max(ax,ay)<1.3f*Math.min(ax,ay))
+            vertical=previous==UP || previous==DOWN;
+        if(vertical)return dy<0?UP:DOWN;
+        return dx<0?LEFT:RIGHT;
+    }
     static boolean moved(float dx, float dy, int slop) {
         return dx*dx + dy*dy > slop*slop;
     }

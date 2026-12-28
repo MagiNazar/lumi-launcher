@@ -70,14 +70,14 @@ public final class MainActivity extends Activity {
         column.addView(modes,params(0,-2));
         label("Spin sensitivity",20,20,0xff132b53);
         RadioGroup spins=new RadioGroup(this);
-        String[] levels={"Precise","Balanced","Easy"};
+        String[] levels={"Precise (default)","Balanced","Easy"};
         for(int i=0;i<levels.length;i++){
             RadioButton b=new RadioButton(this);
             b.setId(200+i);
             b.setText(levels[i]);
             spins.addView(b,-1,dp(44));
         }
-        spins.check(200+prefs.getInt("spinSensitivity",1));
+        spins.check(200+prefs.getInt("spinSensitivity",Motion.DEFAULT_SPIN));
         spins.setOnCheckedChangeListener((v,id)->prefs.edit().putInt("spinSensitivity",id-200).apply());
         column.addView(spins,params(0,-2));
         label("Touch and play",20,20,0xff132b53);
@@ -136,6 +136,16 @@ public final class MainActivity extends Activity {
         }
         ScrollView root=new ScrollView(this);
         root.setFillViewport(true);
+        root.setVerticalScrollBarEnabled(true);
+        root.setScrollbarFadingEnabled(false);
+        root.setScrollBarSize(dp(5));
+        if(android.os.Build.VERSION.SDK_INT>=29){
+            GradientDrawable thumb=new GradientDrawable();
+            thumb.setColor(dark?0xff99c6ff:0xff5276ae);
+            thumb.setCornerRadius(dp(3));
+            thumb.setSize(dp(5),dp(36));
+            root.setVerticalScrollbarThumbDrawable(thumb);
+        }
         column=new LinearLayout(this);
         column.setOrientation(LinearLayout.VERTICAL);
         column.setGravity(Gravity.CENTER);
@@ -175,6 +185,7 @@ public final class MainActivity extends Activity {
         button("Open ChatGPT",false,v -> launch(this));
         toggle("home","Open ChatGPT on its home screen",true);
         toggle("dark","Dark mode",false);
+        label("More settings below  ↓",14,12,0xff365993);
         controls();
         label("Lumi needs permission to appear over other apps. She can’t read your screen, messages or notifications.",14,20,0xff455e80);
         TextView terms=label("License",15,8,0xff2855ab);
@@ -182,7 +193,7 @@ public final class MainActivity extends Activity {
         terms.setOnClickListener(v -> showLicense());
         label("Created by MagiNazar",15,8,0xff132b53);
         label("Built with assistance from OpenAI Codex",14,4,0xff455e80);
-        label("Independent project  ·  v0.2.0 preview 7",12,18,0xff52698a);
+        label("Independent project  ·  v0.2.0 preview 8",12,18,0xff52698a);
     }
     private void showLicense() {
         StringBuilder text=new StringBuilder();

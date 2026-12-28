@@ -2,6 +2,8 @@
 
 ## 0.2.0 (unreleased)
 
+- Run in four directions with front and rear views for vertical drags. Spin sensitivity defaults to Precise unless a preference is saved. The settings scrollbar stays visible.
+
 - Tap for a reaction or double tap to launch ChatGPT. Swap these actions in settings.
 - Pet Lumi with a short horizontal or vertical return stroke. Draw a steady circle for a spin. Three sensitivity levels adjust the size and precision required.
 - Drag in Precise, Playful or Zoomies mode. Reactions stop movement at the displayed position.

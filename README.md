@@ -20,7 +20,7 @@ The app stores the last position on your phone. It starts only on request. Andro
 
 ## Playing with Lumi
 
-Tap for a reaction. Stroke sideways or vertically and back, then lift to pet her. For a spin, trace a steady circle in either direction, ending near your starting point. Choose Precise for stricter loops or Easy for smaller ones. You can swap single and double taps, change movement and fading, or switch on dark mode.
+Tap for a reaction. Stroke sideways or vertically and back, then lift to pet her. For a spin, trace a steady circle in either direction, ending near your starting point. Spin sensitivity defaults to Precise. Choose Balanced or Easy for smaller loops. Lumi runs away from you when dragged up and toward you when dragged down. You can swap single and double taps, change movement and fading, or switch on dark mode.
 
 Lumi requests the ChatGPT home screen by default. If the installed app cannot handle the link, Lumi tries a normal launch. Turn off the home screen option to use normal launch every time.
 

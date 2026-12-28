@@ -29,6 +29,8 @@ final class Wolf extends View {
     private boolean reduced,sleeping,idles=true;
     private final java.util.Random random=new java.util.Random();
     private int cycles,previous;
+    private long breathStart;
+    private int breathPeriod;
     private int scratchAfter=6+random.nextInt(5);
     private int nextIdle(){
         if(++cycles>=scratchAfter){
@@ -38,29 +40,37 @@ final class Wolf extends View {
         int n=random.nextInt(10);
         int choice=n<4?Motion.BLINK:n<6?Motion.GLANCE_L:n<8?Motion.GLANCE_R:
             n==8?Motion.EAR_L:Motion.EAR_R;
-        if(choice==previous)choice=Motion.BLINK;
+        if(choice==previous)choice=choice==Motion.BLINK?Motion.GLANCE_L:Motion.BLINK;
         previous=choice;
         return choice;
     }
     private final Runnable tick=()->{
+        if(row==Motion.IDLE){
+            if(android.os.SystemClock.uptimeMillis()-breathStart>=breathPeriod)play(nextIdle());
+            else schedule();
+            return;
+        }
         int length=row<Motion.STRETCH?Motion.TIMES[row].length:Motion.CLIPS[row-Motion.STRETCH].length;
         if(++frame>=length){
             frame=0;
-            if(row==Motion.IDLE)row=nextIdle();
-            else if(!Motion.running(row))row=sleeping?Motion.SLEEP:Motion.IDLE;
+            if(!Motion.running(row) && row!=Motion.SLEEP){rest();return;}
         }
         schedule();
     };
     void options(boolean reduce,boolean idle){reduced=reduce;idles=idle;}
     void rest(){play(sleeping?Motion.SLEEP:Motion.IDLE);}
     void sleep(boolean value){sleeping=value;play(value?Motion.DOZE:Motion.IDLE);}
-    void look(boolean right){play(right?Motion.LOOK_R:Motion.LOOK_L);}
+    void look(int pose){play(pose);}
     void smile(){play(sleeping?Motion.NUZZLE:Motion.SMILE);}
     void spin(int direction){
         play(Motion.JUMP);
         animate().rotationBy(360*direction).setDuration(540).start();
     }
     void play(int pose) {
+        if(pose==Motion.IDLE){
+            breathStart=android.os.SystemClock.uptimeMillis();
+            breathPeriod=5400+random.nextInt(3600);
+        }
         row=pose;frame=0;schedule();
     }
     void awake(boolean state) {
@@ -75,7 +85,7 @@ final class Wolf extends View {
         invalidate();
         if(!idles && (row==Motion.IDLE || row==Motion.SLEEP))return;
         int delay=row<Motion.STRETCH?Motion.TIMES[row][frame]:Motion.DELAYS[row-Motion.STRETCH][frame];
-        if(row==Motion.IDLE)delay=frame==0?700+random.nextInt(1200):frame==3?95:420;
+        if(row==Motion.IDLE)delay=66;
         if(delay>0)postDelayed(tick,delay);
     }
     @Override protected void onAttachedToWindow(){ super.onAttachedToWindow(); schedule(); }
@@ -92,9 +102,11 @@ final class Wolf extends View {
             int code=Motion.CLIPS[row-Motion.STRETCH][frame];
             if(code>=100){texture=chill;strip=(code-100)/4;col=(code-100)%4;}
             else {strip=code/8;col=code%8;}
-        }else if(row==Motion.IDLE){
-            // Keep the breathing loop separate from the closed-eye smile.
-            col=frame==3?2:frame;
+        }else if(row==Motion.IDLE && idles && !reduced && ValueAnimator.areAnimatorsEnabled()){
+            // A continuous shallow breath, anchored at the paws. No pose jumps.
+            double phase=(android.os.SystemClock.uptimeMillis()-breathStart)*4*Math.PI/Math.max(1,breathPeriod);
+            float rise=(float)(1-Math.cos(phase))*.5f;
+            canvas.scale(1f+.004f*rise,1f+.016f*rise,getWidth()*.5f,getHeight()*.94f);
         }
         src.set(192*col,208*strip,192*(col+1),208*(strip+1));
         dst.set(0,0,getWidth(),getHeight());

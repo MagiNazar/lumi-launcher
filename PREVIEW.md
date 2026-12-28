@@ -1,8 +1,10 @@
-# Lumi 0.2.0 preview 9
+# Lumi 0.2.0 preview 10
 
 Development preview. The APK remains private. This project uses io.github.maginazar.lumi.preview for local development. The current 0.1.2 release remains separate. Signing does not settle the open AVG detection. Keep device safeguards enabled and stop if any scanner flags the preview.
 
 ## Try on a test device
+
+Move Lumi near the bottom of a portrait screen and hold. Check that the menu opens above when space allows and her gaze follows it. Repeat near the top and sides. Test Interact → Howl at low media volume, then turn off its sound and repeat. Observe the pauses between glances over a minute.
 
 Hold at each corner and test the menu in both themes. Try Interact, Back, locking, unlocking and tapping outside. Turn on Sleep, stroke once and lift. Lumi should nuzzle and stay asleep. Tap once to wake her with a stretch. Check that idle expressions pause during movement. Test the hold-to-hide option and the notification Hide action.
 
@@ -12,7 +14,7 @@ Switch dark mode on and reopen settings. Open ChatGPT with an existing chat in t
 
 Drag straight up, down and diagonally. Check that Lumi switches direction without flickering. Check the persistent scrollbar in both themes. Try hovering the S Pen directly over Lumi. Dragging and hover only start in her window.
 
-Compare Precise, Playful and Zoomies. Test corners, switching orientation, returning after screen-off and turning off overlay permission. Set fade interval to five seconds for a quick test, then restore 36 seconds. Default opacity steps are 100, 82, 64, 46 and 28 percent. A faded overlay still takes touches. Reduced motion softens gestures. No new permissions. Dedicated spin art, audio, pass-through, adaptive mood and free-flight flicks are outside this preview.
+Compare Precise, Playful and Zoomies. Test corners, switching orientation, returning after screen-off and turning off overlay permission. Set fade interval to five seconds for a quick test, then restore 36 seconds. Default opacity steps are 100, 82, 64, 46 and 28 percent. A faded overlay still takes touches. Reduced motion softens gestures. No new permissions. Dedicated spin art, pass-through, adaptive mood and free-flight flicks are outside this preview.
 
 ## Local release signing for Windows
 

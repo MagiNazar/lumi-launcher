@@ -22,7 +22,7 @@ The app stores the last position on your phone. It starts only on request. Andro
 
 Hold Lumi for **Open ChatGPT**, **Interact**, **Sleep**, **Lock position**, **Settings** and **Hide Lumi**. Tap outside to dismiss the menu. Outside touches can also reach the app underneath. Turn off **Hold to open menu** to hide her directly on a long press.
 
-Choose **Interact** for Pet, Wave, Howl, Jump or Spin. Position lock keeps Lumi in place while you pet her. During a 15-minute nap, a stroke gives her a sleepy nuzzle. Tap to wake her with a stretch and yawn. Disable idle expressions separately or use Reduce motion.
+Choose **Interact** for Pet, Wave, Howl, Jump or Spin. Only **Howl** plays the original Lumi-Awooo.mp3. It uses media volume and can be muted in settings. Position lock keeps Lumi in place while you pet her. During a 15-minute nap, a stroke gives her a sleepy nuzzle. Tap to wake her with a stretch and yawn. Disable idle expressions separately or use Reduce motion.
 
 See the [roadmap](ROADMAP.md) for future Apple support.
 

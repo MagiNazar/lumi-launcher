@@ -91,6 +91,7 @@ public final class MainActivity extends Activity {
         toggle("holdMenu","Hold to open menu (off hides Lumi)",true);
         toggle("locked","Lock position",false);
         toggle("idles","Idle expressions and movements",true);
+        toggle("howlSound","Play sound for Interact → Howl",true);
         toggle("haptic","Haptic feedback",true);
         toggle("hover","React to stylus hover",true);
         toggle("reduce","Reduce motion",false);
@@ -202,7 +203,7 @@ public final class MainActivity extends Activity {
         terms.setOnClickListener(v -> showLicense());
         label("Created by MagiNazar",15,8,0xff132b53);
         label("Built with assistance from OpenAI Codex",14,4,0xff455e80);
-        label("Independent project  ·  v0.2.0 preview 9",12,18,0xff52698a);
+        label("Independent project  ·  v0.2.0 preview 10",12,18,0xff52698a);
     }
     private void showLicense() {
         StringBuilder text=new StringBuilder();

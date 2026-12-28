@@ -36,7 +36,7 @@ final class QuickMenu extends ScrollView {
         list.removeAllViews();
         if(play){
             item("back","Back",6);
-            item("pet","Pet",1);
+            item("pet","Pet",11);
             item("wave","Wave",7);
             item("howl","Howl",8);
             item("jump","Jump",9);
@@ -100,8 +100,31 @@ final class QuickMenu extends ScrollView {
             case 4:for(int y=5;y<=19;y+=7){int x=y==12?15:8;line(c,3,y,x-2,y);line(c,x+2,y,21,y);c.drawCircle(x,y,2,pen);}break;
             case 5:c.drawOval(2,6,22,18,pen);c.drawCircle(12,12,3,pen);line(c,3,3,21,21);break;
             case 6:line(c,10,5,3,12,10,19);line(c,3,12,21,12);break;
-            case 7:for(int y:new int[]{8,14}){Path wave=new Path();wave.moveTo(2,y);wave.cubicTo(9,y-8,14,y+8,22,y);c.drawPath(wave,pen);}break;
-            case 8:line(c,4,10,8,10,12,6,12,18,8,14,4,14,4,10);for(int r:new int[]{5,9})c.drawArc(12-r,12-r,12+r,12+r,-44,88,false,pen);break;
+            case 7:
+                // Waving palm with a thumb and four separate fingers.
+                pen.setStrokeWidth(1.45f);
+                c.save();c.rotate(-24,12,12);
+                Path hand=new Path();
+                hand.moveTo(7,14);hand.lineTo(7,6);
+                hand.cubicTo(7,4,9.7f,4,9.7f,6);hand.lineTo(9.7f,11);
+                hand.lineTo(9.7f,3.8f);hand.cubicTo(9.7f,1.6f,12.5f,1.6f,12.5f,3.8f);
+                hand.lineTo(12.5f,10);hand.lineTo(12.5f,5);
+                hand.cubicTo(12.5f,3,15.3f,3,15.3f,5);hand.lineTo(15.3f,11);
+                hand.lineTo(15.3f,8);hand.cubicTo(15.3f,6,18,6,18,8);
+                hand.lineTo(18,15);hand.cubicTo(18,23,10,24,6,18);
+                hand.lineTo(3,13);hand.cubicTo(2,10,4,10,7,14);
+                c.drawPath(hand,pen);c.restore();
+                c.drawArc(11,2,22,14,-80,65,false,pen);
+                c.drawArc(2,10,14,22,103,60,false,pen);break;
+            case 8:
+                // Muzzle raised toward the sound marks.
+                line(c,3,21,5,14,3,6,9,10,13,9,17,5,19,8,15,15,11,17,12,21);
+                line(c,9,13,11,12);line(c,13,5,12,3);line(c,20,4,22,2);line(c,20,11,22,12);break;
+            case 11:
+                Path heart=new Path();heart.moveTo(12,20);
+                heart.cubicTo(9,17,2,13,2,8);heart.cubicTo(2,3,9,1,12,7);
+                heart.cubicTo(15,1,22,3,22,8);heart.cubicTo(22,13,15,17,12,20);
+                c.drawPath(heart,pen);break;
             case 9:line(c,5,10,12,3,19,10);line(c,12,3,12,16);line(c,6,21,18,21);break;
             case 10:c.drawArc(4,4,20,20,-45,300,false,pen);line(c,6,4,11,4,10,9);break;
             }

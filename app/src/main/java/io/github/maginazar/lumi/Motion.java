@@ -142,32 +142,42 @@ final class Motion {
         {280,110,110,140,140,320}, {120,120,120,120,120,120,120,220},
         {120,120,120,120,120,120,120,220}, {140,140,140,280},
         {140,140,140,140,280}, {140,140,140,140,140,140,140,240},
-        {150,150,150,150,150,260}, {120,120,120,120,120,220},
+        {130,150,420,650,240,250}, {120,120,120,120,120,220},
         {150,150,150,150,150,260}, {125,105,125,105}, {125,105,125,105}
     };
     // Sprite IDs 0–87 refer to the original 8-column sheet, 100–115 to chill.png.
     static final int STRETCH=11, SCRATCH=12, GLANCE_L=13, GLANCE_R=14, BLINK=15,
-        EAR_L=16, EAR_R=17, SLEEP=18, NUZZLE=19, LOOK_L=20, LOOK_R=21, SMILE=22, DOZE=23;
+        EAR_L=16, EAR_R=17, SLEEP=18, NUZZLE=19, LOOK_L=20, LOOK_R=21, SMILE=22, DOZE=23, LOOK_UP=24, LOOK_DOWN=25;
     static final int[][] CLIPS={
         {112,113,114,113,112,115}, {100,101,102,103,102,101,100},
-        {86,85,84,83,84,85,86}, {73,74,75,76,75,74,73},
-        {106,3,0}, {104,106,104}, {105,106,105},
-        {108,111}, {108,109,110,109,111}, {84}, {75}, {3}, {106,107}
+        {86,85,84,85,86}, {73,74,75,74,73},
+        {3,0}, {104}, {105},
+        {108,111}, {108,109,110,109,111}, {84}, {75}, {3}, {106,107}, {72}, {80}
     };
     static final int[][] DELAYS={
         {360,320,520,220,160,340}, {190,125,115,125,115,130,170},
-        {105,100,145,370,130,100,100}, {105,100,145,370,130,100,100},
-        {60,90,90}, {390,95,290}, {390,95,290},
-        {1950,1850}, {90,200,520,190,330}, {0}, {0}, {850}, {480,330}
+        {190,210,880,220,190}, {190,210,880,220,190},
+        {160,350}, {1250}, {1250},
+        {1950,1850}, {90,200,520,190,330}, {0}, {0}, {850}, {480,330}, {0}, {0}
     };
     static int[] menu(int w,int h,int x,int y,int pw,int ph,int mw,int mh){
         int right=w-x-pw,below=h-y-ph;
-        int left=right>=x?x+pw:x-mw,top=y+(ph-mh)/2;
-        if(Math.max(right,x)<mw){
+        // Prefer vertical placement near the top and bottom edges.
+        // Use the chosen edge for gaze even if the panel must shift sideways.
+        boolean fitsSide=Math.max(x,right)>=mw, fitsVertical=Math.max(y,below)>=mh;
+        boolean vertical=fitsVertical && (!fitsSide || Math.min(y,below)<h/4);
+        if(!fitsSide && !fitsVertical)vertical=Math.max(y,below)-mh>=Math.max(x,right)-mw;
+        int left,top,gaze;
+        if(vertical){
             left=x+(pw-mw)/2;
             top=below>=y?y+ph:y-mh;
+            gaze=below>=y?LOOK_DOWN:LOOK_UP;
+        }else{
+            left=right>=x?x+pw:x-mw;
+            top=y+(ph-mh)/2;
+            gaze=right>=x?LOOK_R:LOOK_L;
         }
-        return new int[]{clamp(left,w-mw),clamp(top,h-mh)};
+        return new int[]{clamp(left,w-mw),clamp(top,h-mh),gaze};
     }
     static int clamp(int n, int max) { return Math.max(0, Math.min(n, max)); }
     static boolean running(int pose){

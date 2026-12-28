@@ -57,7 +57,7 @@ public final class LumiService extends Service {
         box.x=location[0];box.y=location[1];
         try{
             wm.addView(panel,box);menu=panel;
-            if(!quiet()&&!sleeping)pet.look(box.x+width/2>pos.x+pos.width/2);
+            if(!quiet()&&!sleeping)pet.look(location[2]);
         }catch(WindowManager.BadTokenException|SecurityException ex){
             Toast.makeText(this,"Unable to show menu. Use the Lumi notification for settings.",Toast.LENGTH_SHORT).show();
             scheduleFade();
@@ -83,6 +83,7 @@ public final class LumiService extends Service {
             case "pet":pet.smile();return;
         }
         finishNap(false);
+        if(key.equals("howl") && prefs.getBoolean("howlSound",true))playHowl();
         if(quiet()){pet.smile();return;}
         switch(key){
             case "wave":pet.play(Motion.WAVE);break;
@@ -91,11 +92,37 @@ public final class LumiService extends Service {
             case "spin":pet.spin(1);break;
         }
     }
+    private android.media.MediaPlayer howl;
+    private void stopHowl(){
+        if(pet!=null)pet.removeCallbacks(startHowl);
+        if(howl!=null){howl.release();howl=null;}
+    }
+    private final Runnable startHowl=()->{
+        if(howl!=null){
+            try{howl.start();}catch(IllegalStateException ex){stopHowl();}
+        }
+    };
+    private void playHowl(){
+        stopHowl();
+        try(android.content.res.AssetFileDescriptor fd=getAssets().openFd("Lumi-Awooo.mp3")){
+            howl=new android.media.MediaPlayer();
+            howl.setAudioAttributes(new android.media.AudioAttributes.Builder()
+                .setUsage(android.media.AudioAttributes.USAGE_MEDIA)
+                .setContentType(android.media.AudioAttributes.CONTENT_TYPE_SONIFICATION).build());
+            howl.setDataSource(fd.getFileDescriptor(),fd.getStartOffset(),fd.getLength());
+            howl.setOnCompletionListener(player->{if(player==howl)stopHowl();});
+            howl.setOnErrorListener((player,what,extra)->{if(player==howl)stopHowl();return true;});
+            long cue=SystemClock.uptimeMillis()+(quiet()?0:Motion.TIMES[Motion.HOWL][0]+Motion.TIMES[Motion.HOWL][1]);
+            howl.setOnPreparedListener(player->{if(player==howl)pet.postDelayed(startHowl,Math.max(0L,cue-SystemClock.uptimeMillis()));});
+            howl.prepareAsync();
+        }catch(java.io.IOException | RuntimeException ex){stopHowl();}
+    }
     private final BroadcastReceiver screen=new BroadcastReceiver() {
         @Override public void onReceive(Context context, Intent intent) {
             if(pet==null)return;
             boolean on=Intent.ACTION_SCREEN_ON.equals(intent.getAction());
             if(!on){
+                stopHowl();
                 closeMenu();down=waiting=false;
                 pet.removeCallbacks(hold);pet.removeCallbacks(single);
                 pet.removeCallbacks(follow);following=false;
@@ -201,6 +228,7 @@ public final class LumiService extends Service {
     private boolean quiet(){return prefs.getBoolean("reduce",false)||!android.animation.ValueAnimator.areAnimatorsEnabled();}
     private final SharedPreferences.OnSharedPreferenceChangeListener change=(p,k)->{
         if(visible){
+            if(!p.getBoolean("howlSound",true))stopHowl();
             closeMenu();applyOptions();wake();if(!down)scheduleFade();
             if("reduce".equals(k)||"idles".equals(k))pet.rest();
         }
@@ -283,7 +311,7 @@ public final class LumiService extends Service {
         float x=e.getRawX(),y=e.getRawY();
         switch(e.getActionMasked()){
         case MotionEvent.ACTION_DOWN:
-            closeMenu();wake();down=true;
+            stopHowl();closeMenu();wake();down=true;
             wakingTap=sleeping;
             pet.rest();
             view.removeCallbacks(follow);following=false;
@@ -338,7 +366,7 @@ public final class LumiService extends Service {
         super.onConfigurationChanged(cfg); if(visible){closeMenu();updatePosition();}
     }
     @Override public void onDestroy(){
-        unregisterReceiver(screen);
+        stopHowl();unregisterReceiver(screen);
         if(visible){
             closeMenu();pet.removeCallbacks(endNap);
             prefs.unregisterOnSharedPreferenceChangeListener(change);

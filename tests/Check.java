@@ -221,6 +221,16 @@ public class Check {
                 }
             }
             assert usedPoses.size()==16;
+            ZipEntry howl=apk.getEntry("assets/Lumi-Awooo.mp3");
+            assert howl!=null && howl.getMethod()==ZipEntry.STORED && howl.getSize()==26372;
+            int[] above=Motion.menu(400,800,0,700,84,91,216,304);
+            int[] below=Motion.menu(400,800,312,0,84,91,216,304);
+            assert above[1]+304<=700 && above[2]==Motion.LOOK_UP;
+            assert below[1]>=91 && below[2]==Motion.LOOK_DOWN;
+            assert Motion.menu(400,800,0,360,84,91,216,304)[2]==Motion.LOOK_R;
+            assert Motion.menu(400,800,316,360,84,91,216,304)[2]==Motion.LOOK_L;
+            assert Motion.CLIPS[Motion.LOOK_UP-Motion.STRETCH][0]==72;
+            assert Motion.CLIPS[Motion.LOOK_DOWN-Motion.STRETCH][0]==80;
             for(int w:new int[]{320,720,1024})for(int h:new int[]{320,720,1024}){
                 for(int x:new int[]{0,w/2-42,w-84})for(int y:new int[]{0,h/2-45,h-91}){
                     int[] at=Motion.menu(w,h,x,y,84,91,216,304);

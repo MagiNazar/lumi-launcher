@@ -2,8 +2,9 @@
 
 ## 0.2.0 (unreleased)
 
+- Hold to open a themed menu with interactions, position lock, sleep, settings, ChatGPT and Hide. Keep direct hold-to-hide as an option.
+- Add idle glances, ear and tail movements, scratches and blinking. Pet a sleeping Lumi for a nuzzle and wake her for a stretch.
 - Run in four directions with front and rear views for vertical drags. Spin sensitivity defaults to Precise unless a preference is saved. The settings scrollbar stays visible.
-
 - Tap for a reaction or double tap to launch ChatGPT. Swap these actions in settings.
 - Pet Lumi with a short horizontal or vertical return stroke. Draw a steady circle for a spin. Three sensitivity levels adjust the size and precision required.
 - Drag in Precise, Playful or Zoomies mode. Reactions stop movement at the displayed position.

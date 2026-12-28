@@ -202,7 +202,32 @@ public class Check {
                 }
             }
             assert frames==65;
-            System.out.println("Gesture thresholds, bounds, directions and 65 packaged motion frames passed.");
+            BufferedImage poses=ImageIO.read(apk.getInputStream(apk.getEntry("assets/chill.png")));
+            assert poses.getWidth()==768 && poses.getHeight()==832;
+            assert Motion.CLIPS.length==Motion.DELAYS.length;
+            java.util.Set<Integer> usedPoses=new java.util.HashSet<>();
+            for(int clip=0;clip<Motion.CLIPS.length;clip++){
+                assert Motion.CLIPS[clip].length==Motion.DELAYS[clip].length;
+                for(int code:Motion.CLIPS[clip]){
+                    assert (code>=0 && code<88)||(code>=100 && code<116);
+                    BufferedImage atlas=code>=100?poses:sheet;
+                    int index=code>=100?code-100:code;
+                    int cols=code>=100?4:8;
+                    int[] pixels=atlas.getRGB(index%cols*192,index/cols*208,192,208,null,0,192);
+                    int used=0;
+                    for(int color:pixels)if((color>>>24)>32)used++;
+                    assert used>5000 && used<36000;
+                    if(code>=100)usedPoses.add(code);
+                }
+            }
+            assert usedPoses.size()==16;
+            for(int w:new int[]{320,720,1024})for(int h:new int[]{320,720,1024}){
+                for(int x:new int[]{0,w/2-42,w-84})for(int y:new int[]{0,h/2-45,h-91}){
+                    int[] at=Motion.menu(w,h,x,y,84,91,216,304);
+                    assert at[0]>=0 && at[1]>=0 && at[0]+216<=w && at[1]+304<=h;
+                }
+            }
+            System.out.println("Gesture, menu bounds, sprite coverage and animation timing checks passed.");
         }
     }
 }

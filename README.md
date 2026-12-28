@@ -2,7 +2,7 @@
 
 <img src="docs/howl.png" width="144" alt="Lumi the silver wolf pup lifting her nose for a silent howl">
 
-A small floating shortcut for Android 8 and newer. Double tap Lumi to open the official [ChatGPT app](https://play.google.com/store/apps/details?id=com.openai.chatgpt). Drag her to a convenient spot and hold her for 650 ms to hide her.
+A small floating shortcut for Android 8 and newer. Double tap Lumi to open the official [ChatGPT app](https://play.google.com/store/apps/details?id=com.openai.chatgpt). Drag her to a convenient spot and hold her for 650 ms to open her menu.
 
 **Development preview 0.2.0** · Java · Android SDK 35 · [Source available · No sales](LICENSE)
 
@@ -14,11 +14,17 @@ The [published prototype](https://github.com/MagiNazar/lumi-launcher/releases) u
 2. Open **Lumi Preview**. Tap the large wolf on the setup screen to preview her expressions.
 3. Choose **Open overlay settings**. Select Lumi Preview in Android's list if prompted and allow **Display over other apps**.
 4. Return and choose **Show Lumi**. Switch to your home screen. Double tap the floating pup to open ChatGPT. If ChatGPT is missing, Lumi tries to open its Google Play listing.
-5. Hold Lumi or use **Hide Lumi** in the launcher to stop the service. You can revoke overlay access at any time in Android Settings.
+5. Hold Lumi and select **Hide Lumi**, or use **Hide Lumi** in the launcher to stop the service. You can revoke overlay access at any time in Android Settings.
 
 The app stores the last position on your phone. It starts only on request. Android may hide overlays on sensitive screens or stop the service. Some devices restrict opening other apps from overlays. Use **Open ChatGPT** in the setup screen as a fallback.
 
 ## Playing with Lumi
+
+Hold Lumi for **Open ChatGPT**, **Interact**, **Sleep**, **Lock position**, **Settings** and **Hide Lumi**. Tap outside to dismiss the menu. Outside touches can also reach the app underneath. Turn off **Hold to open menu** to hide her directly on a long press.
+
+Choose **Interact** for Pet, Wave, Howl, Jump or Spin. Position lock keeps Lumi in place while you pet her. During a 15-minute nap, a stroke gives her a sleepy nuzzle. Tap to wake her with a stretch and yawn. Disable idle expressions separately or use Reduce motion.
+
+See the [roadmap](ROADMAP.md) for future Apple support.
 
 Tap for a reaction. Stroke sideways or vertically and back, then lift to pet her. For a spin, trace a steady circle in either direction, ending near your starting point. Spin sensitivity defaults to Precise. Choose Balanced or Easy for smaller loops. Lumi runs away from you when dragged up and toward you when dragged down. You can swap single and double taps, change movement and fading, or switch on dark mode.
 

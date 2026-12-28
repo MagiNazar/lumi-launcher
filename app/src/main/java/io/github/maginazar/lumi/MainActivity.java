@@ -12,6 +12,11 @@ import android.widget.*;
 
 public final class MainActivity extends Activity {
     private SharedPreferences prefs;
+    private CheckBox positionLock;
+    private final SharedPreferences.OnSharedPreferenceChangeListener syncLock=(p,key)->{
+        if("locked".equals(key) && positionLock!=null)
+            positionLock.setChecked(p.getBoolean(key,false));
+    };
     private boolean dark;
     private int ink(int light){
         if(!dark)return light;
@@ -24,6 +29,7 @@ public final class MainActivity extends Activity {
     }
     private void toggle(String key, String text, boolean def) {
         CheckBox box=new CheckBox(this);
+        if(key.equals("locked"))positionLock=box;
         box.setText(text); box.setMinHeight(dp(48));
         box.setTextSize(16);
         box.setChecked(prefs.getBoolean(key,def));
@@ -82,10 +88,13 @@ public final class MainActivity extends Activity {
         column.addView(spins,params(0,-2));
         label("Touch and play",20,20,0xff132b53);
         toggle("reverse","Single tap opens ChatGPT instead",false);
+        toggle("holdMenu","Hold to open menu (off hides Lumi)",true);
+        toggle("locked","Lock position",false);
+        toggle("idles","Idle expressions and movements",true);
         toggle("haptic","Haptic feedback",true);
         toggle("hover","React to stylus hover",true);
         toggle("reduce","Reduce motion",false);
-        label("To pet Lumi, stroke up and down or side to side once, then lift. Trace a steady, complete circle to spin. Hold to hide.",15,6,0xff334c70);
+        label("To pet Lumi, stroke up and down or side to side once, then lift. Trace a steady, complete circle to spin. Tap a sleeping Lumi to wake her, or stroke her to let her sleep.",15,6,0xff334c70);
         label("Visibility",20,20,0xff132b53);
         slider("active","Active opacity",40,100,100,"%");
         toggle("fade","Fade when idle",true);
@@ -168,7 +177,7 @@ public final class MainActivity extends Activity {
         column.addView(preview); resizePreview();
         TextView title=label("Lumi Preview",32,8,0xff132b53);
         title.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
-        label("Tap for a reaction, double tap for ChatGPT. Swap below. Drag to move or hold to hide.",16,10,0xff334c70);
+        label("Tap for a reaction, double tap for ChatGPT. Swap below. Drag to move. Hold for the menu or to hide, as set below.",16,10,0xff334c70);
         slider("size","Lumi size",50,200,100,"%");
         status=label("",15,20,0xff315481);
         action=button("",true,v -> {
@@ -193,7 +202,7 @@ public final class MainActivity extends Activity {
         terms.setOnClickListener(v -> showLicense());
         label("Created by MagiNazar",15,8,0xff132b53);
         label("Built with assistance from OpenAI Codex",14,4,0xff455e80);
-        label("Independent project  ·  v0.2.0 preview 8",12,18,0xff52698a);
+        label("Independent project  ·  v0.2.0 preview 9",12,18,0xff52698a);
     }
     private void showLicense() {
         StringBuilder text=new StringBuilder();
@@ -236,8 +245,8 @@ public final class MainActivity extends Activity {
             "Choose Lumi Launcher in Settings, allow display over other apps, then return here.");
         action.setText(LumiService.visible ? "Hide Lumi" : allowed ? "Show Lumi" : "Open overlay settings");
     }
-    @Override protected void onResume(){ super.onResume(); refresh(); preview.awake(true); }
-    @Override protected void onPause(){ preview.awake(false); super.onPause(); }
+    @Override protected void onResume(){ super.onResume(); prefs.registerOnSharedPreferenceChangeListener(syncLock);syncLock.onSharedPreferenceChanged(prefs,"locked");refresh(); preview.awake(true); }
+    @Override protected void onPause(){ prefs.unregisterOnSharedPreferenceChangeListener(syncLock);preview.awake(false); super.onPause(); }
     @Override public void onWindowFocusChanged(boolean focus){ super.onWindowFocusChanged(focus); if(focus && status!=null)refresh(); }
 }
 

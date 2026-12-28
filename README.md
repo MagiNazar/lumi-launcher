@@ -8,7 +8,7 @@ A small floating shortcut for Android 8 and newer. Double tap Lumi to open the o
 
 **[1.0.0 RC1 · Prerelease](https://github.com/MagiNazar/lumi-launcher/releases/tag/v1.0.0-rc.1)** · Java · Android SDK 35 · [Source available · No sales](LICENSE)
 
-[Privacy and permissions](PRIVACY.md) · [Security and reporting](SECURITY.md) · [Pre-release review](docs/SECURITY-REVIEW.md)
+[Privacy and permissions](PRIVACY.md) · [Security and reporting](SECURITY.md) · [RC1 security review](docs/SECURITY-REVIEW.md)
 
 **[Adopt Lumi in ChatGPT ↗](https://chatgpt.com/s/sharepet_6b32017926788191b72457cbf9eb1ea7)** · [How the custom pet works](editions/chatgpt.md)
 

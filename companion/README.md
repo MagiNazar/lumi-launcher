@@ -1,4 +1,6 @@
-# My Lumi Preview 3 · First Bonds
+# My Tishari
+
+The current build is **My Lumi Preview 3 · First Bonds**. It still uses the original name and awaits device testing.
 
 My Lumi is a standalone Android experiment in this branch. Its package is `io.github.maginazar.companion`. The root project still builds Launcher. Care stays local. The [optional updater](../UPDATES.md) adds network, scheduling, notification and installer permissions.
 

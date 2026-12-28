@@ -1,5 +1,10 @@
 # Changelog
 
+## 28 December 2026 · Project rename
+
+- Renamed the GitHub project to **Tishari Launcher**. Tish is the original silver pup. Ari is planned for a future build.
+- The next builds will use **Tishari Launcher** and **My Tishari**. RC1, Launcher Preview 16 and My Lumi Preview 3 retain their original names and files. Device testing of both previews is pending.
+
 ## Launcher 1.1.0 · Unreleased
 
 - Added optional daily GitHub checks, notifications, release notes, reminders and version skipping. Downloads can be automatic and Wi-Fi only. Installation still requires approval. See [update permissions and verification](UPDATES.md).
@@ -17,7 +22,7 @@
 - Java tests passed for update selection, gestures, care, save files and animation timing. Both preview APKs passed Windows build and verification checks on 28 December 2026, including test signer, package, permission and alignment checks. Phone testing is pending.
 - Fixed a PowerShell argument error during signer verification. The script now hashes each public test certificate directly. Use `./Test-Previews.ps1 -VerifyExisting` to recheck the existing Launcher and most recent My Lumi Preview 3 APK without rebuilding.
 
-## [1.0.0 RC1](https://github.com/MagiNazar/lumi-launcher/releases/tag/v1.0.0-rc.1) · 28 December 2026 · Prerelease
+## [1.0.0 RC1](https://github.com/MagiNazar/tishari-launcher/releases/tag/v1.0.0-rc.1) · 28 December 2026 · Prerelease
 
 - Published the signed Lumi Launcher 1.0.0 APK (code 19), SHA-256 checksum and license. This candidate includes Preview 15’s eight-direction running and continuous petting.
 - Updated the [RC1 security review](docs/SECURITY-REVIEW.md) with the signing fingerprint, VirusTotal results and the App Insights messages shown when expanding AVG’s alert across all tested builds. [Review status](SECURITY.md#current-status)
@@ -103,6 +108,6 @@ These entries describe intermediate test builds. Some changes were committed tog
 - Introduced the separate preview app, swappable tap and double-tap actions, petting, spinning and stylus hover reactions.
 - Added Precise, Playful and Zoomies movement options alongside adjustable fading and reduced motion.
 
-## [0.1.2 · Android prototype](https://github.com/MagiNazar/lumi-launcher/releases/tag/v0.1.2)
+## [0.1.2 · Android prototype](https://github.com/MagiNazar/tishari-launcher/releases/tag/v0.1.2)
 
 - Tap the floating wolf to open ChatGPT, drag to reposition her and hold to hide her. Preview expressions from the setup screen.

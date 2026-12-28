@@ -1,3 +1,5 @@
+> Development branch for [optional updates](UPDATES.md) in Launcher and My Lumi. Existing release notes below refer to RC1. These changes require Android testing.
+
 # Lumi Launcher <img src="docs/zoomies-hd.gif" width="155" align="middle" alt="Lumi gets the zoomies">
 
 **[Lumi by MagiNazar](editions/README.md)** · [Android](editions/android.md) · [ChatGPT](editions/chatgpt.md) · [Windows](editions/windows.md) · [Linux](editions/linux.md) · [Apple](editions/apple.md)
@@ -56,7 +58,7 @@ In a development test across 3,600 simulated breathing cycles, Preview 14 schedu
 
 Lumi draws a small, movable window over other apps. Its rectangular touch area includes some transparent space. Move or hide it if it covers a button. A user-started foreground service keeps it visible and supplies a low-importance notification with a Hide action where notifications are enabled. The app checks for the ChatGPT package by name.
 
-No Internet permission, accounts, API keys, notification reading, accessibility service, microphone, screen capture, analytics or boot receiver. Lumi cannot see chat activity or automatically change another app's alerts. The animation preview is local. The floating pup idles, waves and runs during dragging.
+Optional [update checks](UPDATES.md) use GitHub. No accounts, API keys, notification reading, accessibility service, microphone, screen capture, analytics or boot receiver. Lumi cannot see chat activity or automatically change another app's alerts. The animation preview is local. The floating pup idles, waves and runs during dragging.
 
 ## Build and test
 

@@ -1,6 +1,6 @@
 # Lumi Launcher privacy and permissions
 
-This describes the Android Launcher source through Preview 15. Lumi is a floating shortcut. It works without a Lumi account or server.
+This covers the Launcher update development branch. Both apps share the [optional updater](UPDATES.md). Lumi is a floating shortcut. It works without a Lumi account or server.
 
 ## What stays on your device
 
@@ -11,12 +11,16 @@ This describes the Android Launcher source through Preview 15. Lumi is a floatin
 | Screen state and stylus hover | Screen on/off events pause and resume activity. An Android user-present broadcast after unlock can trigger a silent wave. The service keeps only elapsed timing in memory, with no unlock history. Hover over Lumi can trigger an expression. Neither is logged. |
 | Sleep and animation state | Held in memory while the companion service runs. Audio plays from the bundled howl file. |
 
-The app declares no Internet, microphone, camera, location, contacts or shared-storage permission. It contains no analytics or advertising SDK. It has no accessibility service, notification listener, keyboard or screen capture feature. The manifest disables Android app backup. The app does not read conversations, credentials or notification contents.
+The app declares no microphone, camera, location, contacts or shared-storage permission. It contains no analytics or advertising SDK. It has no accessibility service, notification listener, keyboard or screen capture feature. The manifest disables Android app backup. The app does not read conversations, credentials or notification contents.
 
 ## Why Android asks for access
 
 | Permission | Why Lumi uses it |
 | --- | --- |
+| `INTERNET` and `ACCESS_NETWORK_STATE` | Contact GitHub for requested checks and downloads, and check for Wi-Fi. GitHub sees normal network metadata including your IP address. |
+| `RECEIVE_BOOT_COMPLETED` | Android retains the optional daily job after restart. |
+| `POST_NOTIFICATIONS` | Announce available updates if allowed. |
+| `REQUEST_INSTALL_PACKAGES` | Hand a verified APK to Android only on request. |
 | `SYSTEM_ALERT_WINDOW` | Displays Lumi and her menu over other apps after you grant special access. The setup screen can still open ChatGPT without this access. |
 | `FOREGROUND_SERVICE` | Keeps the user-started companion running with a foreground notification and Hide action. |
 | `FOREGROUND_SERVICE_SPECIAL_USE` | Declares the floating companion as the service's special-use purpose on Android versions that require a service type. |

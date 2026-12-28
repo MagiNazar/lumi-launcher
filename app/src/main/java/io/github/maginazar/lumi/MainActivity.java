@@ -200,6 +200,7 @@ public final class MainActivity extends Activity {
         toggle("dark","Dark mode",false);
         label("More settings below  ↓",14,12,0xff365993);
         controls();
+        io.github.maginazar.updates.Updates.attach(this,column);
         label("Lumi needs permission to appear over other apps. She can’t read your screen, messages or notifications.",14,20,0xff455e80);
         TextView terms=label("License",15,8,0xff2855ab);
         terms.setMinHeight(dp(48));
@@ -257,4 +258,3 @@ public final class MainActivity extends Activity {
     @Override protected void onPause(){ prefs.unregisterOnSharedPreferenceChangeListener(syncLock);preview.awake(false); super.onPause(); }
     @Override public void onWindowFocusChanged(boolean focus){ super.onWindowFocusChanged(focus); if(focus && status!=null)refresh(); }
 }
-

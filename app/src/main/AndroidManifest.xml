@@ -3,6 +3,11 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE"/>
     <queries><package android:name="com.openai.chatgpt"/></queries>
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
     <application android:label="Lumi Preview" android:icon="@drawable/lumi"
         android:theme="@style/AppTheme" android:allowBackup="false" android:usesCleartextTraffic="false">
         <activity android:name="io.github.maginazar.lumi.MainActivity" android:exported="true" android:launchMode="singleTop">
@@ -15,6 +20,10 @@
             <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
                 android:value="User-started draggable companion shortcut visible across apps until explicitly hidden"/>
         </service>
+        <activity android:name="io.github.maginazar.updates.Updates" android:exported="false"/>
+        <service android:name="io.github.maginazar.updates.UpdateJob" android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE"/>
+        <provider android:name="io.github.maginazar.updates.ApkProvider" android:exported="false"
+            android:grantUriPermissions="true" android:authorities="io.github.maginazar.lumi.preview.updates"/>
     </application>
 </manifest>
-

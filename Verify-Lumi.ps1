@@ -35,22 +35,22 @@ if (!$UnsignedCheck) {
     Write-Warning 'Packaging rehearsal only. Signature and signer identity are unchecked.'
 }
 $info = Invoke-LumiTool "$Tools/aapt2$ext" dump badging $Apk
-$identity = if ($Preview) { "package: name='io.github.maginazar.lumi.preview' versionCode='18' versionName='0.5.0-preview15'" }
-            else { "package: name='io.github.maginazar.lumi' versionCode='19' versionName='1.0.0'" }
+$identity = if ($Preview) { "package: name='io.github.maginazar.lumi.preview' versionCode='19' versionName='0.5.0-preview16'" }
+            else { "package: name='io.github.maginazar.lumi' versionCode='20' versionName='1.0.1'" }
 $label = if ($Preview) { 'Lumi Preview' } else { 'Lumi Launcher' }
 if (!$info[0].StartsWith("$identity ") -or $info -cnotcontains "application-label:'$label'" -or
     !($info -cmatch "^(minSdkVersion|sdkVersion):'26'$") -or $info -notcontains "targetSdkVersion:'35'" -or
     ($info -match '^application-debuggable')) { throw 'Unexpected package, version, label, SDK or debug flag.' }
-$allowed = @('SYSTEM_ALERT_WINDOW','FOREGROUND_SERVICE','FOREGROUND_SERVICE_SPECIAL_USE') |
+$allowed = @('SYSTEM_ALERT_WINDOW','FOREGROUND_SERVICE','FOREGROUND_SERVICE_SPECIAL_USE','INTERNET','ACCESS_NETWORK_STATE','POST_NOTIFICATIONS','REQUEST_INSTALL_PACKAGES','RECEIVE_BOOT_COMPLETED') |
     ForEach-Object { "uses-permission: name='android.permission.$_'" }
 $actual = @($info | Where-Object { $_ -match '^uses-permission' })
 if (Compare-Object $allowed $actual -CaseSensitive) { throw 'Permission list changed.' }
 $manifest = Invoke-LumiTool "$Tools/aapt2$ext" dump xmltree $Apk --file AndroidManifest.xml
 $components = @($manifest -match 'E: (activity|activity-alias|service|receiver|provider) ')
 $exports = @($manifest -match ':exported\(')
-if ($components.Count -ne 2 -or $components[0] -notmatch 'E: activity ' -or
-    $components[1] -notmatch 'E: service ' -or $exports.Count -ne 2 -or
-    $exports[0] -notmatch '=true$' -or $exports[1] -notmatch '=false$' -or
+if ($components.Count -ne 5 -or @($components -match 'E: activity ').Count -ne 2 -or
+    @($components -match 'E: service ').Count -ne 2 -or @($components -match 'E: provider ').Count -ne 1 -or
+    $exports.Count -ne 5 -or $exports[0] -notmatch '=true$' -or @($exports -match '=false$').Count -ne 4 -or
     !($manifest -match ':allowBackup\(.*=false$') -or !($manifest -match ':usesCleartextTraffic\(.*=false$')) {
     throw 'Review component exposure and manifest protections.'
 }

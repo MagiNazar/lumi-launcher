@@ -17,8 +17,8 @@ if ($Release -and (($ExpectedSignerSha256 -replace '[:\s]','') -notmatch '^[a-fA
     throw 'Pass -ExpectedSignerSha256 with the public certificate fingerprint recorded during key setup.'
 }
 $production = $Release -or $UnsignedReleaseCheck
-$versionCode = if ($production) { 19 } else { 18 }
-$versionName = if ($production) { '1.0.0' } else { '0.5.0-preview15' }
+$versionCode = if ($production) { 20 } else { 19 }
+$versionName = if ($production) { '1.0.1' } else { '0.5.0-preview16' }
 $ext = if ($IsWindows) { '.exe' } else { '' }
 $jar = "$Platform/android.jar"
 if (!(Test-Path $jar)) { throw 'Install SDK platform 35 and set ANDROID_HOME' }
@@ -35,6 +35,7 @@ if ($production) {
 }
 [xml]$manifest = Get-Content "$src/AndroidManifest.xml" -Raw
 $manifest.manifest.SetAttribute('package',$pkg)
+$manifest.manifest.application.provider.SetAttribute('authorities','http://schemas.android.com/apk/res/android',"$pkg.updates") | Out-Null
 if ($production) {
     $manifest.manifest.application.SetAttribute('label','http://schemas.android.com/apk/res/android','Lumi Launcher') | Out-Null
 }
@@ -52,7 +53,7 @@ if ($UnsignedReleaseCheck) {
     return
 }
 if ($Release) {
-    $artifact = "$out/Lumi-$versionName.apk"
+    $artifact = "$out/Lumi-$versionName-vc$versionCode.apk"
     RunTool java -jar "$Tools/lib/apksigner.jar" sign --ks $releaseKey --ks-key-alias lumi-launcher --out $artifact "$out/aligned.apk"
     & "$PSScriptRoot/Verify-Lumi.ps1" -Apk $artifact -ExpectedSignerSha256 $ExpectedSignerSha256 -Tools $Tools
     return
@@ -65,4 +66,3 @@ RunTool java -jar "$Tools/lib/apksigner.jar" sign --ks $key --ks-pass pass:andro
 RunTool java -jar "$Tools/lib/apksigner.jar" verify --verbose build/Lumi.apk
 RunTool "$Tools/zipalign$ext" -c 4 build/Lumi.apk
 Get-FileHash build/Lumi.apk
-

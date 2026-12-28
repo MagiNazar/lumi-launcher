@@ -1,5 +1,7 @@
 # Lumi Launcher <img src="docs/zoomies-hd.gif" width="155" align="middle" alt="Lumi gets the zoomies">
 
+**[Lumi by MagiNazar](editions/README.md)** · [Android](editions/android.md) · [ChatGPT](editions/chatgpt.md) · [Windows](editions/windows.md) · [Apple](editions/apple.md)
+
 <img src="docs/howl.png" width="144" alt="Lumi the silver wolf pup lifting her nose for a silent howl">
 
 A small floating shortcut for Android 8 and newer. Double tap Lumi to open the official [ChatGPT app](https://play.google.com/store/apps/details?id=com.openai.chatgpt). Drag her to a convenient spot and hold her for 650 ms to open her menu.
@@ -7,6 +9,8 @@ A small floating shortcut for Android 8 and newer. Double tap Lumi to open the o
 **v0.5.0 · The Companion Update** · Java · Android SDK 35 · [Source available · No sales](LICENSE)
 
 [Privacy and permissions](PRIVACY.md) · [Security and reporting](SECURITY.md) · [Pre-release review](docs/SECURITY-REVIEW.md)
+
+**[Adopt Lumi in ChatGPT ↗](https://chatgpt.com/s/sharepet_6b32017926788191b72457cbf9eb1ea7)** · [How the custom pet works](editions/chatgpt.md)
 
 ## Get Lumi
 

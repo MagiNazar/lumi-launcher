@@ -1,0 +1,21 @@
+# Lumi Launcher for Android
+
+[All editions](README.md) · [Source and build instructions](../README.md#build-and-test) · [Privacy](../PRIVACY.md)
+
+<img src="../docs/howl.gif" width="128" alt="Lumi lifting her nose for a howl">
+
+Lumi runs alongside other apps on Android 8 and newer. Tap for a reaction, double tap to open ChatGPT, or hold for her menu. You can swap the tap actions in settings.
+
+| Try this | What happens |
+| --- | --- |
+| Drag up, down or sideways | Lumi runs in the direction of your finger. |
+| Stroke out and back, then lift | She smiles. If she is asleep, she nuzzles back into her paws. |
+| Draw a steady circle | She spins in the same direction. |
+| Hold, then choose Interact → Howl | She lifts her muzzle and plays her little howl if sound is enabled. |
+| Choose Sleep | She curls up for 15 minutes. Tap to wake her with a stretch. |
+
+## Get the Companion Update
+
+**v0.5.0 is available as [source](../README.md#get-lumi).** Production signing and review are pending. The v0.1.2 download is an earlier prototype. AVG flagged a preview installation. Keep protection enabled and stop testing if you see an alert. [Read the security review](../docs/SECURITY-REVIEW.md).
+
+If you only want Lumi inside ChatGPT, [visit the ChatGPT edition](chatgpt.md). It does not require an Android app or overlay permission.

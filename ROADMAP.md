@@ -1,5 +1,11 @@
 # Lumi roadmap
 
+[Explore the editions](editions/README.md)
+
+## Next · Windows
+
+Prototype [Lumi Desktop](editions/windows.md) as an independent Windows companion. Keep [Lumi for ChatGPT](editions/chatgpt.md) lightweight and easy to adopt.
+
 ## Android preview
 
 Test the hold menu, idle expressions and sleeping gestures on a phone before publishing. Check small screens, display scaling, position lock, reduced motion and screen-off behavior.

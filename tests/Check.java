@@ -4,6 +4,14 @@ import java.awt.image.BufferedImage;
 import javax.imageio.ImageIO;
 import java.util.zip.*;
 public class Check {
+    // Regular 25 ms samples unless a test supplies real event offsets.
+    static final class Trace extends Motion.Trail {
+        long now;
+        Trace(){this(1);}
+        Trace(int level){super(level,0);}
+        int sample(float x,float y){return sample(x,y,now+=25);}
+        int finish(float x,float y){return finish(x,y,now+=25);}
+    }
     public static void main(String[] args) throws IOException {
         if(!Check.class.desiredAssertionStatus()) throw new AssertionError("Pass -ea");
         assert Motion.clamp(-5,10)==0 && Motion.clamp(11,10)==10;
@@ -13,12 +21,30 @@ public class Check {
         int[] expected={100,82,64,46,28,28};
         for(int i=0;i<expected.length;i++)assert Motion.opacity(100,28,18,i)==expected[i];
         assert Motion.opacity(40,75,18,1)==40;
-        Motion.Trail pet=new Motion.Trail();
-        for(float x:new float[]{16,-10,16})assert pet.sample(x,0)==0;
-        assert pet.sample(-10,0)==1;
+        Trace pet=new Trace();
+        for(float x:new float[]{16,-10})assert pet.sample(x,0)==0;
+        assert pet.sample(16,0)==1;
         for(int level=0;level<3;level++){
             for(int dir:new int[]{1,-1}){
-                Motion.Trail arc=new Motion.Trail(level), line=new Motion.Trail(level);
+                Trace gentleX=new Trace(level),gentleY=new Trace(level);
+                assert gentleX.sample(dir*7,2)==0 && gentleX.finish(dir*3,1)==1;
+                assert gentleY.sample(2,dir*7)==0 && gentleY.finish(1,dir*3)==1;
+                Trace light=new Trace(level);
+                assert light.sample(20,0)==0 && light.finish(12,1)==1;
+                // Same geometry at different speeds, including a hold before a flick.
+                for(int delay:new int[]{0,1000}){
+                    Trace flick=new Trace(level), steady=new Trace(level), snap=new Trace(level);
+                    int spun=0;
+                    for(int i=1;i<=24;i++){
+                        double theta=i*Math.PI/12;
+                        float x=(float)(40*Math.sin(theta)),y=(float)(dir*40*(1-Math.cos(theta)));
+                        assert flick.sample(x,y,delay+i*4)==0;
+                        if(i<9 || i>15)assert snap.sample(x,y,delay+i*16)==0;
+                        if(spun==0)spun=steady.sample(x,y,delay+i*16);
+                    }
+                    assert spun==2;
+                }
+                Trace arc=new Trace(level), line=new Trace(level);
                 for(int i=1;i<=300;i++){
                     assert line.sample(i*16,dir*(i%3)*10)==0;
                     if(i<=24){
@@ -26,14 +52,14 @@ public class Check {
                         assert arc.sample((float)(40*Math.cos(t)-40),(float)(dir*40*Math.sin(t)))!=2;
                     }
                 }
-                Motion.Trail small=new Motion.Trail(level);
+                Trace small=new Trace(level);
                 int result=0;
                 for(int i=1;i<=16 && result==0;i++){
                     double t=i*Math.PI/8;
                     result=small.sample((float)(12*Math.cos(t)-12),(float)(dir*12*Math.sin(t)));
                 }
                 assert (result==2)==(level==2);
-                Motion.Trail oval=new Motion.Trail(level);
+                Trace oval=new Trace(level);
                 oval.sample(40,0);
                 int r=0;
                 for(int i=1;i<=10 && r==0;i++){
@@ -41,13 +67,68 @@ public class Check {
                     r=oval.sample((float)(40+30*Math.sin(t)),(float)(dir*17*(1-Math.cos(t))));
                 }
                 assert (r==2)==(level!=0);
-                Motion.Trail strokes=new Motion.Trail(level);
-                for(float x:new float[]{16,-10,16})assert strokes.sample(x,0)==0;
-                assert strokes.sample(-10,0)==1;
+                Trace strokes=new Trace(level);
+                assert strokes.sample(dir*12,2)==0;
+                assert strokes.sample(dir*4,5)==0;
+                assert strokes.sample(dir*10,6)==0;
+                assert strokes.sample(dir*16,7)==1;
+                for(int distance:new int[]{10,18,38,68,95}){
+                    Trace upDown=new Trace(level);
+                    assert upDown.sample(distance*.45f,dir*distance)==0;
+                    assert upDown.finish(3,dir*distance*.3f)==1;
+                    Trace dragY=new Trace(level);
+                    assert dragY.sample(0,dir*distance)==0;
+                    assert dragY.finish(1,dir*distance*.85f)==0;
+                    Trace once=new Trace(level);
+                    assert once.sample(dir*distance,distance*.45f)==0;
+                    assert once.finish(dir*distance*.3f,3)==1;
+                    Trace correction=new Trace(level);
+                    assert correction.sample(dir*distance,0)==0;
+                    assert correction.finish(dir*distance*.85f,1)==0;
+                }
+                Trace across=new Trace(level);
+                assert across.sample(dir*12,3)==0;
+                assert across.finish(-dir*17,-4)==1;
+                Trace bend=new Trace(level);
+                assert bend.sample(dir*40,0)==0;
+                assert bend.finish(0,25)==0;
+                Trace wide=new Trace(level);
+                assert wide.sample(dir*46,12)==0;
+                assert wide.sample(-dir*44,-15)==0;
+                assert wide.sample(dir*30,9)==1;
+                Trace drag=new Trace(level);
+                for(int x:new int[]{30,110,70,90})assert drag.sample(x*dir,0)==0;
+                Trace repeatedY=new Trace(level);
+                assert repeatedY.sample(2,dir*14)==0;
+                assert repeatedY.sample(3,-dir*12)==0;
+                assert repeatedY.sample(1,dir*13)==1;
+                Trace shortArc=new Trace(level);
+                int degrees=new int[]{335,325,315}[level];
+                for(int angle=5;angle<=degrees;angle+=5){
+                    double t=Math.toRadians(angle);
+                    float px=(float)(60*Math.sin(t)),py=(float)(dir*60*(1-Math.cos(t)));
+                    assert shortArc.sample(px,py)==0;
+                    if(angle==degrees)assert shortArc.finish(px,py)==0;
+                }
+                Trace vertical=new Trace(level);
+                for(int y:new int[]{12,-12,12})assert vertical.sample(y*dir,y*2)==0;
+                Trace jitter=new Trace(level);
+                for(int x:new int[]{12,6,12,7,13})assert jitter.sample(x*dir,0)==0;
+                for(int phase=0;phase<24;phase++){
+                    Trace spin=new Trace(level);
+                    int first=0;
+                    double start=phase*Math.PI/12;
+                    for(int i=1;i<=36 && first==0;i++){
+                        double t=start+dir*i*Math.PI/18;
+                        first=spin.sample((float)(30*(Math.cos(t)-Math.cos(start))),
+                            (float)(30*(Math.sin(t)-Math.sin(start))));
+                    }
+                    assert first==2;
+                }
             }
         }
         for(int sign:new int[]{-1,1}){
-            Motion.Trail swipe=new Motion.Trail(),hook=new Motion.Trail(0),tiny=new Motion.Trail();
+            Trace swipe=new Trace(),hook=new Trace(0),tiny=new Trace();
             for(int i=1;i<=36;i++){
                 double t=i*Math.PI/18;
                 assert swipe.sample(i*sign*16,i*7)!=2;
@@ -55,10 +136,10 @@ public class Check {
                 if(i<=30)assert hook.sample((float)(50*Math.cos(t)-50),(float)(sign*50*Math.sin(t)))!=2;
             }
         }
-        Motion.Trail zig=new Motion.Trail();
+        Trace zig=new Trace();
         for(int i=0;i<12;i++)assert zig.sample(i%2==0?100:-100,i*10)!=2;
         for(int sign:new int[]{-1,1}){
-            Motion.Trail loop=new Motion.Trail();
+            Trace loop=new Trace();
             int r=0;
             for(int i=1;i<=24&&r==0;i++){
                 double t=i*Math.PI/12;

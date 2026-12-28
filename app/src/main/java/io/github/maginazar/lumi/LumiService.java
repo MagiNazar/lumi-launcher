@@ -166,6 +166,23 @@ public final class LumiService extends Service {
         if(following)return; following=true;
         if(mode==0)follow.run();else pet.postOnAnimation(follow);
     }
+    private boolean react(View view,MotionEvent e){
+        if(reaction==2 && e.getEventTime()<nextSpin)reaction=0;
+        if(reaction!=0){
+            if(reaction==2)nextSpin=e.getEventTime()+900;
+            // Stop the spring at the displayed location for either reaction.
+            view.removeCallbacks(follow);
+            following=false;
+            goalX=pos.x;goalY=pos.y;
+            ax.reset(goalX);ay.reset(goalY);
+            buzz();
+            if(reaction==1)pet.smile();
+            else if(quiet())pet.smile();
+            else pet.spin(trail.turn>0?1:-1);
+            return true;
+        }
+        return false;
+    }
     private boolean touch(View view, MotionEvent e) {
         float x=e.getRawX(),y=e.getRawY();
         switch(e.getActionMasked()){
@@ -179,29 +196,16 @@ public final class LumiService extends Service {
             ax.reset(originX);ay.reset(originY);
             lastFrame=SystemClock.uptimeMillis();
             mode=quiet()?0:prefs.getInt("mode",1);
-            trail=new Motion.Trail(prefs.getInt("spinSensitivity",1));
+            trail=new Motion.Trail(prefs.getInt("spinSensitivity",1),e.getEventTime());
             startX=lastX=x; startY=y;
             moved=held=false;dragPose=-1;reaction=0;
             view.postDelayed(hide,650);break;
         case MotionEvent.ACTION_MOVE:
             if(held||reaction!=0||!down)break;
-            if(!moved&&!Motion.moved(x-startX,y-startY,slop))break;
+            if(!moved&&!Motion.moved(x-startX,y-startY,Math.min(slop,Math.round(6*density))))break;
             moved=true;view.removeCallbacks(hide);
-            reaction=trail.sample((x-startX)/density,(y-startY)/density);
-            if(reaction==2 && e.getEventTime()<nextSpin)reaction=0;
-            if(reaction!=0){
-                if(reaction==2)nextSpin=e.getEventTime()+900;
-                // Stop the spring at the displayed location for either reaction.
-                view.removeCallbacks(follow);
-                following=false;
-                goalX=pos.x;goalY=pos.y;
-                ax.reset(goalX);ay.reset(goalY);
-                buzz();
-                if(reaction==1)pet.smile();
-                else if(quiet())pet.smile();
-                else pet.spin(trail.turn>0?1:-1);
-                break;
-            }
+            reaction=trail.sample((x-startX)/density,(y-startY)/density,e.getEventTime());
+            if(react(view,e))break;
             int next=Motion.direction(x-lastX);
             if(!quiet()&&next!=dragPose&&(dragPose<0||Math.abs(x-lastX)>1)){
                 dragPose=next;pet.play(next);
@@ -212,6 +216,10 @@ public final class LumiService extends Service {
         case MotionEvent.ACTION_CANCEL:
             down=false;view.removeCallbacks(hide);
             if(moved){
+                if(reaction==0 && e.getActionMasked()==MotionEvent.ACTION_UP){
+                    reaction=trail.finish((x-startX)/density,(y-startY)/density,e.getEventTime());
+                    react(view,e);
+                }
                 if(reaction==0)pet.play(Motion.IDLE);
                 savePosition();
             } else if(!held&&e.getActionMasked()==MotionEvent.ACTION_UP){

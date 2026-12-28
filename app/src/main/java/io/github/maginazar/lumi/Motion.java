@@ -24,14 +24,30 @@ final class Motion {
             return x;
         }
     }
-    static final class Trail {
-        float x,y,minX,maxX,minY,maxY,turn,pivot;
-        int direction,reversals;
+    static class Trail {
+        float x,y,minX,maxX,minY,maxY,turn;
+        private static final class Stroke {
+            float pivot;
+            int direction,reversals;
+            boolean repeated(float at,float span,float drift){
+                if(direction==0 && Math.abs(at)>=6)direction=at>0?1:-1;
+                if(direction==0)return false;
+                if((at-pivot)*direction>0)pivot=at;
+                if((pivot-at)*direction>=(span>=16?5:7)){
+                    reversals++;
+                    direction=-direction;
+                    pivot=at;
+                }
+                // A loop should have time to finish before a stroke fires.
+                return reversals>=2 && span<=100 && drift<=Math.max(9f,Math.min(36f,span*.39f));
+            }
+        }
+        private final Stroke horizontal=new Stroke(),vertical=new Stroke();
         final float[] xs=new float[256],ys=new float[256];
+        final long[] time=new long[256];
         int count=1;
         final int sensitivity;
-        Trail(){this(1);}
-        Trail(int setting){sensitivity=setting;}
+        Trail(int setting,long downTime){sensitivity=setting;time[0]=downTime;}
         boolean circle(){
             int minimum=sensitivity==0?11:sensitivity==1?8:7;
             if(count<minimum)return false;
@@ -41,10 +57,12 @@ final class Motion {
                 left=Math.min(left,xs[i]);right=Math.max(right,xs[i]);
                 top=Math.min(top,ys[i]);bottom=Math.max(bottom,ys[i]);
                 if(count-i<minimum)continue;
+                // Time only the candidate loop, excluding a hold before movement.
+                if(time[count-1]-time[i+1]<(sensitivity==0?200:160))continue;
                 float w=right-left,h=bottom-top,d=Math.max(w,h);
                 if(Math.min(w,h)<(sensitivity==0?36:sensitivity==1?30:22)
-                    ||Math.min(w,h)<d*(sensitivity==0?.62f:sensitivity==1?.48f:.4f))continue;
-                if(Math.hypot(x-xs[i],y-ys[i])>d*(sensitivity==0?.42:sensitivity==1?.62:.73))continue;
+                    ||Math.min(w,h)<d*(sensitivity==0?.68f:sensitivity==1?.52f:.45f))continue;
+                if(Math.hypot(x-xs[i],y-ys[i])>Math.min(w,h)*(sensitivity==0?.20:sensitivity==1?.28:.36))continue;
                 if(sweep(i,(left+right)/2,(top+bottom)/2,w,h))return true;
             }
             return false;
@@ -53,21 +71,51 @@ final class Motion {
             double sweep=0,total=0,previous=0;
             for(int i=first;i<count;i++){
                 double a=(xs[i]-cx)*2/w,b=(ys[i]-cy)*2/h;
-                if(a*a+b*b<(sensitivity==0?.25:.13))return false;
+                double radiusSquared=a*a+b*b;
+                if(radiusSquared<(sensitivity==0?.45:.32) || radiusSquared>1.75)return false;
                 double theta=Math.atan2(b,a);
                 if(i>first){
                     double delta=Math.atan2(Math.sin(theta-previous),Math.cos(theta-previous));
-                    if(Math.abs(delta)>Math.toRadians(sensitivity==0?60:85))return false;
+                    // A sudden jump cannot supply a missing portion of the loop.
+                    long elapsed=time[i]-time[i-1];
+                    if(elapsed<0 || (i>first+1 && elapsed>240)
+                        || Math.abs(delta)>Math.toRadians(sensitivity==0?44:55)
+                        || Math.abs(delta)>Math.toRadians(18+elapsed*2.7))return false;
                     sweep+=delta;
                     total+=Math.abs(delta);
                 }
                 previous=theta;
             }
             turn=(float)sweep;
-            return Math.abs(sweep)>=Math.toRadians(sensitivity==0?315:sensitivity==1?285:265)
-                && Math.abs(sweep)>=(sensitivity==0?.88:.80)*total;
+            return Math.abs(sweep)>=Math.toRadians(sensitivity==0?340:sensitivity==1?330:320)
+                && Math.abs(sweep)>=(sensitivity==0?.94:.89)*total;
         }
-        int sample(float a,float b) {
+        // Wait for lift before accepting one return stroke. A loop or drag
+        // can still continue past the first change of direction.
+        int finish(float a,float b,long now){
+            int result=sample(a,b,now);
+            if(result!=0)return result;
+            float width=maxX-minX,height=maxY-minY;
+            return width>=height ? returned(xs,ys,a,width,height)
+                                 : returned(ys,xs,b,height,width);
+        }
+        private int returned(float[] along,float[] across,float end,float span,float drift){
+            int peak=1;
+            while(peak<count && Math.abs(along[peak])<6)peak++;
+            if(peak==count)return 0;
+            float sign=Math.signum(along[peak]);
+            for(int i=peak+1;i<count;i++)if(sign*along[i]>sign*along[peak])peak=i;
+            float reach=Math.abs(along[peak]);
+            if(reach<6 || span>120 || drift>Math.min(60,Math.max(11,reach*.8f)))return 0;
+            float back=reach-sign*end;
+            if(back<Math.max(4,reach*.38f))return 0;
+            // Reject curved returns that take a different path around a loop.
+            float slope=across[peak]/along[peak];
+            float tolerance=Math.max(9,Math.min(18,reach*.32f));
+            for(int i=0;i<count;i++)if(Math.abs(across[i]-slope*along[i])>tolerance)return 0;
+            return 1;
+        }
+        int sample(float a,float b,long now) {
             float dx=a-x,dy=b-y;
             if(dx*dx+dy*dy<16) return 0;
             x=a;y=b;
@@ -75,18 +123,17 @@ final class Motion {
                 count/=2;
                 System.arraycopy(xs,count,xs,0,count);
                 System.arraycopy(ys,count,ys,0,count);
+                System.arraycopy(time,count,time,0,count);
             }
-            xs[count]=x;ys[count]=y;
+            xs[count]=x;ys[count]=y;time[count]=now;
             count++;
             minX=Math.min(minX,x); maxX=Math.max(maxX,x);
             minY=Math.min(minY,y); maxY=Math.max(maxY,y);
             if(circle()) return 2;
-            if(direction==0 && Math.abs(x)>6) direction=x>0?1:-1;
-            if(direction!=0){
-                if((x-pivot)*direction>0) pivot=x;
-                if((pivot-x)*direction>=10){reversals++;direction=-direction;pivot=x;}
-            }
-            return reversals>=3 && maxY-minY<26 && maxX-minX<=76?1:0;
+            float width=maxX-minX,height=maxY-minY;
+            boolean side=horizontal.repeated(x,width,height);
+            boolean upDown=vertical.repeated(y,height,width);
+            return side || upDown ? 1 : 0;
         }
     }
     static final int IDLE=0, RIGHT=1, LEFT=2, WAVE=3, JUMP=4, SAD=5, HOWL=6, THINK=7, REVIEW=8;

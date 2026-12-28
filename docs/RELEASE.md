@@ -15,7 +15,7 @@ Preview 15 is the source baseline. The standalone production build targets Lumi 
 
 ## Signing a private candidate on the maintainer’s PC
 
-Check the rehearsal output and review the source before signing. Stop if the candidate triggers a warning. Keep the signed APK private until the publication checks pass.
+Check the rehearsal output and review the source before signing. Stop if the candidate triggers a warning. For a public prerelease, disclose incomplete testing and unresolved findings in the release notes.
 
 First check for an existing production identity and any Play App Signing enrollment. Never replace an existing release key. If this is the first self-managed production key, run `./Initialize-LumiSigning.ps1` once. Keep the PKCS12 file outside the repository, back it up securely, and store its password separately. Record the public SHA-256 certificate fingerprint from keytool independently of the APK.
 
@@ -40,9 +40,9 @@ $file = Read-Host 'Full path to Lumi-1.0.0.apk'
 - In the GitHub release notes, include the version, filename, SHA-256, public signer fingerprint, UTC analysis date, detection count with total engines, any outstanding findings and the full report link. Note failed or unsupported scans separately. Never treat the count as a safety guarantee.
 - If the APK changes, including re-signing, repeat verification and scanning for the new hash. Keep signing keys and private material local.
 
-## Before publishing
+## Before publishing a stable release
 
-Resolve the outstanding AVG report and keep the review outcome with the release records. Check the exact signed candidate independently.
+Review the phone alert alongside the scan report and any AVG response. Record the evidence, remaining uncertainty and release decision. A vendor reply has no fixed deadline. Continue preparation in parallel. Keep protection enabled and stop testing on a device that flags the file.
 
 1. Confirm `io.github.maginazar.lumi`, version `1.0.0`, code 19, label **Lumi Launcher**, the intended signer and the expected permissions. Inspect any unexpected changes. The verifier checks the standalone package layout and assets. The behavior tests run against the checked-out Java code.
 2. Scan and test the exact signed file on Android. Stop if a security product flags it. Check installation, overlay permission revocation, notification controls, gestures, idle behavior and ChatGPT launching.

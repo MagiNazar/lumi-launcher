@@ -1,6 +1,6 @@
 # Lumi 0.5.0 preview 15
 
-Development preview. Production signing and AVG review are pending. This project uses io.github.maginazar.lumi.preview for local development. The original 0.1.2 release remains separate. Signing does not settle the open AVG detection. Keep device safeguards enabled and stop if any scanner flags the preview.
+Development preview. The separate 1.0.0 production candidate has been signed. See [security status](SECURITY.md#current-status) for the open device warning. The preview uses io.github.maginazar.lumi.preview.
 
 ## Try on a test device
 

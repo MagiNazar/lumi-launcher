@@ -30,7 +30,7 @@ Once the shared code builds locally, add GitHub Actions jobs for Windows, Linux 
 
 ## Android Launcher
 
-Preview 15 adds diagonal running to the Launcher feature set. Keep this version focused on fixes and release testing. Before 1.0, resolve the AVG report, verify the production signing identity and test the exact signed APK on a phone. Follow the [release checklist](docs/RELEASE.md).
+Preview 15 adds diagonal running. The signed 1.0.0 candidate is undergoing review. Continue source checks and release preparation while investigating the device warning. Track the evidence and remaining phone tests in the [release checklist](docs/RELEASE.md).
 
 ## Companion features
 

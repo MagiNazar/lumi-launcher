@@ -18,6 +18,6 @@ Lumi runs alongside other apps on Android 8 and newer. Tap for a reaction, doubl
 
 ## Get the Companion Update
 
-**0.5.0-preview15 is available as [source](../README.md#get-lumi).** Production signing and review are pending. The v0.1.2 download is an earlier prototype. AVG flagged a preview installation. If you see a warning, keep protection on, pause testing and [report the alert](../SECURITY.md#report-a-scanner-alert). [Read the security review](../docs/SECURITY-REVIEW.md).
+**[1.0.0 RC1](https://github.com/MagiNazar/lumi-launcher/releases/tag/v1.0.0-rc.1)** is available as a prerelease. The [default source build](../README.md#get-lumi) produces Preview 15. The signed 1.0.0 candidate triggered an AVG warning during device testing. [Read the current security status](../SECURITY.md#current-status). The v0.1.2 download is a deprecated historical prototype.
 
 If you only want Lumi inside ChatGPT, [visit the ChatGPT edition](chatgpt.md). It does not require an Android app or overlay permission.

@@ -6,7 +6,7 @@
 
 A small floating shortcut for Android 8 and newer. Double tap Lumi to open the official [ChatGPT app](https://play.google.com/store/apps/details?id=com.openai.chatgpt). Drag her to a convenient spot and hold her for 650 ms to open her menu.
 
-**0.5.0-preview15 · The Companion Update** · Java · Android SDK 35 · [Source available · No sales](LICENSE)
+**[1.0.0 RC1 · Prerelease](https://github.com/MagiNazar/lumi-launcher/releases/tag/v1.0.0-rc.1)** · Java · Android SDK 35 · [Source available · No sales](LICENSE)
 
 [Privacy and permissions](PRIVACY.md) · [Security and reporting](SECURITY.md) · [Pre-release review](docs/SECURITY-REVIEW.md)
 
@@ -16,9 +16,13 @@ A small floating shortcut for Android 8 and newer. Double tap Lumi to open the o
 
 [Download the current source](https://github.com/MagiNazar/lumi-launcher/archive/refs/heads/main.zip) · [What changed](CHANGELOG.md) · [Build instructions](#build-and-test)
 
-Preview 15 is the current Android source build. Launcher 1.0.0 is in preparation. The [roadmap](ROADMAP.md#android-launcher) tracks the remaining steps for 1.0. The APK under [v0.1.2](https://github.com/MagiNazar/lumi-launcher/releases/tag/v0.1.2) is the older prototype. Local test builds use the separate Lumi Preview app identity.
+[Lumi Launcher 1.0.0 RC1](https://github.com/MagiNazar/lumi-launcher/releases/tag/v1.0.0-rc.1) is available for testing. It uses the production signing key. The default source build still produces Preview 15. The [roadmap](ROADMAP.md#android-launcher) tracks the remaining steps for 1.0. The APK under [v0.1.2](https://github.com/MagiNazar/lumi-launcher/releases/tag/v0.1.2) is a deprecated historical prototype. Local test builds use the separate Lumi Preview app identity.
 
-**Testing Lumi?** AVG flagged a preview installation. A false positive is possible, and the alert remains unresolved. If you see a warning, pause testing that build, keep protection on and [help us request a review](SECURITY.md#report-a-scanner-alert). Production signing and release testing are pending.
+**Testing Lumi?** AVG for Android flagged the signed 1.0.0 candidate on a phone. A review request has been submitted. If you see an alert, stop testing, keep protection enabled and [record the warning](SECURITY.md#report-a-scanner-alert). See the [scan results](SECURITY.md#current-status).
+
+**Samsung Galaxy devices.** [Auto Blocker](https://www.samsung.com/us/support/answer/ANS10003636/) can block APK installation and updates from outside authorized stores. This source restriction is separate from an antivirus alert. Keep device protections enabled.
+
+### Building Preview 15 locally
 
 1. Build the preview from source below. Install only builds you trust.
 2. Open **Lumi Preview**. Tap the large wolf on the setup screen to preview her expressions.

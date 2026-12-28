@@ -2,7 +2,13 @@
 
 ## Current status
 
-The current Android source is 0.5.0-preview15. The v0.1.2 APK is a historical test-signed prototype. Production signing and release testing are pending.
+The signed Launcher 1.0.0 candidate (code 19) triggered a suspicious app warning in AVG for Android during device testing. The maintainer submitted a suspected false positive report. The cause remains open.
+
+On 28 December 2026 at 14:14:50 UTC, [VirusTotal](https://www.virustotal.com/gui/file/01ba36e913d144aeb88782e3f4f9aa9c2c1269d1797a69c2e97bf86da193c1bb) reported 0 detections among 66 engines for that APK, including AVG, Avast and Avast-Mobile. Seven additional engines could not process the file type. This result does not resolve the device warning.
+
+APK SHA-256 — `01ba36e913d144aeb88782e3f4f9aa9c2c1269d1797a69c2e97bf86da193c1bb`
+
+The v0.1.2 APK is a deprecated historical prototype signed with a test key.
 
 AVG flagged a Lumi Preview installation as suspicious. App Insights separately reported no issues. The screenshots do not identify the APK by hash, so we cannot attribute that alert to a specific preview. A false positive is possible and remains unconfirmed.
 

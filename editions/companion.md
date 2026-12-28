@@ -20,7 +20,7 @@ The introductory tutorial will invite you to pet Lumi, play with her, feed her a
 | 4 | Affectionate | Spontaneous nuzzles |
 | 5 | Bonded | Rare greetings and special reactions |
 
-Each full week away costs a quarter heart, down to a minimum of one. Vacation mode pauses care and affection clocks. Lumi always welcomes you back. After a week away, the plan is a delighted bounce, a short run around the screen and a play bow back at her starting spot. With position lock she stays in place. Reduced motion gets a quiet welcome.
+Each full week away costs a quarter heart, down to a minimum of one. Vacation mode pauses care and affection clocks. Lumi always welcomes you back. After a week away, the prototype chooses one welcome on the first eligible unlock or interaction. Checking settings in the background leaves the greeting for later. The planned animation is a delighted bounce, a short run around the screen and a play bow back at her starting spot. With position lock she stays in place. Reduced motion gets a quiet welcome.
 
 ## A little care
 

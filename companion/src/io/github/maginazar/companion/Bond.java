@@ -21,7 +21,7 @@ public final class Bond {
     private final List<Entry> journal=new ArrayList<>();
     private long clock, absent, sinceCredit, sinceMeal;
     private int steps, quarters, best;
-    private boolean vacation;
+    private boolean vacation, welcomed;
     public Bond(long now) {
         if(now<0) throw new IllegalArgumentException("Negative time");
         clock=now;
@@ -57,6 +57,17 @@ public final class Bond {
         advance(now);
         vacation=enabled;
     }
+    /** Call only when a greeting can actually be shown. Unlocking earns no care credit. */
+    public boolean welcomeOnUnlock(long now) {
+        advance(now);
+        return takeWelcome();
+    }
+    private boolean takeWelcome() {
+        if(vacation || !introduced() || welcomed || absent<WEEK) return false;
+        welcomed=true;
+        record(Event.REUNION);
+        return true;
+    }
     /** True requests one welcome. The UI chooses zoomies or a stationary greeting. */
     public boolean interact(Action action,long now) {
         Objects.requireNonNull(action);
@@ -70,9 +81,9 @@ public final class Bond {
             }
             return false;
         }
-        boolean welcome=absent>=WEEK;
+        boolean welcome=takeWelcome();
         absent=0;
-        if(welcome) record(Event.REUNION);
+        welcomed=false;
         if(action==Action.FEED) sinceMeal=0;
         // Prototype pacing. Only intentional care earns credit, never repeated menu opens.
         if(action!=Action.HOME && sinceCredit>=6*HOUR) {
@@ -91,18 +102,21 @@ public final class Bond {
     public byte[] snapshot() throws IOException {
         ByteArrayOutputStream buffer=new ByteArrayOutputStream();
         DataOutputStream out=new DataOutputStream(buffer);
-        out.writeUTF("LumiBond/1");
+        out.writeUTF("LumiBond/2");
         out.writeLong(clock); out.writeLong(absent); out.writeLong(sinceCredit); out.writeLong(sinceMeal);
         out.writeInt(steps); out.writeInt(quarters); out.writeInt(best); out.writeBoolean(vacation);
         out.writeInt(journal.size());
         for(Entry e:journal) {
             out.writeLong(e.time); out.writeUTF(e.event.name()); out.writeInt(e.level);
         }
+        out.writeBoolean(welcomed);
         return buffer.toByteArray();
     }
     public static Bond restore(byte[] bytes) throws IOException {
         DataInputStream in=new DataInputStream(new ByteArrayInputStream(bytes));
-        if(!"LumiBond/1".equals(in.readUTF())) throw new IOException("Unknown save version");
+        String version=in.readUTF();
+        boolean legacy="LumiBond/1".equals(version);
+        if(!legacy && !"LumiBond/2".equals(version)) throw new IOException("Unknown save version");
         Bond b=new Bond(0);
         b.journal.clear();
         b.clock=in.readLong(); b.absent=in.readLong(); b.sinceCredit=in.readLong(); b.sinceMeal=in.readLong();
@@ -126,6 +140,14 @@ public final class Bond {
                 throw new IOException("Invalid journal entry");
             b.journal.add(new Entry(time,event,level));
             last=time;
+        }
+        if(!legacy) {
+            int flag=in.readUnsignedByte();
+            if(flag>1) throw new IOException("Invalid welcome flag");
+            b.welcomed=flag==1;
+            Entry latest=b.journal.get(count-1);
+            if(b.welcomed && (b.absent<WEEK || latest.event!=Event.REUNION))
+                throw new IOException("Inconsistent welcome state");
         }
         if(level!=b.best || in.available()!=0) throw new IOException("Inconsistent save");
         return b;

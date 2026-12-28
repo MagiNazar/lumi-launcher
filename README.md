@@ -16,7 +16,7 @@ A small floating shortcut for Android 8 and newer. Double tap Lumi to open the o
 
 **[Try Lumi Launcher 1.0.0 RC1](https://github.com/MagiNazar/lumi-launcher/releases/tag/v1.0.0-rc.1)** · Android 8 and newer. Choose `Lumi-1.0.0.apk` under **Assets**. We’d love to hear how Lumi moves and responds on your phone.
 
-AVG for Android flagged RC1 as suspicious on one phone. We’ve requested a review. [Scan results and review status](SECURITY.md#current-status)
+On 28 December 2026, [VirusTotal](https://www.virustotal.com/gui/file/01ba36e913d144aeb88782e3f4f9aa9c2c1269d1797a69c2e97bf86da193c1bb) reported **0 detections across 66 engines** for the signed RC1 APK. AVG for Android flagged the same APK as suspicious on one phone. We’ve [requested a review from AVG](SECURITY.md#current-status).
 
 **Building from source?** The default build on `main` is **Lumi Preview 15**, the local test build for the 1.0 release. [Launcher 1.1 development](https://github.com/MagiNazar/lumi-launcher/tree/feature/shared-updates) is on Preview 16 and includes optional update checks. Lumi Preview installs alongside the signed release.
 

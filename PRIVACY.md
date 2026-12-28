@@ -27,6 +27,6 @@ To stop the service, select **Hide Lumi** in the menu, settings or notification.
 
 ## Opening another app
 
-Lumi checks for the package `com.openai.chatgpt`. The home option sends that app the fixed address `https://chatgpt.com/`. If unsupported or disabled, Lumi requests a normal launch. If the app is missing, Android may open the Google Play listing in a store or browser. Lumi adds no message, chat ID or gesture data. The receiving app or browser handles its own network requests and privacy settings.
+Lumi checks for the package `com.openai.chatgpt`. The home option sends that app the fixed address `https://chatgpt.com/`. If unsupported or disabled, Lumi requests a normal launch. If ChatGPT is missing, Android may open OpenAI’s ChatGPT listing on Google Play. Lumi adds no message, chat ID or gesture data. The receiving app or browser handles its own network requests and privacy settings.
 
 Reports you submit yourself are separate from the app. See [security reporting](SECURITY.md) before sharing logs or screenshots.

@@ -14,21 +14,20 @@ A small floating shortcut for Android 8 and newer. Double tap Lumi to open the o
 
 ## Get Lumi
 
-[Download the current source](https://github.com/MagiNazar/lumi-launcher/archive/refs/heads/main.zip) · [What changed](CHANGELOG.md) · [Build instructions](#build-and-test)
+**[Try Lumi Launcher 1.0.0 RC1](https://github.com/MagiNazar/lumi-launcher/releases/tag/v1.0.0-rc.1)** · Android 8 and newer. Choose `Lumi-1.0.0.apk` under **Assets**. We’d love to hear how Lumi moves and responds on your phone.
 
-[Lumi Launcher 1.0.0 RC1](https://github.com/MagiNazar/lumi-launcher/releases/tag/v1.0.0-rc.1) is available for testing. It uses the production signing key. The default source build still produces Preview 15. The [roadmap](ROADMAP.md#android-launcher) tracks the remaining steps for 1.0. The APK under [v0.1.2](https://github.com/MagiNazar/lumi-launcher/releases/tag/v0.1.2) is a deprecated historical prototype. Local test builds use the separate Lumi Preview app identity.
+AVG for Android flagged RC1 as suspicious on one phone. We’ve requested a review. [Scan results and review status](SECURITY.md#current-status)
 
-**Testing Lumi?** AVG for Android flagged the signed 1.0.0 candidate on a phone. A review request has been submitted. If you see an alert, stop testing, keep protection enabled and [record the warning](SECURITY.md#report-a-scanner-alert). See the [scan results](SECURITY.md#current-status).
+**Building from source?** The default build on `main` is **Lumi Preview 15**, the local test build for the 1.0 release. [Launcher 1.1 development](https://github.com/MagiNazar/lumi-launcher/tree/feature/shared-updates) is on Preview 16 and includes optional update checks. Lumi Preview installs alongside the signed release.
 
-**Samsung Galaxy devices.** [Auto Blocker](https://www.samsung.com/us/support/answer/ANS10003636/) can block APK installation and updates from outside authorized stores. This source restriction is separate from an antivirus alert. Keep device protections enabled.
+[Download main source](https://github.com/MagiNazar/lumi-launcher/archive/refs/heads/main.zip) · [Build instructions](#build-and-test) · [Changelog](CHANGELOG.md) · [Roadmap](ROADMAP.md#android-launcher)
 
-### Building Preview 15 locally
+### Getting started
 
-1. Build the preview from source below. Install only builds you trust.
-2. Open **Lumi Preview**. Tap the large wolf on the setup screen to preview her expressions.
-3. Choose **Open overlay settings**. Select Lumi Preview in Android's list if prompted and allow **Display over other apps**.
-4. Return and choose **Show Lumi**. Switch to your home screen. Double tap the floating pup to open ChatGPT. If ChatGPT is missing, Lumi tries to open its Google Play listing.
-5. Hold Lumi and select **Hide Lumi**, or use **Hide Lumi** in the launcher to stop the service. You can revoke overlay access at any time in Android Settings.
+1. Open **Lumi Launcher** from RC1 or **Lumi Preview** from a local build. Tap the large wolf on the setup screen to preview her expressions.
+2. Choose **Open overlay settings**. Select Lumi Preview in Android's list if prompted and allow **Display over other apps**.
+3. Return and choose **Show Lumi**. Switch to your home screen. Double tap the floating pup to open ChatGPT. If ChatGPT isn’t installed, Lumi tries to open [OpenAI’s ChatGPT listing on Google Play](https://play.google.com/store/apps/details?id=com.openai.chatgpt).
+4. Hold Lumi and select **Hide Lumi**, or use **Hide Lumi** in the launcher to stop the service. You can revoke overlay access at any time in Android Settings.
 
 The app stores the last position on your phone. It starts only on request. Android may hide overlays on sensitive screens or stop the service. Some devices restrict opening other apps from overlays. Use **Open ChatGPT** in the setup screen as a fallback.
 
@@ -40,7 +39,7 @@ Choose **Interact** for Pet, Wave, Howl, Jump or Spin. Only **Howl** plays the o
 
 See the [roadmap](ROADMAP.md) for the Windows, Linux, macOS and mobile plans.
 
-Tap for a reaction. To pet Lumi, stroke side to side or up and down. You can keep stroking without lifting your finger. Lift it for a clearer view of her smile. For a spin, trace a steady circle in either direction, ending near your starting point. Spin sensitivity defaults to Precise. Choose Balanced or Easy for smaller loops.
+By default, tap while Lumi is awake to see her jump. To pet Lumi, stroke side to side or up and down. You can keep stroking without lifting your finger. Lift it for a clearer view of her smile. For a spin, trace a steady circle in either direction, ending near your starting point. Spin sensitivity defaults to Precise. Choose Balanced or Easy for smaller loops.
 
 Drag Lumi to move her. She runs in eight directions, including all four diagonals. You can swap single and double taps, change movement and fading, or switch on dark mode.
 
@@ -75,6 +74,8 @@ The script creates a local test key in the ignored build folder and verifies the
 For production packaging and signer verification, follow the [release checklist](docs/RELEASE.md).
 
 ## Help test
+
+On Samsung Galaxy devices, [Auto Blocker](https://www.samsung.com/us/support/answer/ANS10003636/) can restrict APK installs from outside authorized stores.
 
 Please try [the device checklist](docs/TESTING.md) when testing a local build. Report your Android version, phone model and the smallest set of steps that reproduces an issue. Keep personal chats and notifications out of screenshots.
 

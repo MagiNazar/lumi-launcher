@@ -14,7 +14,11 @@ The wolf can still respond to touches while faded. A tap outside the menu can al
 
 ## Scan results
 
-On 28 December, [VirusTotal](https://www.virustotal.com/gui/file/01ba36e913d144aeb88782e3f4f9aa9c2c1269d1797a69c2e97bf86da193c1bb) reported **0 detections across 66 engines** for this APK. AVG for Android flagged the same build as suspicious on a Galaxy S25 Ultra. We requested a review from AVG. [Review status and scanner details](../SECURITY.md#current-status)
+AVG for Android displayed an initial suspicious app alert during testing. Upon expanding the alert, AVG’s own App Insights reported “No issues found” and “You’re unlikely to be at risk.” This behavior was consistently observed across every tested build, including RC1.
+
+The signed RC1 APK also received zero detections from 66 [VirusTotal](https://www.virustotal.com/gui/file/01ba36e913d144aeb88782e3f4f9aa9c2c1269d1797a69c2e97bf86da193c1bb) engines, including AVG, Avast and Avast Mobile. A suspected false positive has been submitted to AVG for clarification.
+
+[Review status and scanner details](../SECURITY.md#current-status)
 
 ## Verify your download
 

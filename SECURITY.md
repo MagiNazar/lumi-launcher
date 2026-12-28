@@ -10,7 +10,9 @@ APK SHA-256 — `01ba36e913d144aeb88782e3f4f9aa9c2c1269d1797a69c2e97bf86da193c1b
 
 The v0.1.2 APK is a deprecated historical prototype signed with a test key.
 
-AVG flagged a Lumi Preview installation as suspicious. App Insights separately reported no issues. The screenshots do not identify the APK by hash, so we cannot attribute that alert to a specific preview. A false positive is possible and remains unconfirmed.
+### Earlier preview checks
+
+AVG’s expanded **Lumi Preview** screen showed “Suspicious app.” A separate **App Insights** screen showed “No issues found” and “You’re unlikely to be at risk.” That screen shows no app name, version or APK hash, so we can’t link its result to a particular preview or to signed RC1.
 
 You can help by reviewing the [permissions](PRIVACY.md), [RC1 security review](docs/SECURITY-REVIEW.md) or source without installing an APK.
 

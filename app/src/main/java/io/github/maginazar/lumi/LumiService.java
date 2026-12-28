@@ -103,7 +103,7 @@ public final class LumiService extends Service {
     private SharedPreferences prefs;
     private float density,goalX,goalY;
     private int mode,reaction;
-    private long lastFrame,steps;
+    private long lastFrame,steps,nextSpin;
     private boolean down,second,waiting,following;
     private float tapX,tapY;
     private Motion.Trail trail;
@@ -188,8 +188,15 @@ public final class LumiService extends Service {
             if(!moved&&!Motion.moved(x-startX,y-startY,slop))break;
             moved=true;view.removeCallbacks(hide);
             reaction=trail.sample((x-startX)/density,(y-startY)/density);
+            if(reaction==2 && e.getEventTime()<nextSpin)reaction=0;
             if(reaction!=0){
-                chase(originX,originY);buzz();
+                if(reaction==2)nextSpin=e.getEventTime()+900;
+                // Stop the spring at the displayed location for either reaction.
+                view.removeCallbacks(follow);
+                following=false;
+                goalX=pos.x;goalY=pos.y;
+                ax.reset(goalX);ay.reset(goalY);
+                buzz();
                 if(reaction==1)pet.smile();
                 else if(quiet())pet.smile();
                 else pet.spin(trail.turn>0?1:-1);

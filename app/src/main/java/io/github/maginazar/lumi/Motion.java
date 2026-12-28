@@ -25,23 +25,41 @@ final class Motion {
         }
     }
     static final class Trail {
-        float x,y,minX,maxX,minY,maxY,angle,turn,pivot;
+        float x,y,minX,maxX,minY,maxY,turn,pivot;
         int direction,reversals;
-        boolean heading;
+        final float[] xs=new float[256],ys=new float[256];
+        int count=1;
+        boolean circle(){
+            float w=maxX-minX,h=maxY-minY,diameter=Math.max(w,h);
+            if(count<11 || Math.min(w,h)<36 || Math.min(w,h)<diameter*.62f ||
+               Math.hypot(x,y)>diameter*.42f) return false;
+            // Measure sweep around the loop centre, not the changing direction of the swipe.
+            float cx=(maxX+minX)/2,cy=(maxY+minY)/2;
+            double sweep=0,total=0,previous=0;
+            for(int i=0;i<count;i++){
+                double a=(xs[i]-cx)*2/w,b=(ys[i]-cy)*2/h;
+                if(a*a+b*b<.25)return false;
+                double theta=Math.atan2(b,a);
+                if(i>0){
+                    double delta=Math.atan2(Math.sin(theta-previous),Math.cos(theta-previous));
+                    if(Math.abs(delta)>Math.PI/3)return false;
+                    sweep+=delta;
+                    total+=Math.abs(delta);
+                }
+                previous=theta;
+            }
+            turn=(float)sweep;
+            return Math.abs(sweep)>=Math.toRadians(315) && Math.abs(sweep)>=.88*total;
+        }
         int sample(float a,float b) {
             float dx=a-x,dy=b-y;
             if(dx*dx+dy*dy<16) return 0;
-            float next=(float)Math.atan2(dy,dx);
-            if(heading){
-                float delta=next-angle;
-                delta=(float)Math.atan2(Math.sin(delta),Math.cos(delta));
-                if(Math.abs(delta)<2.4) turn+=delta;
-                else turn=0;
-            }
-            angle=next; heading=true; x=a;y=b;
+            x=a;y=b;
+            if(count<xs.length){xs[count]=x;ys[count]=y;}
+            count++;
             minX=Math.min(minX,x); maxX=Math.max(maxX,x);
             minY=Math.min(minY,y); maxY=Math.max(maxY,y);
-            if(maxX-minX>=20 && maxY-minY>=20 && Math.abs(turn)>4.8) return 2;
+            if(count<=xs.length && circle()) return 2;
             if(direction==0 && Math.abs(x)>6) direction=x>0?1:-1;
             if(direction!=0){
                 if((x-pivot)*direction>0) pivot=x;

@@ -17,6 +17,17 @@ public class Check {
         for(float x:new float[]{16,-10,16})assert pet.sample(x,0)==0;
         assert pet.sample(-10,0)==1;
         for(int sign:new int[]{-1,1}){
+            Motion.Trail swipe=new Motion.Trail(),hook=new Motion.Trail(),tiny=new Motion.Trail();
+            for(int i=1;i<=36;i++){
+                double t=i*Math.PI/18;
+                assert swipe.sample(i*sign*16,i*7)!=2;
+                assert tiny.sample((float)(14*Math.cos(t)-14),(float)(sign*14*Math.sin(t)))!=2;
+                if(i<=30)assert hook.sample((float)(50*Math.cos(t)-50),(float)(sign*50*Math.sin(t)))!=2;
+            }
+        }
+        Motion.Trail zig=new Motion.Trail();
+        for(int i=0;i<12;i++)assert zig.sample(i%2==0?100:-100,i*10)!=2;
+        for(int sign:new int[]{-1,1}){
             Motion.Trail loop=new Motion.Trail();
             int r=0;
             for(int i=1;i<=24&&r==0;i++){
@@ -24,6 +35,7 @@ public class Check {
                 r=loop.sample((float)(25*Math.cos(t)-25),(float)(sign*25*Math.sin(t)));
             }
             assert r==2;
+            assert Math.signum(loop.turn)==sign;
         }
         for(int mode=0;mode<=2;mode++){
             Motion.Axis a=new Motion.Axis();

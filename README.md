@@ -1,6 +1,6 @@
 # Lumi Launcher <img src="docs/zoomies-hd.gif" width="155" align="middle" alt="Lumi gets the zoomies">
 
-**[Lumi by MagiNazar](editions/README.md)** · [Android](editions/android.md) · [ChatGPT](editions/chatgpt.md) · [Windows](editions/windows.md) · [Apple](editions/apple.md)
+**[Lumi by MagiNazar](editions/README.md)** · [Android](editions/android.md) · [ChatGPT](editions/chatgpt.md) · [Windows](editions/windows.md) · [Linux](editions/linux.md) · [Apple](editions/apple.md)
 
 <img src="docs/howl.png" width="144" alt="Lumi the silver wolf pup lifting her nose for a silent howl">
 
@@ -34,7 +34,7 @@ Hold Lumi for **Open ChatGPT**, **Interact**, **Sleep**, **Lock position**, **Se
 
 Choose **Interact** for Pet, Wave, Howl, Jump or Spin. Only **Howl** plays the original Lumi-Awooo.mp3. It uses media volume and can be muted in settings. Position lock keeps Lumi in place while you pet her. During a 15-minute nap, a stroke gives her a sleepy nuzzle. Tap to wake her with a stretch and yawn. Disable idle expressions separately or use Reduce motion.
 
-See the [roadmap](ROADMAP.md) for future Apple support.
+See the [roadmap](ROADMAP.md) for the Windows, Linux, macOS and mobile plans.
 
 Tap for a reaction. Stroke sideways or vertically and back, then lift to pet her. For a spin, trace a steady circle in either direction, ending near your starting point. Spin sensitivity defaults to Precise. Choose Balanced or Easy for smaller loops. Lumi runs away from you when dragged up and toward you when dragged down. You can swap single and double taps, change movement and fading, or switch on dark mode.
 

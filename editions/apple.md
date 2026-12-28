@@ -2,9 +2,15 @@
 
 [All editions](README.md) · [Roadmap](../ROADMAP.md)
 
-**Future exploration · no Apple download or release date**
+**No Apple download or release date yet.**
 
-On iPhone and iPad, the first experiment would pair a Home Screen widget or shortcut with an in-app place to pet Lumi, hear her howl and watch her nap. For Mac, the idea is a movable companion with a menu bar shortcut.
+## macOS
+
+Mac is the third [Lumi Desktop](../ROADMAP.md#lumi-desktop) target, after [Windows](windows.md) and [Linux](linux.md). The plan is to reuse the desktop animation and interaction code and test a movable window, menu bar controls and keyboard access.
+
+## iPhone and iPad
+
+On iPhone and iPad, the first experiment would pair a Home Screen widget or shortcut with an in-app place to pet Lumi, hear her howl and watch her nap.
 
 The exact behavior depends on what each platform supports. The first question to test is where Lumi can stay visible while leaving other apps easy to use.
 

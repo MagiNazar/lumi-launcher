@@ -2,18 +2,32 @@
 
 [Explore the editions](editions/README.md)
 
-## Next · Windows
+## Lumi Desktop
 
-Prototype [Lumi Desktop](editions/windows.md) as an independent Windows companion. Keep [Lumi for ChatGPT](editions/chatgpt.md) lightweight and easy to adopt.
+Lumi Desktop will be an independent, offline companion. [Lumi for ChatGPT](editions/chatgpt.md) remains the lightweight edition you can adopt inside ChatGPT.
+
+| Order | Platform | First milestone |
+| --- | --- | --- |
+| 1 | [Windows](editions/windows.md) | Drag Lumi between displays, pet her, lock her position and hide or restore her from the tray. |
+| 2 | [Linux](editions/linux.md) | Test X11 and native Wayland separately, including focus, transparent input regions and a fallback when tray controls are unavailable. |
+| 3 | [macOS](editions/apple.md#macos) | Test menu bar controls, keyboard access and window behavior across displays and Spaces. |
+
+### Shared code from the first prototype
+
+Evaluate Tauri and Rust with a small Windows prototype before choosing a framework. Test transparent rendering, pointer input, idle resource use and reliable hide and restore. Repeat the window tests on Linux early enough to inform the choice.
+
+- **Shared behavior** covers animation timing, gesture recognition, naps, sound cues, settings and future progression. Keep the artwork and sound assets consistent across editions.
+- **Platform integration** handles window placement, input regions, display scaling, tray or menu bar controls and startup.
+- **First portability test** replays the same pointer strokes and idle sequence without a desktop window. Confirm that the same inputs produce the same reactions on each platform.
+
+FreeBSD and other Unix-like systems remain open to exploration. No support commitment or release date has been made.
 
 ## Android preview
 
 Test the hold menu, idle expressions and sleeping gestures on a phone before publishing. Check small screens, display scaling, position lock, reduced motion and screen-off behavior.
 
-## Later · Apple support
+## iPhone and iPad
 
 Start with a feasibility prototype for iPhone and iPad. Explore a Home Screen widget and a shortcut for opening ChatGPT. Use an in-app companion view to test petting, naps, stretching and eye movements with the existing artwork. Verify current platform rules for overlays and background activity before deciding which Android behaviors to carry over.
 
-Explore a separate Mac companion that can live in a small movable window with menu bar controls. Evaluate pointer gestures and keyboard access.
-
-Apple support is planned for exploration. No Apple build or release date is available.
+See [Lumi for Apple](editions/apple.md) for the separate mobile and Mac plans.

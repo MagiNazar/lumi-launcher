@@ -1,6 +1,6 @@
 # Lumi for ChatGPT
 
-[All editions](README.md) · [Android](android.md) · [Standalone Windows plans](windows.md)
+[All editions](README.md) · [Android](android.md) · [Desktop plans](../ROADMAP.md#lumi-desktop)
 
 <img src="../docs/howl.gif" width="144" alt="Lumi the silver wolf pup raising her nose">
 
@@ -26,6 +26,6 @@ You get the character artwork, including her running, waving and jumping poses a
 
 If you’ve grown fond of that little silver face, try [Lumi Launcher for Android](android.md). You can pet her, hear her howl and wake her from a nap with a tap. The current Android version is available as source while the signed download is pending.
 
-Want her to stick around after you close ChatGPT? [Lumi Desktop for Windows](windows.md) is next. Follow the project here on GitHub for the first build.
+Want her to stick around after you close ChatGPT? [Lumi Desktop for Windows](windows.md) is next, followed by [Linux](linux.md) and [macOS](apple.md#macos). Follow the project here on GitHub for the first build.
 
 Created by [MagiNazar](https://github.com/MagiNazar) as part of the independent [Lumi project](README.md). [Artwork license](../LICENSE). Lumi is unaffiliated with OpenAI.

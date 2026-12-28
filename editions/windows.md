@@ -8,6 +8,8 @@
 
 The goal is for Lumi to keep you company on the desktop even with ChatGPT closed. She should be easy to move, quiet while you work and one click away from hiding.
 
+Windows is the first target for [Lumi Desktop](../ROADMAP.md#lumi-desktop). We plan to bring the same companion to [Linux](linux.md) and [macOS](apple.md#macos).
+
 ## First prototype
 
 - A transparent, movable companion window with a tray menu, position lock and Hide.

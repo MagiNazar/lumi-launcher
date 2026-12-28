@@ -22,6 +22,12 @@ Evaluate Tauri and Rust with a small Windows prototype before choosing a framewo
 
 FreeBSD and other Unix-like systems remain open to exploration. No support commitment or release date has been made.
 
+### Desktop testing
+
+Start a [Linux test lab on Windows](editions/linux.md#linux-test-lab-on-windows) with one Ubuntu Desktop VM in VirtualBox. Run the first window and input checks while evaluating the Windows prototype. Use WSL2 for quick Linux builds and automated tests.
+
+Once the shared code builds locally, add GitHub Actions jobs for Windows, Linux and macOS. Replay the same gestures with a fixed random seed on each platform. Keep interactive desktop checks and physical hardware results separate from automated build results.
+
 ## Android preview
 
 Test the hold menu, idle expressions and sleeping gestures on a phone before publishing. Check small screens, display scaling, position lock, reduced motion and screen-off behavior.

@@ -17,8 +17,8 @@ if ($Release -and (($ExpectedSignerSha256 -replace '[:\s]','') -notmatch '^[a-fA
     throw 'Pass -ExpectedSignerSha256 with the public certificate fingerprint recorded during key setup.'
 }
 $production = $Release -or $UnsignedReleaseCheck
-$versionCode = if ($production) { 18 } else { 17 }
-$versionName = if ($production) { '0.5.0' } else { '0.5.0-preview14' }
+$versionCode = if ($production) { 19 } else { 18 }
+$versionName = if ($production) { '1.0.0' } else { '0.5.0-preview15' }
 $ext = if ($IsWindows) { '.exe' } else { '' }
 $jar = "$Platform/android.jar"
 if (!(Test-Path $jar)) { throw 'Install SDK platform 35 and set ANDROID_HOME' }
@@ -52,7 +52,7 @@ if ($UnsignedReleaseCheck) {
     return
 }
 if ($Release) {
-    $artifact = "$out/Lumi-0.5.0.apk"
+    $artifact = "$out/Lumi-$versionName.apk"
     RunTool java -jar "$Tools/lib/apksigner.jar" sign --ks $releaseKey --ks-key-alias lumi-launcher --out $artifact "$out/aligned.apk"
     & "$PSScriptRoot/Verify-Lumi.ps1" -Apk $artifact -ExpectedSignerSha256 $ExpectedSignerSha256 -Tools $Tools
     return

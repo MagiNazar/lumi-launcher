@@ -1,4 +1,4 @@
-# Lumi 0.5.0 device checks
+# Lumi Launcher device checks for Preview 15 and 1.0.0
 
 Keep device protections enabled. If a scanner flags a build, stop testing that build and report the alert with its version and detection ID. Keep personal chats, notifications and signing material out of screenshots.
 
@@ -24,3 +24,7 @@ Keep device protections enabled. If a scanner flags a build, stop testing that b
 - Compare previews 13 and 14 on the same device at fixed brightness, refresh rate, size and opacity. Repeat equal-length trials with naps disabled at full opacity, faded below 50%, and with the screen off. Compare CPU time and battery use separately. The seeded timing test counts scheduled callbacks during breathing only. It cannot measure power consumption.
 - Check each Hide path in PREVIEW.md. Turn off the screen during goodbye and confirm Lumi stays hidden on unlock. Verify reduced motion hides immediately.
 - Lock during a nap and unlock before and after its deadline. Confirm sleeping resumes or Lumi wakes as appropriate. Test greetings with idle expressions on, then off. After a successful greeting, repeat within 30 minutes in the same session and expect no second wave.
+
+## Preview 15
+
+Drag slowly and quickly toward all four corners. Check the rear view going up and the face going down. Turn through a wide arc, watch for flickering and check that stopping restores the resting pose. Repeat with position lock and reduced motion. Pet continuously both ways and check a single return stroke on lift.

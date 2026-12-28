@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.0.0 · Unreleased
+
+- Prepare the standalone Lumi Launcher package (code 19) from Preview 15. The preview keeps a separate app identity.
+- The original 0.1.2 prototype used a test certificate. Back up any settings you need before uninstalling it if Android refuses an in-place update.
+
+## Preview 15
+
+- Added four diagonal runs with front and rear three-quarter views. Small changes in drag angle keep the same pose near a direction boundary.
+- Clarified that continuous petting works without lifting your finger.
+
 ## Preview 14
 
 - Wave goodbye on Hide and greet on 50% of eligible unlocks. Keep the 30-minute greeting cooldown.

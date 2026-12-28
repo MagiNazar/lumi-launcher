@@ -2,7 +2,7 @@
 
 ## Current status
 
-The current Android source is 0.5.0-preview14. The v0.1.2 APK is a historical test-signed prototype. Production signing and release testing are pending.
+The current Android source is 0.5.0-preview15. The v0.1.2 APK is a historical test-signed prototype. Production signing and release testing are pending.
 
 AVG flagged a Lumi Preview installation as suspicious. App Insights separately reported no issues. The screenshots do not identify the APK by hash, so we cannot attribute that alert to a specific preview. A false positive is possible and remains unconfirmed.
 

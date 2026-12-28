@@ -1,6 +1,6 @@
 # Lumi Launcher privacy and permissions
 
-This describes the Android v0.5.0 source, including the Preview 11 behavior. Lumi is a floating shortcut. It works without a Lumi account or server.
+This describes the Android Launcher source through Preview 15. Lumi is a floating shortcut. It works without a Lumi account or server.
 
 ## What stays on your device
 

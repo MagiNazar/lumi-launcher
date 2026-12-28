@@ -97,7 +97,7 @@ public final class MainActivity extends Activity {
         toggle("haptic","Haptic feedback",true);
         toggle("hover","React to stylus hover",true);
         toggle("reduce","Reduce motion",false);
-        label("To pet Lumi, stroke up and down or side to side once, then lift. Trace a steady, complete circle to spin. Tap a sleeping Lumi to wake her, or stroke her to let her sleep.",15,6,0xff334c70);
+        label("To pet Lumi, stroke side to side or up and down. You can keep stroking, or lift your finger to see her smile more clearly. Trace a steady, complete circle to spin. Tap a sleeping Lumi to wake her, or stroke her to let her sleep.",15,6,0xff334c70);
         label("Visibility",20,20,0xff132b53);
         slider("active","Active opacity",40,100,100,"%");
         toggle("fade","Fade when idle",true);

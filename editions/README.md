@@ -6,7 +6,7 @@ Meet Lumi, a little silver wolf with ice-blue eyes and a white-tipped tail. She 
 
 | Where would you like Lumi? | Edition | Availability |
 | --- | --- | --- |
-| Floating over Android apps | [Lumi Launcher](android.md) | v0.5.0 source available · production APK pending |
+| Floating over Android apps | [Lumi Launcher](android.md) | Preview 15 source available · production APK pending |
 | Inside ChatGPT | [Lumi for ChatGPT](chatgpt.md) | [Adopt Lumi ↗](https://chatgpt.com/s/sharepet_6b32017926788191b72457cbf9eb1ea7) |
 | On a Windows desktop, even when ChatGPT is closed | [Lumi Desktop](windows.md) | Next project · planning |
 | On a Linux desktop | [Lumi Desktop for Linux](linux.md) | Planned after Windows · X11 and Wayland testing |

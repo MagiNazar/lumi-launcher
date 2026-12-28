@@ -7,7 +7,7 @@ import android.view.View;
 import java.io.*;
 
 final class Wolf extends View {
-    private static Bitmap sheet,vertical,chill,eyeStrip,resting,content;
+    private static Bitmap sheet,vertical,diagonals,chill,eyeStrip,resting,content;
     private final float[] poseMesh=new float[2*25*27];
     private long poseStart;
     private boolean drowsy;
@@ -32,6 +32,9 @@ final class Wolf extends View {
                 eyeStrip=Bitmap.createBitmap(sheet,34,78,112,42);
                 try(InputStream runs=c.getAssets().open("vertical.png")){
                     vertical=BitmapFactory.decodeStream(runs);
+                }
+                try(InputStream runs=c.getAssets().open("diagonal.png")){
+                    diagonals=BitmapFactory.decodeStream(runs);
                 }
                 try(InputStream poses=c.getAssets().open("chill.png")){
                     chill=BitmapFactory.decodeStream(poses);
@@ -93,7 +96,14 @@ final class Wolf extends View {
             breathPeriod=5400+random.nextInt(3600);
             eyes.plan(random,breathPeriod);
         }
-        row=pose;frame=0;schedule();
+        // Preserve gait phase while turning between four-frame runs.
+        boolean keepPhase=Motion.running(row) && Motion.running(pose)
+            && Motion.TIMES[row].length==4 && Motion.TIMES[pose].length==4;
+        row=pose;
+        if(keepPhase && !reduced && awake && ValueAnimator.areAnimatorsEnabled()){
+            invalidate();return;
+        }
+        frame=0;schedule();
     }
     void awake(boolean state) {
         awake=state;rest();
@@ -181,7 +191,12 @@ final class Wolf extends View {
         boolean upright=row==Motion.UP || row==Motion.DOWN;
         int strip=upright?row-Motion.UP:row,col=frame;
         Bitmap texture=upright?vertical:sheet;
-        if(row>=Motion.STRETCH){
+        if(Motion.diagonal(row)){
+            texture=diagonals;
+            strip=row==Motion.UP_RIGHT || row==Motion.UP_LEFT ? 0:1;
+            if(row==Motion.UP_LEFT || row==Motion.DOWN_LEFT)
+                canvas.scale(-1f,1f,getWidth()*.5f,getHeight()*.5f);
+        }else if(row>=Motion.STRETCH){
             int code=Motion.CLIPS[row-Motion.STRETCH][frame];
             if(code>=100){texture=chill;strip=(code-100)/4;col=(code-100)%4;}
             else {strip=code/8;col=code%8;}

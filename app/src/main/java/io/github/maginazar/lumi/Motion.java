@@ -191,7 +191,8 @@ final class Motion {
             return sign*3.5f*amount*amount*(3-2*amount);
         }
     }
-    static final int IDLE=0, RIGHT=1, LEFT=2, WAVE=3, JUMP=4, SAD=5, HOWL=6, THINK=7, REVIEW=8, UP=9, DOWN=10;
+    static final int IDLE=0, RIGHT=1, LEFT=2, WAVE=3, JUMP=4, SAD=5, HOWL=6, THINK=7, REVIEW=8, UP=9, DOWN=10,
+        UP_RIGHT=11, UP_LEFT=12, DOWN_RIGHT=13, DOWN_LEFT=14;
     static int idleChoice(int roll){
         if(roll<4)return BLINK;
         if(roll<6)return EAR_L;
@@ -207,11 +208,13 @@ final class Motion {
         {120,120,120,120,120,120,120,220}, {140,140,140,280},
         {140,140,140,140,280}, {140,140,140,140,140,140,140,240},
         {130,150,420,650,240,250}, {120,120,120,120,120,220},
-        {150,150,150,150,150,260}, {125,105,125,105}, {125,105,125,105}
+        {150,150,150,150,150,260}, {125,105,125,105}, {125,105,125,105},
+        {125,105,125,105}, {125,105,125,105},
+        {125,105,125,105}, {125,105,125,105}
     };
     // Sprite IDs 0–87 refer to the original 8-column sheet, 100–115 to chill.png.
-    static final int STRETCH=11, SCRATCH=12, GLANCE_L=13, GLANCE_R=14, BLINK=15,
-        EAR_L=16, EAR_R=17, SLEEP=18, NUZZLE=19, LOOK_L=20, LOOK_R=21, SMILE=22, DOZE=23, LOOK_UP=24, LOOK_DOWN=25, DROWSY=26, FLOP_L=27, FLOP_R=28;
+    static final int STRETCH=15, SCRATCH=16, GLANCE_L=17, GLANCE_R=18, BLINK=19,
+        EAR_L=20, EAR_R=21, SLEEP=22, NUZZLE=23, LOOK_L=24, LOOK_R=25, SMILE=26, DOZE=27, LOOK_UP=28, LOOK_DOWN=29, DROWSY=30, FLOP_L=31, FLOP_R=32;
     static final int[][] CLIPS={
         {112,113,114,113,112,115}, {100,101,102,103,102,101,100},
         {86,85,84,85,86}, {73,74,75,74,73},
@@ -249,18 +252,22 @@ final class Motion {
         for(int delay:TIMES[WAVE])total+=delay;
         return total;
     }
+    static boolean diagonal(int pose){
+        return pose>=UP_RIGHT && pose<=DOWN_LEFT;
+    }
     static boolean running(int pose){
-        return pose==UP || pose==DOWN || pose==LEFT || pose==RIGHT;
+        return pose==UP || pose==DOWN || pose==LEFT || pose==RIGHT || diagonal(pose);
     }
     static int direction(float dx,float dy,int previous) {
-        // Favor the current axis near diagonals to avoid rapidly switching poses.
         float ax=Math.abs(dx),ay=Math.abs(dy);
         if(ax==0 && ay==0)return previous;
-        boolean vertical=ay>ax;
-        if(running(previous) && Math.max(ax,ay)<1.3f*Math.min(ax,ay))
-            vertical=previous==UP || previous==DOWN;
-        if(vertical)return dy<0?UP:DOWN;
-        return dx<0?LEFT:RIGHT;
+        int horizontal=dx<0?LEFT:RIGHT, vertical=dy<0?UP:DOWN;
+        int corner=dy<0?(dx<0?UP_LEFT:UP_RIGHT):(dx<0?DOWN_LEFT:DOWN_RIGHT);
+        // tan(22.5 degrees) separates eight sectors. Keep a small hysteresis
+        // band only when the previous heading still agrees with this motion.
+        int axis=ay>ax?vertical:horizontal;
+        float threshold=previous==corner?.33f:previous==axis?.50f:.41421356f;
+        return Math.min(ax,ay)>threshold*Math.max(ax,ay)?corner:axis;
     }
     static boolean moved(float dx, float dy, int slop) {
         return dx*dx + dy*dy > slop*slop;

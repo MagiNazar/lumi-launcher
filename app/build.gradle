@@ -6,8 +6,8 @@ android {
         applicationId 'io.github.maginazar.lumi.preview'
         minSdk 26
         targetSdk 35
-        versionCode 17
-        versionName '0.5.0-preview14'
+        versionCode 18
+        versionName '0.5.0-preview15'
     }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_1_8

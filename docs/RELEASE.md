@@ -1,19 +1,21 @@
 # Launcher 1.0 release checklist
 
-Preview 14 is the tested baseline. The production scripts still target 0.5.0. Before rehearsing 1.0, update the production version and APK filename in `build.ps1`, the production identity in `Verify-Lumi.ps1` and the release notes together. Keep the preview identity separate.
+Preview 15 is the source baseline. The standalone production build targets Lumi Launcher 1.0.0 (code 19), with output named `Lumi-1.0.0.apk`. Gradle and the default standalone build produce Lumi Preview 0.5.0-preview15 (code 18).
 
-## Before signing
+## Unsigned rehearsal
 
-- Resolve the outstanding AVG alert on the exact flagged build. Keep the vendor response with the release records.
+- Track the earlier AVG warning separately. Preserve the detection details and request review of the original sample if available. A new signature cannot resolve an earlier alert.
 - Review the [security assessment](SECURITY-REVIEW.md) and the [device checklist](TESTING.md).
-- Use a clean checkout on a trusted PC with PowerShell 7, JDK 17 or 21, Android SDK Platform 35 and Build Tools 35.0.0. Set ANDROID_HOME. Use the standalone script for this release. Gradle remains configured for the preview package.
+- Use a clean checkout on a trusted PC with PowerShell 7, a JDK (17 or 21 recommended, 25 used for preview builds), Android SDK Platform 35 and Build Tools 35.0.0. Set ANDROID_HOME. Use the standalone script for this release. Gradle remains configured for the preview package.
 - Run the packaging rehearsal without a key. Its output is unsigned and must stay private.
 
 ~~~powershell
 ./build.ps1 -UnsignedReleaseCheck
 ~~~
 
-## Signing on the maintainer's PC
+## Signing a private candidate on the maintainer’s PC
+
+Check the rehearsal output and review the source before signing. Stop if the candidate triggers a warning. Keep the signed APK private until the publication checks pass.
 
 First check for an existing production identity and any Play App Signing enrollment. Never replace an existing release key. If this is the first self-managed production key, run `./Initialize-LumiSigning.ps1` once. Keep the PKCS12 file outside the repository, back it up securely, and store its password separately. Record the public SHA-256 certificate fingerprint from keytool independently of the APK.
 
@@ -40,7 +42,9 @@ $file = Read-Host 'Full path to Lumi-1.0.0.apk'
 
 ## Before publishing
 
-1. Confirm `io.github.maginazar.lumi`, version `1.0.0`, code 18, label **Lumi Launcher**, the intended signer and the expected permissions. Inspect any unexpected changes. The verifier checks the standalone package layout and assets. The behavior tests run against the checked-out Java code.
+Resolve the outstanding AVG report and keep the review outcome with the release records. Check the exact signed candidate independently.
+
+1. Confirm `io.github.maginazar.lumi`, version `1.0.0`, code 19, label **Lumi Launcher**, the intended signer and the expected permissions. Inspect any unexpected changes. The verifier checks the standalone package layout and assets. The behavior tests run against the checked-out Java code.
 2. Scan and test the exact signed file on Android. Stop if a security product flags it. Check installation, overlay permission revocation, notification controls, gestures, idle behavior and ChatGPT launching.
 3. Prepare the release from the reviewed commit. Attach only the verified signed APK, its checksum and the intended public license or assets. Include the public signer fingerprint, upgrade notes, [changelog](../CHANGELOG.md), [privacy](../PRIVACY.md) and [security](../SECURITY.md) links.
 4. Verify a fresh download against the recorded hash and signing certificate. Never upload keystores, local debug material, passwords or unsigned packages.

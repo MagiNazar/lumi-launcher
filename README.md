@@ -6,7 +6,7 @@
 
 A small floating shortcut for Android 8 and newer. Double tap Lumi to open the official [ChatGPT app](https://play.google.com/store/apps/details?id=com.openai.chatgpt). Drag her to a convenient spot and hold her for 650 ms to open her menu.
 
-**0.5.0-preview14 · The Companion Update** · Java · Android SDK 35 · [Source available · No sales](LICENSE)
+**0.5.0-preview15 · The Companion Update** · Java · Android SDK 35 · [Source available · No sales](LICENSE)
 
 [Privacy and permissions](PRIVACY.md) · [Security and reporting](SECURITY.md) · [Pre-release review](docs/SECURITY-REVIEW.md)
 
@@ -16,7 +16,7 @@ A small floating shortcut for Android 8 and newer. Double tap Lumi to open the o
 
 [Download the current source](https://github.com/MagiNazar/lumi-launcher/archive/refs/heads/main.zip) · [What changed](CHANGELOG.md) · [Build instructions](#build-and-test)
 
-Preview 14 is the current Android source build. The [roadmap](ROADMAP.md#android-launcher) tracks the remaining steps for 1.0. The APK under [v0.1.2](https://github.com/MagiNazar/lumi-launcher/releases/tag/v0.1.2) is the older prototype. Local test builds use the separate Lumi Preview app identity.
+Preview 15 is the current Android source build. Launcher 1.0.0 is in preparation. The [roadmap](ROADMAP.md#android-launcher) tracks the remaining steps for 1.0. The APK under [v0.1.2](https://github.com/MagiNazar/lumi-launcher/releases/tag/v0.1.2) is the older prototype. Local test builds use the separate Lumi Preview app identity.
 
 **Testing Lumi?** AVG flagged a preview installation. A false positive is possible, and the alert remains unresolved. If you see a warning, pause testing that build, keep protection on and [help us request a review](SECURITY.md#report-a-scanner-alert). Production signing and release testing are pending.
 
@@ -38,7 +38,7 @@ See the [roadmap](ROADMAP.md) for the Windows, Linux, macOS and mobile plans.
 
 Tap for a reaction. To pet Lumi, stroke side to side or up and down. You can keep stroking without lifting your finger. Lift it for a clearer view of her smile. For a spin, trace a steady circle in either direction, ending near your starting point. Spin sensitivity defaults to Precise. Choose Balanced or Easy for smaller loops.
 
-Drag Lumi in any direction, including diagonally. She follows your finger using four running animations. You can swap single and double taps, change movement and fading, or switch on dark mode.
+Drag Lumi to move her. She runs in eight directions, including all four diagonals. You can swap single and double taps, change movement and fading, or switch on dark mode.
 
 Lumi requests the ChatGPT home screen by default. If the installed app cannot handle the link, Lumi tries a normal launch. Turn off the home screen option to use normal launch every time.
 

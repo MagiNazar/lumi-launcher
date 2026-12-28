@@ -35,11 +35,11 @@ if (!$UnsignedCheck) {
     Write-Warning 'Packaging rehearsal only. Signature and signer identity are unchecked.'
 }
 $info = Invoke-LumiTool "$Tools/aapt2$ext" dump badging $Apk
-$identity = if ($Preview) { "package: name='io.github.maginazar.lumi.preview' versionCode='17' versionName='0.5.0-preview14'" }
-            else { "package: name='io.github.maginazar.lumi' versionCode='18' versionName='0.5.0'" }
+$identity = if ($Preview) { "package: name='io.github.maginazar.lumi.preview' versionCode='18' versionName='0.5.0-preview15'" }
+            else { "package: name='io.github.maginazar.lumi' versionCode='19' versionName='1.0.0'" }
 $label = if ($Preview) { 'Lumi Preview' } else { 'Lumi Launcher' }
 if (!$info[0].StartsWith("$identity ") -or $info -cnotcontains "application-label:'$label'" -or
-    $info -notcontains "minSdkVersion:'26'" -or $info -notcontains "targetSdkVersion:'35'" -or
+    !($info -cmatch "^(minSdkVersion|sdkVersion):'26'$") -or $info -notcontains "targetSdkVersion:'35'" -or
     ($info -match '^application-debuggable')) { throw 'Unexpected package, version, label, SDK or debug flag.' }
 $allowed = @('SYSTEM_ALERT_WINDOW','FOREGROUND_SERVICE','FOREGROUND_SERVICE_SPECIAL_USE') |
     ForEach-Object { "uses-permission: name='android.permission.$_'" }
@@ -61,7 +61,7 @@ try {
         $files = @($archive.Entries | ForEach-Object { $_.FullName })
         $payload = @($files | Where-Object { $_ -cnotmatch '^META-INF/(MANIFEST[.]MF|[A-Za-z0-9_-]+[.](SF|RSA|EC|DSA))$' })
         $required = @('AndroidManifest.xml','resources.arsc','classes.dex','res/drawable-nodpi-v4/lumi.png',
-            'assets/LICENSE.txt','assets/Lumi-Awooo.mp3','assets/chill.png','assets/lumi.png','assets/vertical.png')
+            'assets/LICENSE.txt','assets/Lumi-Awooo.mp3','assets/chill.png','assets/lumi.png','assets/vertical.png','assets/diagonal.png')
         if (Compare-Object $required $payload -CaseSensitive) { throw 'Unexpected APK payload. Review the file list.' }
         foreach ($name in ($required -like 'assets/*')) {
             $inputStream = $archive.GetEntry($name).Open()

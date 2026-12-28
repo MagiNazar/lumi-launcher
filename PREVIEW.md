@@ -1,4 +1,4 @@
-# Lumi 0.5.0 preview 14
+# Lumi 0.5.0 preview 15
 
 Development preview. Production signing and AVG review are pending. This project uses io.github.maginazar.lumi.preview for local development. The original 0.1.2 release remains separate. Signing does not settle the open AVG detection. Keep device safeguards enabled and stop if any scanner flags the preview.
 
@@ -8,7 +8,7 @@ Move Lumi near the bottom of a portrait screen and hold. Check that the menu ope
 
 Hold at each corner and test the menu in both themes. Try Interact, Back, locking, unlocking and tapping outside. Turn on Sleep, stroke once and lift. Lumi should nuzzle and stay asleep. Tap once to wake her with a stretch. Check that idle expressions pause during movement. Test the hold-to-hide option and the notification Hide action.
 
-Open Lumi Preview and grant the overlay only if comfortable. Hide any other floating Lumi. Tap for a jump, double tap for ChatGPT, drag to reposition, hold to open the menu. Reverse taps in settings. Stroke up and back or sideways and back once, then lift for a smile. Try light strokes starting in each direction. Trace a steady, complete circle for a spinning jump. Test both directions and all three spin settings. Flicks, abrupt corners and partial arcs should not trigger spins. Check that ordinary taps still register.
+Open Lumi Preview and grant the overlay only if comfortable. Hide any other floating Lumi. Tap for a jump, double tap for ChatGPT, drag to reposition, hold to open the menu. Reverse taps in settings. Stroke continuously side to side or up and down. Check that Lumi reacts before you lift your finger. Lift for a clearer view. Try light strokes starting in each direction. Trace a steady, complete circle for a spinning jump. Test both directions and all three spin settings. Flicks, abrupt corners and partial arcs should not trigger spins. Check that ordinary taps still register.
 
 Switch dark mode on and reopen settings. Open ChatGPT with an existing chat in the background and compare launches with the home preference enabled and disabled. The destination depends on the installed ChatGPT version.
 

@@ -72,9 +72,24 @@ public class Check {
         assert Motion.direction(12,1,-1)==Motion.RIGHT;
         assert Motion.direction(2,-12,-1)==Motion.UP;
         assert Motion.direction(-2,12,Motion.UP)==Motion.DOWN;
-        assert Motion.direction(11,10,Motion.DOWN)==Motion.DOWN;
-        assert Motion.direction(10,-11,Motion.RIGHT)==Motion.RIGHT;
-        assert Motion.direction(-18,10,Motion.DOWN)==Motion.LEFT;
+        for(int x:new int[]{-1,1}) for(int y:new int[]{-1,1}){
+            int corner=y<0?(x<0?Motion.UP_LEFT:Motion.UP_RIGHT):(x<0?Motion.DOWN_LEFT:Motion.DOWN_RIGHT);
+            int horizontal=x<0?Motion.LEFT:Motion.RIGHT, vertical=y<0?Motion.UP:Motion.DOWN;
+            assert Motion.diagonal(corner) && Motion.running(corner);
+            assert Motion.direction(0,0,corner)==corner;
+            for(int prior=-1;prior<Motion.STRETCH;prior++){
+                assert Motion.direction(10*x,11*y,prior)==corner;
+                assert Motion.direction(11*x,10*y,prior)==corner;
+                assert Motion.direction(10*x,3*y,prior)==horizontal;
+                assert Motion.direction(3*x,10*y,prior)==vertical;
+            }
+            assert Motion.direction(10*x,4*y,corner)==corner;
+            assert Motion.direction(10*x,4*y,horizontal)==horizontal;
+            assert Motion.direction(4*x,10*y,vertical)==vertical;
+            assert Motion.direction(4*x,10*y,corner)==corner;
+            assert Motion.TIMES[corner].length==4;
+        }
+        assert Motion.TIMES.length==Motion.STRETCH;
         assert Motion.running(Motion.UP) && Motion.running(Motion.DOWN);
         assert !Motion.running(Motion.JUMP);
         int[] expected={100,82,64,46,28,28};
@@ -252,6 +267,19 @@ public class Check {
                 }
             }
             assert frames==65;
+            BufferedImage diag=ImageIO.read(apk.getInputStream(apk.getEntry("assets/diagonal.png")));
+            assert diag.getWidth()==768 && diag.getHeight()==416;
+            java.util.Set<Integer> distinct=new java.util.HashSet<>();
+            for(int r=0;r<2;r++)for(int c=0;c<4;c++){
+                int[] pixels=diag.getRGB(c*192,r*208,192,208,null,0,192);
+                int visible=0;
+                for(int i=0;i<pixels.length;i++)if((pixels[i]>>>24)>64){
+                    assert i%192>0 && i%192<191 && i/192>0 && i/192<207;
+                    visible++;
+                }
+                assert visible>7000 && visible<34500;
+                assert distinct.add(java.util.Arrays.hashCode(pixels));
+            }
             BufferedImage poses=ImageIO.read(apk.getInputStream(apk.getEntry("assets/chill.png")));
             assert poses.getWidth()==768 && poses.getHeight()==832;
             assert Motion.CLIPS.length==Motion.DELAYS.length;

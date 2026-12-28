@@ -4,6 +4,10 @@ The current build is **My Lumi Preview 3 · First Bonds**. It still uses the ori
 
 My Lumi is a standalone Android experiment in this branch. Its package is `io.github.maginazar.companion`. The root project still builds Launcher. Care stays local. The [optional updater](../UPDATES.md) adds network, scheduling, notification and installer permissions.
 
+## Planned progression
+
+Preview 3 uses five affection hearts. The [leveling plan](../ROADMAP.md#companion-levels-and-affection) adds separate XP for learning tricks in a future build. For this preview, focus on the first heart, gesture recognition and saved progress.
+
 ## Build the Android preview
 
 From the repository root in PowerShell 7 with a JDK, Android SDK Platform 35, Build Tools 35.0.0 and ANDROID_HOME configured, run

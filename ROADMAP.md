@@ -32,9 +32,21 @@ Once the shared code builds locally, add GitHub Actions jobs for Windows, Linux 
 
 Preview 15 adds diagonal running. The signed 1.0.0 candidate is undergoing review. Continue source checks and release preparation while investigating the device warning. Track the evidence and remaining phone tests in the [release checklist](docs/RELEASE.md).
 
-## Companion features
+## My Tishari
 
 Develop companion features separately so they can evolve without delaying Launcher 1.0. Start by exploring how Lumi responds to familiar interactions over time. Keep the launcher usable on its own and check the battery impact of new behaviors against Preview 14.
+
+### Companion levels and affection
+
+**Planned after Preview 3 device feedback** · [Track the prototype in issue #4](https://github.com/MagiNazar/tishari-launcher/issues/4)
+
+Hearts show how close you are. Levels show what your companion has learned. For example, Tisha could learn to offer a paw through play. As your bond grows, she might start offering it on her own. You can always ask for a trick she already knows.
+
+1. **First prototype.** Keep the five affection hearts and first-heart tutorial. Show a separate level, XP progress and the next reward. Try one completed play activity and one early trick before choosing XP thresholds or a level cap.
+2. **Progress that lasts.** Save XP locally. Keep existing hearts and journal entries on upgrade. Vacation pauses earning, and time away never costs XP, levels or learned tricks. No daily streak required.
+3. **Later possibilities.** Try training, exploration, new animations and cosmetics. Give Tisha and Ari individual levels when Ari arrives, with shared achievements to explore together.
+
+Progression belongs in My Tishari. Launcher stays independent.
 
 ## iPhone and iPad
 

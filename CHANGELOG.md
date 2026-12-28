@@ -1,4 +1,15 @@
-# Changelog
+# Companion development changelog
+
+## First Bonds 0.1 · Unreleased
+
+- Added a standalone [My Lumi Android screen](companion/README.md) with Pet, Play, Feed and Home, five hearts, fullness, vacation mode and a local journal. The portrait is static and responses are text only. Android build and device testing are pending.
+- Added atomic private saves, restart checks and protection against overwriting unreadable saves.
+- Added one reunion per absence after a week away. Saved greetings survive restarts. The model supports quiet and stationary greetings and keeps unlocked reactions during recovery.
+- Added the four-step introduction, quarter-heart progress, meals and pauseable care clocks.
+
+## Launcher history
+
+See the [current Launcher changelog on main](https://github.com/MagiNazar/lumi-launcher/blob/main/CHANGELOG.md) for Preview 15 and Launcher 1.0.0. The entries below describe the earlier Launcher source inherited by this branch.
 
 ## Preview 14
 

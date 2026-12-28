@@ -8,7 +8,7 @@ Tishari Desktop will be an independent, offline companion. [Lumi for ChatGPT](ed
 
 | Order | Platform | First milestone |
 | --- | --- | --- |
-| 1 | [Windows](editions/windows.md) | Drag Tish between displays, pet her, lock her position and hide or restore her from the tray. |
+| 1 | [Windows](editions/windows.md) | Drag Tisha between displays, pet her, lock her position and hide or restore her from the tray. |
 | 2 | [Linux](editions/linux.md) | Test X11 and native Wayland separately, including focus, transparent input regions and a fallback when tray controls are unavailable. |
 | 3 | [macOS](editions/apple.md#macos) | Test menu bar controls, keyboard access and window behavior across displays and Spaces. |
 
@@ -36,9 +36,9 @@ Preview 15 adds diagonal running. The signed 1.0.0 candidate is undergoing revie
 
 Test Launcher 1.1 Preview 16 and My Lumi Preview 3 before changing the app labels. Keep the existing Android package IDs and signing identities. Check update links against the renamed repository.
 
-Tish is the original silver pup. Ari, her sun-themed counterpart, is planned for a later build.
+Tisha is the original silver pup. Ari, her sun-themed counterpart, is planned for a later build.
 
-Develop companion features separately so they can evolve without delaying Launcher 1.0. Start by exploring how Tish responds to familiar interactions over time. Keep the launcher usable on its own and check the battery impact of new behaviors against Preview 14.
+Develop companion features separately so they can evolve without delaying Launcher 1.0. Start by exploring how Tisha responds to familiar interactions over time. Keep the launcher usable on its own and check the battery impact of new behaviors against Preview 14.
 
 ## iPhone and iPad
 

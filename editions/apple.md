@@ -10,8 +10,8 @@ Mac is the third [Tishari Desktop](../ROADMAP.md#tishari-desktop) target, after 
 
 ## iPhone and iPad
 
-On iPhone and iPad, the first experiment would pair a Home Screen widget or shortcut with an in-app place to pet Tish, hear her howl and watch her nap.
+On iPhone and iPad, the first experiment would pair a Home Screen widget or shortcut with an in-app place to pet Tisha, hear her howl and watch her nap.
 
-The exact behavior depends on what each platform supports. The first question to test is where Tish can stay visible while leaving other apps easy to use.
+The exact behavior depends on what each platform supports. The first question to test is where Tisha can stay visible while leaving other apps easy to use.
 
 Looking for the ChatGPT companion on Mac? See [Lumi for ChatGPT](chatgpt.md).

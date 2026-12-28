@@ -2,7 +2,7 @@
 
 [All editions](README.md) · [Android](android.md) · [Desktop plans](../ROADMAP.md#tishari-desktop)
 
-<img src="../docs/howl.gif" width="144" alt="Lumi the silver wolf pup raising her nose">
+<img src="../docs/howl.gif" width="144" alt="Tisha the silver wolf pup raising her nose">
 
 Lumi brings her ice-blue eyes, curious ears and white-tipped tail to ChatGPT. This edition uses ChatGPT’s built-in pet controls. No Android app, separate installer or Git checkout is needed.
 

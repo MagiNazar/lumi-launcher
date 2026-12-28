@@ -2,9 +2,9 @@
 
 <img src="../docs/zoomies-hd.gif" width="240" alt="Lumi, a silver wolf pup, running and pausing to howl">
 
-Meet Tish (formerly Lumi), a little silver wolf with ice-blue eyes and a white-tipped tail. She started as a companion for the screen. Where you take her determines what she can do.
+Meet Tisha (formerly Lumi), a little silver wolf with ice-blue eyes and a white-tipped tail. She started as a companion for the screen. Where you take her determines what she can do.
 
-| Where would you like Tish? | Edition | Availability |
+| Where would you like Tisha? | Edition | Availability |
 | --- | --- | --- |
 | Floating over Android apps | [Tishari Launcher](android.md) | [1.0.0 RC1](https://github.com/MagiNazar/tishari-launcher/releases/tag/v1.0.0-rc.1) · prerelease |
 | Caring for a virtual pet on Android | [My Tishari](https://github.com/MagiNazar/tishari-launcher/tree/feature/shared-updates/companion) | In development as My Lumi Preview 3 |

@@ -2,7 +2,7 @@
 
 ## First Bonds 0.1 · Unreleased
 
-- Added a standalone [My Lumi Android screen](companion/README.md) with Pet, Play, Feed and Home, five hearts, fullness, vacation mode and a local journal. The portrait is static and responses are text only. Android build and device testing are pending.
+- Added a standalone [My Lumi Android screen](companion/README.md) with Pet, Play, Feed and Home, five hearts, fullness, vacation mode and a local journal. Care actions now play short portrait reactions using the original artwork. The app supports still responses when system animations are disabled. Android build and device testing are pending.
 - Added atomic private saves, restart checks and protection against overwriting unreadable saves.
 - Added one reunion per absence after a week away. Saved greetings survive restarts. The model supports quiet and stationary greetings and keeps unlocked reactions during recovery.
 - Added the four-step introduction, quarter-heart progress, meals and pauseable care clocks.

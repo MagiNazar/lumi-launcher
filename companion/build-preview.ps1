@@ -14,6 +14,7 @@ try {
     $out = "$PSScriptRoot/build/$([guid]::NewGuid())"
     New-Item -ItemType Directory -Path "$out/classes","$out/generated","$out/dex","$out/assets","$out/res/drawable-nodpi" | Out-Null
     Copy-Item ../app/src/main/res/drawable-nodpi/lumi.png "$out/res/drawable-nodpi/lumi.png"
+    Copy-Item ../app/src/main/assets/lumi.png,../app/src/main/assets/chill.png -Destination "$out/assets"
     Copy-Item ../LICENSE "$out/assets/LICENSE.txt"
     Invoke-CompanionTool "$tools/aapt2.exe" compile --dir "$out/res" -o "$out/res.zip"
     Invoke-CompanionTool "$tools/aapt2.exe" link --manifest android/AndroidManifest.xml -I $platform -A "$out/assets" --java "$out/generated" --min-sdk-version 26 --target-sdk-version 35 --version-code 1 --version-name 0.1.0-preview1 -o "$out/base.apk" "$out/res.zip"

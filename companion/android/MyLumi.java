@@ -20,6 +20,7 @@ public final class MyLumi extends Activity {
     private TextView message,progress,stage,food,history;
     private LinearLayout heartRow;
     private Switch vacation;
+    private LumiPortrait portrait;
     private BondStore store;
     private Bond bond;
     private Reactions reactions;
@@ -75,11 +76,16 @@ public final class MyLumi extends Activity {
         hero.setBackground(panel(0xff254d66,0xff1c2648));
         hero.setPadding(dp(16),dp(14),dp(16),dp(14));
         stage=label(hero,"",18,ICE);
-        ImageView pup=new ImageView(this);
-        pup.setImageResource(R.drawable.lumi);
-        pup.setContentDescription("Lumi, a silver wolf pup");
-        pup.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        hero.addView(pup,new LinearLayout.LayoutParams(-1,dp(138)));
+        try {
+            portrait=new LumiPortrait(this);
+            hero.addView(portrait,new LinearLayout.LayoutParams(-1,dp(138)));
+        } catch(IOException unavailable) {
+            ImageView still=new ImageView(this);
+            still.setImageResource(R.drawable.lumi);
+            still.setScaleType(ImageView.ScaleType.FIT_CENTER);
+            still.setContentDescription("Lumi, a silver wolf pup");
+            hero.addView(still,new LinearLayout.LayoutParams(-1,dp(138)));
+        }
         message=label(hero,"",16,SNOW);
         message.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
         heartRow=box(hero,true);
@@ -106,6 +112,7 @@ public final class MyLumi extends Activity {
         vacation.setText("Vacation mode"); vacation.setTextSize(17); vacation.setTextColor(SNOW);
         vacation.setMinHeight(dp(56)); vacation.setSaveEnabled(false);
         vacation.setOnClickListener(v->{
+            if(portrait!=null) portrait.show(PortraitClip.REST);
             bond.vacation(vacation.isChecked(),System.currentTimeMillis());
             commit("Welcome back. Lumi’s ears perk up.");
         });
@@ -116,6 +123,10 @@ public final class MyLumi extends Activity {
         history.setLineSpacing(dp(3),1);
         setContentView(scroll);
     }
+    @Override public void onPause() {
+        if(portrait!=null) portrait.show(PortraitClip.REST);
+        super.onPause();
+    }
     @Override public void onResume() {
         super.onResume();
         if(bond==null) return;
@@ -124,7 +135,8 @@ public final class MyLumi extends Activity {
     }
     private void care(Bond.Action action) {
         int before=bond.unlocked();
-        Reactions.Cue cue=reactions.care(action,System.currentTimeMillis(),true,!android.animation.ValueAnimator.areAnimatorsEnabled());
+        boolean reduced=!android.animation.ValueAnimator.areAnimatorsEnabled();
+        Reactions.Cue cue=reactions.care(action,System.currentTimeMillis(),true,reduced);
         String text;
         switch(cue) {
             case PAW: text="Lumi puts a paw in your palm."; break;
@@ -138,6 +150,7 @@ public final class MyLumi extends Activity {
         }
         if(bond.unlocked()>before) text+=" Heart "+bond.unlocked()+" earned!";
         commit(text);
+        if(bond!=null && portrait!=null) portrait.show(PortraitClip.choose(action,cue,reduced));
     }
     private void commit(String text) {
         try { store.save(bond); render(text); }

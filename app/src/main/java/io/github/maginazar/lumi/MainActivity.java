@@ -12,13 +12,26 @@ import android.widget.*;
 
 public final class MainActivity extends Activity {
     private SharedPreferences prefs;
+    private boolean dark;
+    private int ink(int light){
+        if(!dark)return light;
+        switch(light){
+            case 0xff132b53: return 0xfff1f6ff;
+            case 0xff2855ab: case 0xff365993: return 0xff99c6ff;
+            case 0xff455e80: case 0xff52698a: return 0xffacbfda;
+            default: return 0xffd3e4ff;
+        }
+    }
     private void toggle(String key, String text, boolean def) {
         CheckBox box=new CheckBox(this);
-        box.setText(text);
+        box.setText(text); box.setMinHeight(dp(48));
         box.setTextSize(16);
         box.setChecked(prefs.getBoolean(key,def));
-        box.setOnCheckedChangeListener((v,b)->prefs.edit().putBoolean(key,b).apply());
-        column.addView(box,params(2,dp(48)));
+        box.setOnCheckedChangeListener((v,b)->{
+            prefs.edit().putBoolean(key,b).apply();
+            if(key.equals("dark"))recreate();
+        });
+        column.addView(box,params(2,-2));
     }
     private void slider(String key,String text,int min,int max,int def,String suffix) {
         int n=prefs.getInt(key,def);
@@ -72,7 +85,7 @@ public final class MainActivity extends Activity {
         toggle("haptic","Haptic feedback",true);
         toggle("hover","React to stylus hover",true);
         toggle("reduce","Reduce motion",false);
-        label("Stroke back and forth twice to pet. Draw a small loop for a spin. Hold to hide.",15,6,0xff334c70);
+        label("To pet Lumi, stroke up and down or side to side once, then lift. Trace a steady, complete circle to spin. Hold to hide.",15,6,0xff334c70);
         label("Visibility",20,20,0xff132b53);
         slider("active","Active opacity",40,100,100,"%");
         toggle("fade","Fade when idle",true);
@@ -94,7 +107,7 @@ public final class MainActivity extends Activity {
     }
     private TextView label(String copy, int size, int top, int color) {
         TextView v=new TextView(this);
-        v.setText(copy); v.setTextSize(size); v.setTextColor(color);
+        v.setText(copy); v.setTextSize(size); v.setTextColor(ink(color));
         v.setGravity(Gravity.CENTER); v.setLineSpacing(dp(2),1);
         column.addView(v,params(top,-2));
         return v;
@@ -102,16 +115,25 @@ public final class MainActivity extends Activity {
     private Button button(String title, boolean primary, View.OnClickListener listener) {
         Button b=new Button(this);
         b.setAllCaps(false); b.setText(title); b.setTextSize(16);
-        b.setTextColor(primary ? Color.WHITE : 0xff264678);
+        b.setTextColor(primary ? (dark ? 0xff102240 : Color.WHITE) : ink(0xff264678));
         GradientDrawable bg=new GradientDrawable();
-        bg.setCornerRadius(dp(18)); bg.setColor(primary ? 0xff2855ab : 0xffe1ebfd);
+        bg.setCornerRadius(dp(18)); bg.setColor(dark ? (primary ? 0xffa1caff : 0xff233958)
+            : (primary ? 0xff2855ab : 0xffe1ebfd));
         b.setBackground(bg); b.setOnClickListener(listener);
         column.addView(b,params(primary ? 22 : 12,dp(56)));
         return b;
     }
     @Override public void onCreate(Bundle saved) {
-        super.onCreate(saved);
         prefs=getSharedPreferences("play",MODE_PRIVATE);
+        dark=prefs.getBoolean("dark",false);
+        if(dark)setTheme(android.R.style.Theme_Material_NoActionBar);
+        super.onCreate(saved);
+        if(dark){
+            getWindow().setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(0xff0c1627));
+            getWindow().setStatusBarColor(0xff0c1627);
+            getWindow().setNavigationBarColor(0xff0c1627);
+            getWindow().getDecorView().setSystemUiVisibility(0);
+        }
         ScrollView root=new ScrollView(this);
         root.setFillViewport(true);
         column=new LinearLayout(this);
@@ -151,6 +173,8 @@ public final class MainActivity extends Activity {
             action.postDelayed(this::refresh,350);
         });
         button("Open ChatGPT",false,v -> launch(this));
+        toggle("home","Open ChatGPT on its home screen",true);
+        toggle("dark","Dark mode",false);
         controls();
         label("Lumi needs permission to appear over other apps. She can’t read your screen, messages or notifications.",14,20,0xff455e80);
         TextView terms=label("License",15,8,0xff2855ab);
@@ -158,7 +182,7 @@ public final class MainActivity extends Activity {
         terms.setOnClickListener(v -> showLicense());
         label("Created by MagiNazar",15,8,0xff132b53);
         label("Built with assistance from OpenAI Codex",14,4,0xff455e80);
-        label("Independent project  ·  v0.2.0 preview 3",12,18,0xff52698a);
+        label("Independent project  ·  v0.2.0 preview 7",12,18,0xff52698a);
     }
     private void showLicense() {
         StringBuilder text=new StringBuilder();
@@ -175,7 +199,17 @@ public final class MainActivity extends Activity {
             .setMessage(text.toString()).setPositiveButton("Close",null).show();
     }
     static void launch(Context c) {
-        Intent chat=c.getPackageManager().getLaunchIntentForPackage("com.openai.chatgpt");
+        final String pkg="com.openai.chatgpt";
+        if(c.getSharedPreferences("play",MODE_PRIVATE).getBoolean("home",true)){
+            // Ask the installed app to open its root without clearing its task.
+            Intent home=new Intent(Intent.ACTION_VIEW,Uri.parse("https://chatgpt.com/"))
+                .setPackage(pkg).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            try { c.startActivity(home); return; }
+            catch(ActivityNotFoundException | SecurityException unsupported){
+                // Some app versions only handle specific links.
+            }
+        }
+        Intent chat=c.getPackageManager().getLaunchIntentForPackage(pkg);
         if (chat == null) {
             Toast.makeText(c,"Install ChatGPT by OpenAI. Opening its store page.",Toast.LENGTH_LONG).show();
             chat=new Intent(Intent.ACTION_VIEW,Uri.parse("https://play.google.com/store/apps/details?id=com.openai.chatgpt"));

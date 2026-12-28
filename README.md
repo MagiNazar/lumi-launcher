@@ -40,6 +40,12 @@ Tap for a reaction. Stroke sideways or vertically and back, then lift to pet her
 
 Lumi requests the ChatGPT home screen by default. If the installed app cannot handle the link, Lumi tries a normal launch. Turn off the home screen option to use normal launch every time.
 
+## Battery use
+
+We want Lumi to keep her little blinks, glances and gentle breathing while using as little battery as possible. We focus on the quiet moments when she spends the most time on screen. You can turn off idle expressions in settings or choose **Hide Lumi** to stop the overlay service.
+
+In a development test across 3,600 simulated breathing cycles, Preview 14 scheduled 37% fewer animation updates than Preview 13 at normal opacity and 55% fewer below half opacity. These figures describe how often Lumi updates while breathing. We still need to measure power use on phones before we can report battery savings.
+
 ## What stays private
 
 Lumi draws a small, movable window over other apps. Its rectangular touch area includes some transparent space. Move or hide it if it covers a button. A user-started foreground service keeps it visible and supplies a low-importance notification with a Hide action where notifications are enabled. The app checks for the ChatGPT package by name.

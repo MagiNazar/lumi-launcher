@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased · My Tishari planning
+
+- Added [companion levels and affection](ROADMAP.md#companion-levels-and-affection) to the roadmap and opened [issue #4](https://github.com/MagiNazar/tishari-launcher/issues/4) for the first playable prototype. Preview 3 still uses hearts alone.
+
 ## 28 December 2026 · Project rename
 
 - Renamed the GitHub project to **Tishari Launcher**. Tisha is the original silver pup. Ari is planned for a future build.

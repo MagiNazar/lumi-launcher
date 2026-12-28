@@ -14,7 +14,8 @@
 
 - Aligned Android Studio and PowerShell on Launcher 1.1.0 Preview 16 (code 19).
 - Added [Test-Previews.ps1](Test-Previews.ps1) to run the Java checks, build Launcher Preview 16 and My Lumi Preview 3 with separate local test keys, and collect both APKs in one folder.
-- Java tests passed for update selection, gestures, care, save files and animation timing. Windows packaging and on-device testing are pending.
+- Java tests passed for update selection, gestures, care, save files and animation timing. Both Windows preview APKs built. Final verification and phone testing are pending.
+- Fixed a PowerShell argument error during signer verification. The script now hashes each public test certificate directly. Use `./Test-Previews.ps1 -VerifyExisting` to recheck the existing Launcher and most recent My Lumi Preview 3 APK without rebuilding.
 
 ## [1.0.0 RC1](https://github.com/MagiNazar/lumi-launcher/releases/tag/v1.0.0-rc.1) · 28 December 2026 · Prerelease
 

@@ -34,7 +34,17 @@ Preview 14 completes the planned launcher features. Keep this version focused on
 
 ## Companion features
 
-Develop companion features separately so they can evolve without delaying Launcher 1.0. Start by exploring how Lumi responds to familiar interactions over time. Keep the launcher usable on its own and check the battery impact of new behaviors against Preview 14.
+[Lumi Companion](editions/companion.md) develops independently of Launcher 1.0. Keep core care offline, respect accessibility preferences and compare battery use with Preview 14.
+
+| Version | Focus | Planned work |
+| --- | --- | --- |
+| 0.1 | First Bonds | Tutorial, My Lumi, hearts, journal, moods, energy, meals, vacation, reunion and a basic den experiment |
+| 0.2 | Playtime | Toys, fetch, treats, rare colds, medicine and expanded zoomies |
+| 0.3 | Personality | Preferences, quirks and familiar routines |
+| 0.4 | Home Sweet Home | Customizable den widget, yard and cosmetics |
+| 0.5 | Connected | Portable saves, QR pairing and local Wi-Fi sync between Android and Windows. Explore optional cloud sync and Follow Me handoffs. |
+| 0.6 | Intelligence | Optional conversation and local AI experiments |
+| 1.0 | Lumi Companion | Polish, accessibility, power checks and release testing |
 
 ## iPhone and iPad
 

@@ -9,7 +9,7 @@ Lumi runs alongside other apps on Android 8 and newer. Tap for a reaction, doubl
 | Try this | What happens |
 | --- | --- |
 | Drag in any direction | Lumi follows your finger, including on diagonal drags. |
-| Stroke side to side or up and down, then lift | She smiles. If she is asleep, she nuzzles back into her paws. |
+| Stroke side to side or up and down | No need to lift your finger, though lifting makes her smile easier to see. If she is asleep, she nuzzles back into her paws. |
 | Draw a steady circle | She spins in the same direction. |
 | Hold, then choose Interact → Howl | She lifts her muzzle and plays her little howl if sound is enabled. |
 | Choose Sleep | She curls up for 15 minutes. Tap to wake her with a stretch. |

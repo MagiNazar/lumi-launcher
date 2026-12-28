@@ -36,7 +36,7 @@ Choose **Interact** for Pet, Wave, Howl, Jump or Spin. Only **Howl** plays the o
 
 See the [roadmap](ROADMAP.md) for the Windows, Linux, macOS and mobile plans.
 
-Tap for a reaction. To pet Lumi, stroke side to side or up and down, then lift your finger. For a spin, trace a steady circle in either direction, ending near your starting point. Spin sensitivity defaults to Precise. Choose Balanced or Easy for smaller loops.
+Tap for a reaction. To pet Lumi, stroke side to side or up and down. You can keep stroking without lifting your finger. Lift it for a clearer view of her smile. For a spin, trace a steady circle in either direction, ending near your starting point. Spin sensitivity defaults to Precise. Choose Balanced or Easy for smaller loops.
 
 Drag Lumi in any direction, including diagonally. She follows your finger using four running animations. You can swap single and double taps, change movement and fading, or switch on dark mode.
 

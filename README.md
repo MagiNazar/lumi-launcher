@@ -1,5 +1,7 @@
 # Tishari Launcher <img src="docs/zoomies-hd.gif" width="155" align="middle" alt="Tisha gets the zoomies">
 
+![Android 8+](https://img.shields.io/badge/Android-8%2B-176B68) [![Latest release including prereleases](https://img.shields.io/github/v/release/MagiNazar/tishari-launcher?include_prereleases&sort=date&color=385A85)](https://github.com/MagiNazar/tishari-launcher/releases)
+
 **[Tishari by MagiNazar](editions/README.md)** · [Android](editions/android.md) · [ChatGPT](editions/chatgpt.md) · [Windows](editions/windows.md) · [Linux](editions/linux.md) · [Apple](editions/apple.md)
 
 <img src="docs/howl.png" width="144" alt="Tisha the silver wolf pup lifting her nose for a silent howl">
@@ -60,6 +62,12 @@ In a development test across 3,600 simulated breathing cycles, Preview 14 schedu
 Lumi draws a small, movable window over other apps. Its rectangular touch area includes some transparent space. Move or hide it if it covers a button. A user-started foreground service keeps it visible and supplies a low-importance notification with a Hide action where notifications are enabled. The app checks for the ChatGPT package by name.
 
 No Internet permission, accounts, API keys, notification reading, accessibility service, microphone, screen capture, analytics or boot receiver. Lumi cannot see chat activity or automatically change another app's alerts. The animation preview is local. The floating pup idles, waves and runs during dragging.
+
+## Engineering highlights
+
+- **Recognizing gestures.** [Motion.java](app/src/main/java/io/github/maginazar/lumi/Motion.java) tracks the path of a finger or stylus to distinguish petting from a spin. The same class defines animation frames and their timing.
+- **Managing the overlay.** [LumiService.java](app/src/main/java/io/github/maginazar/lumi/LumiService.java) uses Android’s window manager to place and move the pup above other apps. The [manifest](app/src/main/AndroidManifest.xml) shows the permissions required by the foreground service.
+- **Testing movement and packaging.** [Check.java](tests/Check.java) feeds simulated strokes into the gesture logic and opens the built APK to check packaged assets. The [animation measurements](#battery-use) track scheduled updates separately from battery use.
 
 ## Build and test
 
